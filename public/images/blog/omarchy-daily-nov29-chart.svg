@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-label="Horizontal bar chart of 73 merged Omarchy pull requests by author, November 28 to 29 2026.">
+  <rect width="800" height="440" fill="#0b1220" rx="12"/>
+  <text x="32" y="40" fill="#e8f6ff" font-family="sans-serif" font-size="20" font-weight="600">73 pull requests, one morning</text>
+  <text x="32" y="64" fill="#8fa3c0" font-family="sans-serif" font-size="13">Merged into omacom/omarchy, 10:00 UTC Nov 28 to 10:05 UTC Nov 29. Scale: 8 pixels per pull request.</text>
+
+  <!-- scale 8px per PR; bars start at x=210 so names clear the bars -->
+  <text x="24" y="124" fill="#e8f6ff" font-family="sans-serif" font-size="14">DHH</text>
+  <rect x="210" y="104" width="272" height="28" rx="6" fill="#39e1ff" fill-opacity="0.8"/>
+  <text x="492" y="124" fill="#e8f6ff" font-family="sans-serif" font-size="14">34</text>
+
+  <text x="24" y="184" fill="#e8f6ff" font-family="sans-serif" font-size="14">Emir Beganović</text>
+  <rect x="210" y="164" width="184" height="28" rx="6" fill="#39e1ff" fill-opacity="0.8"/>
+  <text x="404" y="184" fill="#e8f6ff" font-family="sans-serif" font-size="14">23</text>
+
+  <text x="24" y="244" fill="#e8f6ff" font-family="sans-serif" font-size="14">Translation bot</text>
+  <rect x="210" y="224" width="88" height="28" rx="6" fill="#39e1ff" fill-opacity="0.8"/>
+  <text x="308" y="244" fill="#e8f6ff" font-family="sans-serif" font-size="14">11</text>
+
+  <text x="24" y="304" fill="#e8f6ff" font-family="sans-serif" font-size="14">Everyone else</text>
+  <rect x="210" y="284" width="40" height="28" rx="6" fill="#39e1ff" fill-opacity="0.8"/>
+  <text x="260" y="304" fill="#e8f6ff" font-family="sans-serif" font-size="14">5</text>
+
+  <text x="168" y="348" fill="#8fa3c0" font-family="sans-serif" font-size="12">34 + 23 + 11 + 5 = 73. The bot row is the omarchybot account.</text>
+  <text x="32" y="392" fill="#8fa3c0" font-family="sans-serif" font-size="13">Same window, marketplace: 17 plugins listed, all marked verified.</text>
+  <text x="32" y="416" fill="#5f7392" font-family="sans-serif" font-size="11">Sources: GitHub search API (merged PRs) · catalog.json generated 2026-11-29 00:33 UTC</text>
+</svg>
