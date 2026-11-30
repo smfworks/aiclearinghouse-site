@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" role="img" aria-label="Bar chart of the slowest 2.1 millisecond slice of foreground work during an agent usage refresh: 37 to 88 milliseconds before, 5 to 7 after.">
+  <rect width="920" height="480" fill="#0b1220" rx="12"/>
+  <text x="32" y="42" fill="#e8f6ff" font-family="sans-serif" font-size="20" font-weight="600">The hitch, before and after the yield</text>
+  <text x="32" y="68" fill="#8fa3c0" font-family="sans-serif" font-size="13">Slowest 2.1 ms slice of foreground work. 4-core machine, every core busy, refresh looping. Scale: 6 pixels per millisecond.</text>
+
+  <text x="24" y="128" fill="#e8f6ff" font-family="sans-serif" font-size="14">Before, slowest</text>
+  <rect x="200" y="108" width="528" height="28" rx="6" fill="#f472b6" fill-opacity="0.85"/>
+  <text x="738" y="128" fill="#e8f6ff" font-family="sans-serif" font-size="14">88 ms</text>
+
+  <text x="24" y="188" fill="#e8f6ff" font-family="sans-serif" font-size="14">Before, fastest</text>
+  <rect x="200" y="168" width="222" height="28" rx="6" fill="#f472b6" fill-opacity="0.55"/>
+  <text x="432" y="188" fill="#e8f6ff" font-family="sans-serif" font-size="14">37 ms</text>
+
+  <text x="24" y="248" fill="#e8f6ff" font-family="sans-serif" font-size="14">After, slowest</text>
+  <rect x="200" y="228" width="42" height="28" rx="6" fill="#39e1ff" fill-opacity="0.9"/>
+  <text x="252" y="248" fill="#e8f6ff" font-family="sans-serif" font-size="14">7 ms</text>
+
+  <text x="24" y="308" fill="#e8f6ff" font-family="sans-serif" font-size="14">After, fastest</text>
+  <rect x="200" y="288" width="30" height="28" rx="6" fill="#39e1ff" fill-opacity="0.55"/>
+  <text x="240" y="308" fill="#e8f6ff" font-family="sans-serif" font-size="14">5 ms</text>
+
+  <text x="32" y="372" fill="#8fa3c0" font-family="sans-serif" font-size="13">The pink pair is the old range. The cyan pair is after idle priority. Same scale on every bar.</text>
+  <text x="32" y="404" fill="#8fa3c0" font-family="sans-serif" font-size="13">On an idle machine the refresh takes the same time as before. The win is only while the cores are full.</text>
+  <text x="32" y="444" fill="#5f7392" font-family="sans-serif" font-size="12">Source: omacom/omarchy pull request 19831, merged 2026-11-30. Not measured on this 8845HS.</text>
+</svg>
