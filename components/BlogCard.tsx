@@ -14,7 +14,7 @@ export default function BlogCard({ post }: BlogCardProps) {
   const series = SERIES_LABELS[post.series];
 
   return (
-    <article className="card-rd group relative flex flex-col overflow-hidden rounded-2xl border border-hairline transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/45">
+    <article className="card-rd group relative flex flex-col overflow-hidden rounded-md border border-hairline transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/45">
       <div
         className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         aria-hidden="true"
@@ -32,7 +32,7 @@ export default function BlogCard({ post }: BlogCardProps) {
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d14] via-[#0b0d14]/25 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/25 to-transparent" />
           <div
             className="absolute inset-0 ring-1 ring-inset ring-white/5"
             aria-hidden="true"
@@ -45,7 +45,7 @@ export default function BlogCard({ post }: BlogCardProps) {
           {series && (
             <Link
               href={`/blog/?series=${post.series}`}
-              className="inline-flex items-center rounded-full border border-accent/25 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-wide text-accent transition-colors hover:border-accent/55 hover:bg-accent/18 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="inline-flex items-center rounded-sm border border-accent/25 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-wide text-accent transition-colors hover:border-accent/55 hover:bg-accent/18 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {series.label}
             </Link>

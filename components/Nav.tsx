@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Cpu, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const links = [
   { href: "/blog/", label: "Blog" },
@@ -36,8 +36,11 @@ export default function Nav() {
           prefetch={false}
           className="group flex items-center gap-3 rounded-lg py-0.5 text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
         >
-          <span className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-cyan/30 bg-gradient-to-br from-elevated via-panel to-canvas text-cyan shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_20px_-6px_var(--cyan-glow)] transition-all duration-300 group-hover:border-accent/55 group-hover:text-accent-hover group-hover:shadow-[0_0_22px_-4px_var(--accent-glow)]">
-            <Cpu className="h-4 w-4 stroke-[2]" aria-hidden="true" />
+          <span className="relative flex h-8 w-8 items-center justify-center rounded-sm border border-accent/40 bg-elevated text-accent transition-colors duration-200 group-hover:border-accent/70 group-hover:text-accent-hover">
+            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" aria-hidden="true">
+              <path d="M2.5 5.5V2.5h3M10.5 2.5h3v3M13.5 10.5v3h-3M5.5 13.5h-3v-3" stroke="currentColor" strokeWidth="1.4" />
+              <circle cx="8" cy="8" r="1.15" fill="currentColor" />
+            </svg>
           </span>
           <span className="hidden flex-col sm:flex">
             <span className="font-display text-[1.05rem] font-semibold leading-none tracking-[-0.02em] text-foreground transition-colors group-hover:text-accent-hover">

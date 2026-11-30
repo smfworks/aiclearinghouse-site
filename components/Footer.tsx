@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Cpu, GitBranch, Heart } from "lucide-react";
+import { ArrowUpRight, GitBranch, Heart } from "lucide-react";
 
 export const SUPPORT_THE_LAB_URL =
   "https://donate.stripe.com/14A6oGbHv3hHekY2ODew801";
@@ -17,14 +17,6 @@ export default function Footer() {
   return (
     <footer className="relative mt-auto overflow-hidden border-t border-hairline bg-panel">
       <div className="hairline-signal-subtle h-px w-full" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-96 rounded-full bg-cyan/5 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-24 right-0 h-56 w-80 rounded-full bg-accent/5 blur-3xl"
-        aria-hidden="true"
-      />
 
       <div className="relative mx-auto max-w-7xl px-6 py-12">
         <div className="flex flex-col items-start justify-between gap-10 md:flex-row">
@@ -34,8 +26,11 @@ export default function Footer() {
               prefetch={false}
               className="group inline-flex items-center gap-2.5 rounded-lg text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-panel"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-cyan/30 bg-gradient-to-br from-elevated via-panel to-canvas text-cyan shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300 group-hover:border-accent/55 group-hover:text-accent-hover">
-                <Cpu className="h-3.5 w-3.5 stroke-[2]" aria-hidden="true" />
+              <span className="flex h-7 w-7 items-center justify-center rounded-sm border border-accent/40 bg-elevated text-accent transition-colors duration-200 group-hover:border-accent/70 group-hover:text-accent-hover">
+                <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" aria-hidden="true">
+                  <path d="M2.5 5.5V2.5h3M10.5 2.5h3v3M13.5 10.5v3h-3M5.5 13.5h-3v-3" stroke="currentColor" strokeWidth="1.4" />
+                  <circle cx="8" cy="8" r="1.15" fill="currentColor" />
+                </svg>
               </span>
               <span className="font-display text-lg font-semibold tracking-[-0.02em]">
                 SMF Clearinghouse
@@ -49,7 +44,7 @@ export default function Footer() {
                 href={SUPPORT_THE_LAB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-accent/35 bg-accent/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-accent transition-all duration-200 hover:border-accent/65 hover:bg-accent/18 hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-panel"
+                className="group inline-flex items-center gap-2 rounded-md border border-accent/35 bg-accent/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-accent transition-all duration-200 hover:border-accent/65 hover:bg-accent/18 hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-panel"
               >
                 <Heart className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                 <span>Support the lab</span>
@@ -99,7 +94,7 @@ export default function Footer() {
             href="https://github.com/smfworks/aiclearinghouse-site"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-hairline bg-elevated/60 px-3 py-1.5 font-mono text-xs text-foreground-secondary transition-all hover:border-cyan/40 hover:bg-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="inline-flex items-center gap-2 rounded-sm border border-hairline bg-elevated/60 px-3 py-1.5 font-mono text-xs text-foreground-secondary transition-all hover:border-cyan/40 hover:bg-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <GitBranch className="h-3.5 w-3.5 text-cyan" aria-hidden="true" />
             <span>GitHub</span>
