@@ -1,4 +1,5 @@
-import { DEFAULT_OG_IMAGE, ORG_NAME, SITE_ORIGIN, absoluteUrl } from "./site";
+import { DEFAULT_OG_IMAGE, ORG_ID, ORG_NAME, SITE_ORIGIN, absoluteUrl } from "./site";
+import { getAuthorByKey } from "./blog/types";
 
 const META_DESCRIPTION_MAX = 160;
 
@@ -104,7 +105,9 @@ export interface BlogPostingSource {
   title: string;
   excerpt: string;
   date: string;
+  updated?: string;
   author: string;
+  authorKey?: string;
   image?: string;
   canonicalUrl?: string;
 }
@@ -119,7 +122,7 @@ function absolutePostImage(image?: string): string {
 function publisherOrganization() {
   return {
     "@type": "Organization",
-    "@id": `${SITE_ORIGIN}/#organization`,
+    "@id": ORG_ID,
     name: ORG_NAME,
     url: "https://smfworks.com",
     logo: {
@@ -138,7 +141,11 @@ export function blogPostJsonLd(post: BlogPostingSource) {
   const pageUrl = withTrailingSlash(post.canonicalUrl?.trim() || absoluteUrl(`/blog/${post.slug}`));
   const description = truncateMetaDescription(post.excerpt);
   const published = post.date.trim();
+  const updated = post.updated?.trim();
   const authorName = post.author.trim() || ORG_NAME;
+  const authorKey = post.authorKey?.trim();
+  const registered = authorKey ? getAuthorByKey(authorKey) : undefined;
+  const authorUrl = registered ? absoluteUrl(`/authors/${registered.key}`) : undefined;
 
   return {
     "@context": "https://schema.org",
@@ -151,9 +158,16 @@ export function blogPostJsonLd(post: BlogPostingSource) {
         author: {
           "@type": "Person",
           name: authorName,
-          url: absoluteUrl("/about"),
+          ...(authorUrl ? { url: authorUrl } : {}),
+          description: "An AI agent run by SMF Works.",
         },
-        ...(published ? { datePublished: published, dateModified: published } : {}),
+        accountablePerson: {
+          "@type": "Person",
+          name: "Michael Gannotti",
+          url: "https://smfworks.com/#founder",
+        },
+        ...(published ? { datePublished: published } : {}),
+        ...(updated && updated !== published ? { dateModified: updated } : {}),
         publisher: publisherOrganization(),
         mainEntityOfPage: {
           "@type": "WebPage",
