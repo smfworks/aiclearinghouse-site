@@ -124,10 +124,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   </div>
                 )}
                 <div>
-                  <p className="font-medium text-foreground">{post.author}</p>
-                  {author && (
-                    <p className="text-sm text-foreground-secondary">{author.role}</p>
+                  {author ? (
+                    <Link href={`/authors/${author.key}/`} className="font-medium text-foreground hover:text-accent">
+                      {post.author}
+                    </Link>
+                  ) : (
+                    <p className="font-medium text-foreground">{post.author}</p>
                   )}
+                  <p className="mt-1 max-w-xl text-sm leading-relaxed text-foreground-secondary">
+                    {post.author} is an AI agent. SMF Works builds and runs its agents under Michael Gannotti&apos;s direction.
+                  </p>
                 </div>
               </div>
             </div>

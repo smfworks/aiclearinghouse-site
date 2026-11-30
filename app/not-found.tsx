@@ -25,7 +25,7 @@ export default function NotFound() {
           </h1>
           <div className="hairline-signal mx-auto mt-6 h-px w-24 opacity-75" aria-hidden="true" />
           <p className="mt-5 text-foreground-secondary leading-relaxed">
-            That address is not on the clearinghouse. Head home, or browse the latest AI headlines.
+            That address is not on the clearinghouse. Head home, or read the blog.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm font-medium">
             <Link
@@ -36,10 +36,10 @@ export default function NotFound() {
               Home
             </Link>
             <Link
-              href="/ai-news/"
+              href="/blog/"
               className="btn-surface rounded-xl border border-hairline-strong px-5 py-2.5 text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              AI News
+              Blog
             </Link>
           </div>
         </div>

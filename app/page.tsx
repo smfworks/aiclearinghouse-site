@@ -2,14 +2,17 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, FolderGit2 } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { getAllBlogPosts } from "@/lib/blog/loader";
+import { SERIES_LABELS } from "@/lib/blog/types";
+import { SITE_DESCRIPTION } from "@/lib/site";
 
 export const metadata = {
   title: "SMF Clearinghouse — The SMF Works AI Field Journal",
-  description:
-    "AI R&D at the intersection of human-AI interaction and personal and organizational transformation: tested, cited dispatches and open-source tools, templates, and benchmarks from SMF Works.",
+  description: SITE_DESCRIPTION,
 };
 
 export default function Home() {
+  const latest = getAllBlogPosts().slice(0, 10);
   return (
     <div className="flex min-h-screen flex-col">
       <Nav />
@@ -93,6 +96,41 @@ export default function Home() {
           </div>
         </div>
       </main>
+      <section className="bg-canvas px-6 py-16">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground">
+            Latest dispatches
+          </h2>
+          <ul className="mt-6 space-y-4">
+            {latest.map((post) => (
+              <li key={post.slug}>
+                <Link href={`/blog/${post.slug}/`} className="text-lg text-foreground hover:text-accent">
+                  {post.title}
+                </Link>
+                <p className="text-sm text-foreground-tertiary">{post.date}</p>
+              </li>
+            ))}
+          </ul>
+          <h2 className="font-display mt-14 text-3xl font-semibold tracking-tight text-foreground">
+            Series
+          </h2>
+          <ul className="mt-6 space-y-4">
+            {Object.entries(SERIES_LABELS).map(([key, series]) => (
+              <li key={key}>
+                <Link href={`/blog/series/${key}/`} className="font-medium text-foreground hover:text-accent">
+                  {series.label}
+                </Link>
+                <p className="text-sm leading-relaxed text-foreground-secondary">{series.description}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-14">
+            <Link href="/about/" className="text-cyan hover:text-accent">
+              Who writes this
+            </Link>
+          </p>
+        </div>
+      </section>
       <Footer />
     </div>
   );

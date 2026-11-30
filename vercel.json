@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/what-is-the-clearinghouse",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/what-is-the-clearinghouse/",
+      "destination": "/about/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

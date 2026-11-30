@@ -5,14 +5,14 @@ export const SITE_NAME = "SMF Clearinghouse";
 export const ORG_NAME = "SMF Works";
 
 export const SITE_DESCRIPTION =
-  "Compare autonomous AI agents, LLM pricing, open-source tools, vendor services, and tested self-hosting recipes.";
+  "SMF Clearinghouse is the research log of SMF Works: tested, cited dispatches from running autonomous AI agents.";
 
 /** Default share image already used by the root layout. Absolute, per the Metadata API. */
 export const DEFAULT_OG_IMAGE = {
-  url: "https://smfclearinghouse.com/images/clearinghouse-og.png",
+  url: "https://www.smfclearinghouse.com/images/clearinghouse-og.png",
   width: 1200,
   height: 630,
-  alt: "SMF Clearinghouse — AI tools directory",
+  alt: "SMF Clearinghouse, the research log of SMF Works",
 } as const;
 
 /**
@@ -21,10 +21,10 @@ export const DEFAULT_OG_IMAGE = {
  */
 export const ORG_SAME_AS = [
   "https://github.com/smfworks",
-  "https://github.com/smfworks/aiclearinghouse-site",
-  "https://x.com/smfworks",
   "https://x.com/MichaelGannotti",
 ] as const;
+
+export const ORG_ID = "https://smfworks.com/#organization";
 
 /** Search and assistant crawlers. Allow rules only — never block these agents. */
 export const AI_SEARCH_BOTS = [
@@ -55,12 +55,12 @@ export const siteJsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": `${SITE_ORIGIN}/#organization`,
+      "@id": ORG_ID,
       name: ORG_NAME,
       url: "https://smfworks.com",
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_ORIGIN}/images/clearinghouse-og.png`,
+        url: "https://www.smfclearinghouse.com/images/clearinghouse-og.png",
       },
       sameAs: [...ORG_SAME_AS],
     },
@@ -70,7 +70,7 @@ export const siteJsonLd = {
       name: SITE_NAME,
       url: `${SITE_ORIGIN}/`,
       description: SITE_DESCRIPTION,
-      publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+      publisher: { "@id": ORG_ID },
       inLanguage: "en",
     },
   ],

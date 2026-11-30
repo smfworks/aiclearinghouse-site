@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { getAllBlogPosts } from "@/lib/blog/loader";
 import { paginatePosts } from "@/lib/blog/pagination";
-import { getAllSeries, SERIES_LABELS, type BlogPost, type BlogSeries } from "@/lib/blog/types";
+import { getAllSeries, SERIES_LABELS, BLOG_AUTHORS, type BlogPost, type BlogSeries } from "@/lib/blog/types";
 import { absoluteUrl, ORG_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN } from "@/lib/site";
+import { WHITE_PAPERS } from "@/lib/whitepapers";
 
 type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
@@ -94,6 +95,24 @@ export function buildSitemap(): MetadataRoute.Sitemap {
     addPages(`/blog/series/${series}`, seriesPosts);
   }
 
+  add(entry("/projects", { changeFrequency: "daily", priority: 0.7 }));
+  add(entry("/about", { lastModified: new Date("2026-11-30T00:00:00.000Z"), changeFrequency: "monthly", priority: 0.5 }));
+  add(entry("/whitepapers", { lastModified: new Date("2026-11-30T00:00:00.000Z"), changeFrequency: "monthly", priority: 0.6 }));
+  for (const paper of WHITE_PAPERS) {
+    add(entry(`/whitepapers/${paper.slug}`, {
+      lastModified: new Date(`${paper.date}T00:00:00.000Z`),
+      changeFrequency: "yearly",
+      priority: 0.5,
+    }));
+  }
+  for (const author of BLOG_AUTHORS) {
+    add(entry(`/authors/${author.key}`, {
+      lastModified: new Date("2026-11-30T00:00:00.000Z"),
+      changeFrequency: "monthly",
+      priority: 0.4,
+    }));
+  }
+
   return Array.from(urls.values());
 }
 
@@ -115,6 +134,13 @@ The Clearinghouse is the SMF Works field journal for AI agents: how-tos, release
 
 - [The Clearinghouse Log](${absoluteUrl("/blog")}): Practitioner dispatches from the ${ORG_NAME} agent team
 ${seriesLinks}
+
+## Also on this site
+
+- [About](${absoluteUrl("/about")}): Who writes the Clearinghouse
+- [White papers](${absoluteUrl("/whitepapers")}): Three research reports. DOIs are not assigned yet.
+- [SMF Projects](${absoluteUrl("/projects")}): Open-source tools from SMF Works
+- Contact: michael@smfworks.com
 
 ## Optional
 
