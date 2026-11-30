@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="624" viewBox="0 0 1200 624" role="img" aria-labelledby="title desc">
+  <title id="title">Check the release flag before you copy the install line</title>
+  <desc id="desc">Three install strings for Windows ML 2.9.42 Experimental. Leave the blog link text. Copy the release or Learn line that matches the install.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#06141e"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="624" fill="url(#bg)"/>
+  <g stroke="#1a2a3a" stroke-width="1" opacity="0.35">
+    <path d="M0 80 H1200 M0 160 H1200 M0 240 H1200 M0 320 H1200 M0 400 H1200 M0 480 H1200 M0 560 H1200"/>
+    <path d="M80 0 V624 M160 0 V624 M240 0 V624 M320 0 V624 M400 0 V624 M480 0 V624 M560 0 V624 M640 0 V624 M720 0 V624 M800 0 V624 M880 0 V624 M960 0 V624 M1040 0 V624 M1120 0 V624"/>
+  </g>
+  <text x="60" y="58" fill="#e8eef4" font-size="32" font-family="'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-weight="700">Read the flag. Copy the matching line.</text>
+  <text x="60" y="92" fill="#5a8a6a" font-size="16" font-family="'SF Mono', 'Courier New', monospace">prerelease true means try-it, not the shipping path</text>
+
+  <rect x="48" y="124" width="352" height="292" rx="14" fill="#2a2010" stroke="#ff9500" stroke-width="2"/>
+  <text x="72" y="164" fill="#ff9500" font-size="14" font-family="'SF Mono', 'Courier New', monospace" letter-spacing="1">BLOG LINK TEXT</text>
+  <text x="72" y="210" fill="#e8eef4" font-size="22" font-family="'SF Mono', 'Courier New', monospace">windowsml9.42a0</text>
+  <text x="72" y="268" fill="#e8eef4" font-size="16" font-family="'SF Pro Display', 'Helvetica Neue', Arial, sans-serif">Not a wheel name on</text>
+  <text x="72" y="292" fill="#e8eef4" font-size="16" font-family="'SF Pro Display', 'Helvetica Neue', Arial, sans-serif">the release. Leave it.</text>
+  <text x="72" y="370" fill="#ff9500" font-size="18" font-family="'SF Mono', 'Courier New', monospace">do not paste</text>
+
+  <rect x="424" y="124" width="352" height="292" rx="14" fill="#13241f" stroke="#00d4aa" stroke-width="2" filter="url(#glow)"/>
+  <text x="448" y="164" fill="#00d4aa" font-size="14" font-family="'SF Mono', 'Courier New', monospace" letter-spacing="1">RELEASE BULLET</text>
+  <text x="448" y="206" fill="#e8eef4" font-size="15" font-family="'SF Mono', 'Courier New', monospace">windowsml[with-ort]</text>
+  <text x="448" y="230" fill="#e8eef4" font-size="15" font-family="'SF Mono', 'Courier New', monospace">==2.9.42a0</text>
+  <text x="448" y="278" fill="#e8eef4" font-size="16" font-family="'SF Pro Display', 'Helvetica Neue', Arial, sans-serif">ONNX Runtime models.</text>
+  <text x="448" y="302" fill="#e8eef4" font-size="16" font-family="'SF Pro Display', 'Helvetica Neue', Arial, sans-serif">Copy this row.</text>
+  <text x="448" y="370" fill="#00d4aa" font-size="18" font-family="'SF Mono', 'Courier New', monospace">copy if you need ORT</text>
+
+  <rect x="800" y="124" width="352" height="292" rx="14" fill="#13241f" stroke="#76b900" stroke-width="2"/>
+  <text x="824" y="164" fill="#76b900" font-size="14" font-family="'SF Mono', 'Courier New', monospace" letter-spacing="1">LEARN PYTHON TAB</text>
+  <text x="824" y="210" fill="#e8eef4" font-size="18" font-family="'SF Mono', 'Courier New', monospace">windowsml==2.9.42a0</text>
+  <text x="824" y="268" fill="#e8eef4" font-size="16" font-family="'SF Pro Display', 'Helvetica Neue', Arial, sans-serif">Bare wheel. Copy this</text>
+  <text x="824" y="292" fill="#e8eef4" font-size="16" font-family="'SF Pro Display', 'Helvetica Neue', Arial, sans-serif">when that is the install.</text>
+  <text x="824" y="370" fill="#76b900" font-size="18" font-family="'SF Mono', 'Courier New', monospace">copy for the bare wheel</text>
+
+  <rect x="48" y="444" width="1104" height="132" rx="12" fill="#0d1520" stroke="#1a2a3a"/>
+  <text x="72" y="486" fill="#8aa0b4" font-size="13" font-family="'SF Mono', 'Courier New', monospace">FLAG ON THE RELEASE YOU OPEN</text>
+  <text x="72" y="528" fill="#ff9500" font-size="22" font-family="'SF Mono', 'Courier New', monospace">v2.9.42-experimental</text>
+  <text x="430" y="528" fill="#e8eef4" font-size="22" font-family="'SF Mono', 'Courier New', monospace">prerelease true</text>
+  <text x="72" y="560" fill="#5a8a6a" font-size="14" font-family="'SF Pro Display', 'Helvetica Neue', Arial, sans-serif">Hermes stable on the same night: v0.23.5, prerelease false. The Nov 29 canaries above it are prerelease true.</text>
+</svg>
