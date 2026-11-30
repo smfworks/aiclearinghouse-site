@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: SITE_DESCRIPTION,
     start_url: "/",
     display: "standalone",
-    background_color: "#030305",
-    theme_color: "#030305",
+    background_color: "#03050a",
+    theme_color: "#03050a",
     icons: [
       {
         src: "/apple-touch-icon.png",
