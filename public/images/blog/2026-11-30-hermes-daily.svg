@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 624" width="1200" height="624" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">Two Claude logins in one Hermes profile</title>
+  <desc id="heroDesc">A named profile holds a home login and a work login. A root-profile login is not borrowed.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#06141e"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#ffb020"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="624" fill="url(#bg)"/>
+  <g stroke="#1a2a3a" stroke-width="1" opacity="0.45">
+    <path d="M0 80 H1200 M0 160 H1200 M0 240 H1200 M0 320 H1200 M0 400 H1200 M0 480 H1200"/>
+    <path d="M80 0 V624 M160 0 V624 M240 0 V624 M320 0 V624 M400 0 V624 M480 0 V624 M560 0 V624 M640 0 V624 M720 0 V624 M800 0 V624 M880 0 V624 M960 0 V624 M1040 0 V624 M1120 0 V624"/>
+  </g>
+  <text x="64" y="72" fill="#8aa0b4" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">HERMES CANARY · 2026-11-30 · CREDENTIAL POOL</text>
+  <text x="64" y="118" fill="#e8eef4" font-size="36" font-family="Helvetica, Arial, sans-serif" font-weight="700">Add the second login here</text>
+  <text x="64" y="156" fill="#8ec8ff" font-size="18" font-family="Helvetica, Arial, sans-serif">A named profile does not borrow the root profile's agent-CLI rows</text>
+
+  <rect x="64" y="196" width="640" height="248" rx="14" fill="#101820" stroke="#00d4aa" stroke-width="2"/>
+  <text x="88" y="232" fill="#00d4aa" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">THIS PROFILE</text>
+  <rect x="88" y="252" width="250" height="78" rx="10" fill="#13241f" stroke="#00d4aa" filter="url(#glow)"/>
+  <text x="104" y="284" fill="#00d4aa" font-size="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">home</text>
+  <text x="104" y="308" fill="#e8eef4" font-size="14" font-family="Helvetica, Arial, sans-serif">in use · fill_first</text>
+  <line x1="348" y1="290" x2="430" y2="290" stroke="#ffb020" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="348" y="274" fill="#ffb020" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">plan limit</text>
+  <rect x="442" y="252" width="230" height="78" rx="10" fill="#132033" stroke="#5a8ab4"/>
+  <text x="458" y="284" fill="#8ec8ff" font-size="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">work</text>
+  <text x="458" y="308" fill="#e8eef4" font-size="14" font-family="Helvetica, Arial, sans-serif">next request only</text>
+  <text x="88" y="372" fill="#8aa0b4" font-size="14" font-family="Helvetica, Arial, sans-serif">Both rows added in this home. A request in flight stays put.</text>
+  <text x="88" y="396" fill="#8aa0b4" font-size="14" font-family="Helvetica, Arial, sans-serif">When every row is out, the turn is refused.</text>
+
+  <rect x="736" y="196" width="400" height="248" rx="14" fill="#14110e" stroke="#ffb020" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="760" y="232" fill="#ffb020" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">ROOT PROFILE</text>
+  <rect x="760" y="260" width="352" height="78" rx="10" fill="#1c1612" stroke="#6a5330"/>
+  <text x="776" y="292" fill="#c4a574" font-size="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">other login</text>
+  <text x="776" y="316" fill="#e8eef4" font-size="14" font-family="Helvetica, Arial, sans-serif">not read by a named profile</text>
+  <text x="760" y="380" fill="#8aa0b4" font-size="14" font-family="Helvetica, Arial, sans-serif">API-key pools may fall back.</text>
+  <text x="760" y="404" fill="#8aa0b4" font-size="14" font-family="Helvetica, Arial, sans-serif">Agent-CLI rows do not.</text>
+
+  <rect x="0" y="520" width="1200" height="104" fill="#070b14"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">
+    <text x="150" y="558" fill="#5a8a6a" font-size="12">CANARY</text>
+    <text x="150" y="586" fill="#e8eef4" font-size="16">11-30 06:58Z</text>
+    <text x="390" y="558" fill="#5a8a6a" font-size="12">STABLE</text>
+    <text x="390" y="586" fill="#e8eef4" font-size="16">v0.23.5</text>
+    <text x="630" y="558" fill="#5a8a6a" font-size="12">STRATEGY</text>
+    <text x="630" y="586" fill="#00d4aa" font-size="16">fill_first</text>
+    <text x="900" y="558" fill="#5a8a6a" font-size="12">PLUGIN PIN</text>
+    <text x="900" y="586" fill="#e8eef4" font-size="16">directsdk 0.5.0</text>
+    <text x="1110" y="558" fill="#5a8a6a" font-size="12">NOTES LIST</text>
+    <text x="1110" y="586" fill="#ffb020" font-size="16">1 bug fix</text>
+  </g>
+</svg>
