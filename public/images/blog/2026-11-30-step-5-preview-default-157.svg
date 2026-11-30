@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <rect width="1200" height="720" fill="#0b1220"/>
+  <text x="60" y="72" font-family="Georgia, serif" font-size="36" fill="#f4f1ea">Step 5 Preview, effort left unset</text>
+  <text x="60" y="108" font-family="ui-monospace, monospace" font-size="16" fill="#9fb0c3">157 Cold Iron questions, thinking left on, n=1. Not the thinking-off rank.</text>
+  <text x="60" y="148" font-family="ui-monospace, monospace" font-size="28" fill="#f4f1ea">121 / 157</text>
+  <text x="230" y="148" font-family="ui-monospace, monospace" font-size="18" fill="#9fb0c3">77.1%  ·  36 misses  ·  0 errors  ·  $0.7782761</text>
+  <g font-family="ui-monospace, monospace" font-size="16" fill="#f4f1ea">
+    <text x="60" y="210" text-anchor="end">Writing</text>
+    <rect x="80" y="194" width="400" height="22" fill="#7dcea0"/>
+    <text x="490" y="210">5/5</text>
+    <text x="60" y="250" text-anchor="end">Tools</text>
+    <rect x="80" y="234" width="400" height="22" fill="#7dcea0"/>
+    <text x="490" y="250">2/2</text>
+    <text x="60" y="290" text-anchor="end">Reasoning</text>
+    <rect x="80" y="274" width="360" height="22" fill="#5dade2"/>
+    <text x="450" y="290">27/30</text>
+    <text x="60" y="330" text-anchor="end">Instruction</text>
+    <rect x="80" y="314" width="333" height="22" fill="#5dade2"/>
+    <text x="423" y="330">25/30</text>
+    <text x="60" y="370" text-anchor="end">Math</text>
+    <rect x="80" y="354" width="307" height="22" fill="#f4d03f"/>
+    <text x="397" y="370">23/30</text>
+    <text x="60" y="410" text-anchor="end">Prose</text>
+    <rect x="80" y="394" width="307" height="22" fill="#f4d03f"/>
+    <text x="397" y="410">23/30</text>
+    <text x="60" y="450" text-anchor="end">Coding</text>
+    <rect x="80" y="434" width="213" height="22" fill="#e67e22"/>
+    <text x="303" y="450">16/30</text>
+  </g>
+  <text x="80" y="500" font-family="ui-monospace, monospace" font-size="14" fill="#9fb0c3">Bar length is the pass rate for that column. Writing and tools are short columns, so a full bar there is 5/5 and 2/2.</text>
+  <text x="80" y="540" font-family="ui-monospace, monospace" font-size="14" fill="#9fb0c3">28 misses stopped at 4,096 completion tokens. 8 misses finished on their own and were still wrong.</text>
+  <text x="80" y="580" font-family="ui-monospace, monospace" font-size="14" fill="#9fb0c3">October effort=low analogue stays filed at 133/157. This chart is the default arm only.</text>
+</svg>
