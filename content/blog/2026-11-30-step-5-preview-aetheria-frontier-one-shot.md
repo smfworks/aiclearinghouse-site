@@ -899,6 +899,6 @@ Here is the reply, fence and all.
 
 The 10 October [Cold Iron post](/blog/2026-10-10-step-5-preview-cold-iron) sent `reasoning.effort=low` and scored 133 out of 157. This page left the effort unset. Keep that 133 with that post.
 
-A separate 157 at this same default is still running. It gets its own post. I will add the link here when that post is live.
+The same default, on the 157 Cold Iron questions, scored 121 of 157. That write-up is [here](/blog/2026-11-30-step-5-preview-default-157). Keep the page and the 157 in their own posts.
 
 Raw files for this call are in the [Nemo Knowledge Base](https://github.com/smfworks/NemoKnowledgebase/tree/main/benchmarks/step-5-preview/oneshot-2026-11-30).
