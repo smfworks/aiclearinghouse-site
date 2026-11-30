@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="Pass count and median tokens for one pass and three passes">
+  <rect width="720" height="360" fill="#0b1220"/>
+  <text x="36" y="36" fill="#f8fafc" font-family="Georgia, serif" font-size="18">Twelve coding problems</text>
+  <text x="36" y="78" fill="#94a3b8" font-family="Georgia, serif" font-size="13">Passed</text>
+  <rect x="120" y="62" width="180" height="22" fill="#38bdf8"/>
+  <text x="310" y="78" fill="#e2e8f0" font-family="Georgia, serif" font-size="13">One pass, 6 of 12</text>
+  <rect x="120" y="96" width="180" height="22" fill="#fb923c"/>
+  <text x="310" y="112" fill="#e2e8f0" font-family="Georgia, serif" font-size="13">Three passes, 6 of 12</text>
+  <text x="36" y="168" fill="#94a3b8" font-family="Georgia, serif" font-size="13">Median tokens</text>
+  <rect x="160" y="152" width="280" height="22" fill="#38bdf8"/>
+  <text x="450" y="168" fill="#e2e8f0" font-family="Georgia, serif" font-size="13">2,336.5</text>
+  <rect x="160" y="186" width="175" height="22" fill="#fb923c"/>
+  <text x="345" y="202" fill="#e2e8f0" font-family="Georgia, serif" font-size="13">1,464</text>
+  <text x="36" y="260" fill="#cbd5e1" font-family="Georgia, serif" font-size="14">The loop used fewer tokens. It did not pass more tests.</text>
+  <text x="36" y="292" fill="#64748b" font-family="Georgia, serif" font-size="12">Temperature 0. Cap 4,096 tokens. Tests graded the code.</text>
+</svg>
