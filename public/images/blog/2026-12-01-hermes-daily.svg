@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 624" width="1200" height="624" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">Retired Codex slugs and the hermes model switch</title>
+  <desc id="heroDesc">Four ChatGPT-sign-in Codex names are past their cutoff. The canary warns. Stable still lists them. The switch is hermes model.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#06141e"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#00d4aa"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="624" fill="url(#bg)"/>
+  <g stroke="#1a2a3a" stroke-width="1" opacity="0.4">
+    <path d="M0 80 H1200 M0 160 H1200 M0 240 H1200 M0 320 H1200 M0 400 H1200 M0 480 H1200"/>
+    <path d="M80 0 V624 M160 0 V624 M240 0 V624 M320 0 V624 M400 0 V624 M480 0 V624 M560 0 V624 M640 0 V624 M720 0 V624 M800 0 V624 M880 0 V624 M960 0 V624 M1040 0 V624 M1120 0 V624"/>
+  </g>
+  <text x="64" y="68" fill="#8aa0b4" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">HERMES CANARY · 2026-12-01 · CODEX SIGN-IN</text>
+  <text x="64" y="116" fill="#e8eef4" font-size="36" font-family="Helvetica, Arial, sans-serif" font-weight="700">Switch the retired slug</text>
+  <text x="64" y="152" fill="#8ec8ff" font-size="18" font-family="Helvetica, Arial, sans-serif">ChatGPT sign-in already returns HTTP 400. The warning is the late arrival.</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <rect x="64" y="188" width="300" height="52" rx="8" fill="#2a1810" stroke="#ff9500"/>
+    <text x="80" y="220" fill="#ff9500" font-size="16">gpt-5.4</text>
+    <text x="250" y="220" fill="#8aa0b4" font-size="13">Aug 31</text>
+    <rect x="64" y="252" width="300" height="52" rx="8" fill="#2a1810" stroke="#ff9500"/>
+    <text x="80" y="284" fill="#ff9500" font-size="16">gpt-5.4-mini</text>
+    <text x="250" y="284" fill="#8aa0b4" font-size="13">Aug 31</text>
+    <rect x="64" y="316" width="300" height="52" rx="8" fill="#2a2010" stroke="#ffb020"/>
+    <text x="80" y="348" fill="#ffb020" font-size="16">gpt-5.3-codex-spark</text>
+    <text x="250" y="348" fill="#8aa0b4" font-size="13">Sep 14</text>
+    <rect x="64" y="380" width="300" height="52" rx="8" fill="#13241f" stroke="#00d4aa"/>
+    <text x="80" y="412" fill="#00d4aa" font-size="16">gpt-5.5</text>
+    <text x="250" y="412" fill="#8aa0b4" font-size="13">Oct 14</text>
+  </g>
+
+  <line x1="390" y1="310" x2="500" y2="310" stroke="#00d4aa" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="400" y="292" fill="#00d4aa" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">hermes model</text>
+
+  <rect x="520" y="188" width="616" height="244" rx="14" fill="#101820" stroke="#00d4aa" stroke-width="2" filter="url(#glow)"/>
+  <text x="548" y="232" fill="#00d4aa" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">PICK A NAME THE ACCOUNT LISTS</text>
+  <text x="548" y="278" fill="#e8eef4" font-size="22" font-family="Helvetica, Arial, sans-serif">gpt-6.1-sol</text>
+  <text x="548" y="306" fill="#8aa0b4" font-size="15" font-family="Helvetica, Arial, sans-serif">suggestion for gpt-5.5 on paid plans, when listed</text>
+  <text x="548" y="348" fill="#e8eef4" font-size="22" font-family="Helvetica, Arial, sans-serif">gpt-6-sol / gpt-6-luna</text>
+  <text x="548" y="376" fill="#8aa0b4" font-size="15" font-family="Helvetica, Arial, sans-serif">suggestions, not an automatic rewrite</text>
+
+  <rect x="64" y="468" width="340" height="100" rx="10" fill="#132033" stroke="#8ec8ff"/>
+  <text x="84" y="504" fill="#8ec8ff" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">CANARY 024413</text>
+  <text x="84" y="534" fill="#e8eef4" font-size="16" font-family="Helvetica, Arial, sans-serif">Warns. Drops the curated four.</text>
+  <rect x="424" y="468" width="340" height="100" rx="10" fill="#2a2010" stroke="#ffb020"/>
+  <text x="444" y="504" fill="#ffb020" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">STABLE v0.23.5</text>
+  <text x="444" y="534" fill="#e8eef4" font-size="16" font-family="Helvetica, Arial, sans-serif">Still lists them. No warning file.</text>
+  <rect x="784" y="468" width="352" height="100" rx="10" fill="#13241f" stroke="#5a8a6a"/>
+  <text x="804" y="504" fill="#5a8a6a" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">OPENAI API KEY</text>
+  <text x="804" y="534" fill="#e8eef4" font-size="16" font-family="Helvetica, Arial, sans-serif">Not flagged. Leave that route.</text>
+</svg>
