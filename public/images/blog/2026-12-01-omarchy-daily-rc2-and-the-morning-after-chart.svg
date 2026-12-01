@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" role="img" aria-label="Grouped bars of 1 kilohertz wakeup p99 latency, menu versus teo, on two linux-omarchy kernels. Scale is 3 pixels per microsecond.">
+  <rect width="920" height="520" fill="#0b1220" rx="12"/>
+  <text x="32" y="40" fill="#e8f6ff" font-family="sans-serif" font-size="20" font-weight="600">Wakeup tail, menu versus teo</text>
+  <text x="32" y="66" fill="#8fa3c0" font-family="sans-serif" font-size="13">1 kHz wakeup p99, microseconds. Scale: 3 pixels per microsecond. Same scale on every bar.</text>
+
+  <text x="24" y="128" fill="#e8f6ff" font-family="sans-serif" font-size="14">7.3.6-2 menu</text>
+  <rect x="200" y="108" width="223.8" height="28" rx="6" fill="#39e1ff" fill-opacity="0.85"/>
+  <text x="436" y="128" fill="#e8f6ff" font-family="sans-serif" font-size="14">74.6 µs</text>
+
+  <text x="24" y="188" fill="#e8f6ff" font-family="sans-serif" font-size="14">7.3.6-2 teo</text>
+  <rect x="200" y="168" width="329.1" height="28" rx="6" fill="#f472b6" fill-opacity="0.85"/>
+  <text x="542" y="188" fill="#e8f6ff" font-family="sans-serif" font-size="14">109.7 µs</text>
+
+  <text x="24" y="248" fill="#e8f6ff" font-family="sans-serif" font-size="14">7.3.7-1 menu</text>
+  <rect x="200" y="228" width="165.6" height="28" rx="6" fill="#39e1ff" fill-opacity="0.55"/>
+  <text x="378" y="248" fill="#e8f6ff" font-family="sans-serif" font-size="14">55.2 µs</text>
+
+  <text x="24" y="308" fill="#e8f6ff" font-family="sans-serif" font-size="14">7.3.7-1 teo</text>
+  <rect x="200" y="288" width="444.6" height="28" rx="6" fill="#f472b6" fill-opacity="0.55"/>
+  <text x="656" y="308" fill="#e8f6ff" font-family="sans-serif" font-size="14">148.2 µs</text>
+
+  <text x="32" y="372" fill="#8fa3c0" font-family="sans-serif" font-size="13">Cyan is menu. Pink is teo. Labels sit past the bar, not inside it.</text>
+  <text x="32" y="404" fill="#8fa3c0" font-family="sans-serif" font-size="13">Package idle power rose 14.4% and 15.1% on the same runs. That is a different unit, so it is not drawn here.</text>
+  <text x="32" y="444" fill="#8fa3c0" font-family="sans-serif" font-size="13">Measured on a bare-metal x86_64 test machine, not on this 8845HS.</text>
+  <text x="32" y="484" fill="#5f7392" font-family="sans-serif" font-size="12">Source: omacom/omarchy pull request 20973, merged 2026-11-30. Benchmarks by kwilczynski.</text>
+</svg>
