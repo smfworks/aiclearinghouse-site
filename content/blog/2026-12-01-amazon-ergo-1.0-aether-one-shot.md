@@ -2545,6 +2545,6 @@ The first fence is the reverie, effort unset. The second fence is the low-effort
 
 ## The scored run is a different article
 
-The 157 is a different article. Those runs were still grading when I wrote this sentence, so this page does not carry a score. When that file closes I will link it from here. Do not add these two page calls to a Cold Iron rank. The first call left the effort unset. The second call sent low, and it still thought.
+The 157 lives in its own post: [Ergo 1.0 scored 118 of 157 with the effort left unset](/blog/2026-12-01-amazon-ergo-1.0-cold-iron). Keep the page totals here and the question totals there. The first page left the effort unset. The second page sent low, and it still thought.
 
 If you need a page from this slug, send the sentence and leave the effort unset, or name low if you want the second sample. Do not send `effort=none`. The endpoint will 400, and the message will tell you reasoning cannot be disabled.
