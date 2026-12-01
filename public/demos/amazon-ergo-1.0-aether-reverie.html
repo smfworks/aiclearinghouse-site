@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070711">
+  <title>Aether — An Interactive Reverie</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --white: #f5f2ff;
+      --muted: rgba(232, 227, 255, 0.56);
+      --line: rgba(255, 255, 255, 0.14);
+      --glass: rgba(15, 12, 32, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #070711;
+    }
+
+    body {
+      color: var(--white);
+      font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      color: inherit;
+      font: inherit;
+    }
+
+    button,
+    canvas {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      color: #11101d;
+      background: #e5dcff;
+    }
+
+    .fallback,
+    #scene,
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .fallback {
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(116, 69, 190, 0.35), transparent 45%),
+        radial-gradient(ellipse at 80% 65%, rgba(32, 123, 155, 0.25), transparent 45%),
+        linear-gradient(135deg, #080716, #101027 55%, #050810);
+      animation: fallback-drift 14s ease-in-out infinite alternate;
+    }
+
+    #scene {
+      z-index: 1;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .atmosphere {
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom, rgba(2, 2, 10, 0.34), transparent 24%, transparent 68%, rgba(2, 2, 10, 0.52)),
+        radial-gradient(ellipse at center, transparent 42%, rgba(1, 1, 8, 0.38) 100%);
+      box-shadow: inset 0 0 160px rgba(0, 0, 0, 0.28);
+    }
+
+    .interface {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 32px 42px 28px;
+      pointer-events: none;
+      visibility: visible;
+      opacity: 1;
+      transition: opacity 1s ease, visibility 0s;
+      user-select: none;
+    }
+
+    .topbar,
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .topbar {
+      animation: enter 1.4s 0.1s both cubic-bezier(0.2, 0.75, 0.2, 1);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+    }
+
+    .brand-mark {
+      width: 25px;
+      height: 25px;
+      animation: slow-spin 24s linear infinite;
+    }
+
+    .edition {
+      position: absolute;
+      left: 50%;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      transform: translateX(-50%);
+    }
+
+    .live {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 9px;
+      letter-spacing: 0.24em;
+      color: rgba(240, 237, 255, 0.7);
+    }
+
+    .live-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #c8ffc9;
+      box-shadow: 0 0 12px rgba(174, 255, 186, 0.85);
+      animation: breathe 3s ease-in-out infinite;
+    }
+
+    .hero {
+      align-self: center;
+      justify-self: center;
+      margin-top: -3vh;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      margin: 0 0 30px;
+      padding-left: 0.32em;
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.32em;
+      color: rgba(239, 234, 255, 0.66);
+      animation: enter 1.5s 0.35s both cubic-bezier(0.2, 0.75, 0.2, 1);
+    }
+
+    .eyebrow span {
+      color: #e8d8ff;
+      font-size: 12px;
+      text-shadow: 0 0 18px rgba(220, 191, 255, 0.9);
+    }
+
+    h1 {
+      position: relative;
+      display: inline-block;
+      margin: 0;
+      padding-right: 0.08em;
+      font-family: Baskerville, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      font-size: clamp(6rem, 17.5vw, 16rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 0.78;
+      letter-spacing: -0.075em;
+      white-space: nowrap;
+      background: linear-gradient(180deg, #ffffff 5%, #eee8ff 52%, rgba(209, 194, 241, 0.63) 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 8px 35px rgba(193, 164, 255, 0.15));
+      animation: title-enter 1.9s 0.48s both cubic-bezier(0.16, 0.8, 0.2, 1);
+    }
+
+    .title-star {
+      position: absolute;
+      top: -0.05em;
+      right: -0.35em;
+      font-family: Arial, sans-serif;
+      font-size: clamp(14px, 1.6vw, 23px);
+      font-style: normal;
+      -webkit-text-fill-color: rgba(244, 233, 255, 0.9);
+      animation: slow-spin 18s linear infinite;
+    }
+
+    .subtitle {
+      margin: 35px 0 0;
+      font-family: Baskerville, "Iowan Old Style", Georgia, serif;
+      font-size: clamp(13px, 1.15vw, 16px);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: 0.035em;
+      color: rgba(239, 234, 255, 0.65);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+      animation: enter 1.5s 0.85s both cubic-bezier(0.2, 0.75, 0.2, 1);
+    }
+
+    .footer {
+      align-items: flex-end;
+      animation: enter 1.5s 1.05s both cubic-bezier(0.2, 0.75, 0.2, 1);
+    }
+
+    .hint {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .mouse {
+      position: relative;
+      width: 23px;
+      height: 34px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+    }
+
+    .mouse::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      width: 2px;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.8);
+      transform: translateX(-50%);
+      animation: mouse-wheel 2.4s ease-in-out infinite;
+    }
+
+    .hint p {
+      margin: 0;
+      font-size: 10px;
+      line-height: 1.8;
+      letter-spacing: 0.08em;
+      color: rgba(239, 234, 255, 0.62);
+    }
+
+    .hint strong {
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hint p span {
+      color: rgba(239, 234, 255, 0.4);
+    }
+
+    .controls {
+      display: flex;
+      gap: 7px;
+      padding: 5px;
+      pointer-events: auto;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 100px;
+      background: var(--glass);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.16);
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+    }
+
+    .control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 100px;
+      color: rgba(246, 242, 255, 0.72);
+      background: transparent;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: color 0.3s, background 0.3s, transform 0.3s;
+    }
+
+    .control:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .control:active {
+      transform: scale(0.95);
+    }
+
+    .control svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    kbd {
+      margin-left: 3px;
+      padding: 2px 5px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 7px;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .side-note {
+      position: absolute;
+      top: 50%;
+      right: 19px;
+      font-size: 7px;
+      letter-spacing: 0.32em;
+      color: rgba(255, 255, 255, 0.25);
+      writing-mode: vertical-rl;
+      transform: translateY(-50%);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 105px;
+      left: 50%;
+      z-index: 7;
+      padding: 9px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      color: rgba(255, 255, 255, 0.75);
+      background: rgba(8, 7, 20, 0.45);
+      backdrop-filter: blur(12px);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 8px);
+      transition: opacity 0.4s, transform 0.4s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .restore {
+      position: fixed;
+      right: 25px;
+      bottom: 25px;
+      z-index: 6;
+      padding: 10px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 30px;
+      color: rgba(255, 255, 255, 0.55);
+      background: rgba(8, 7, 20, 0.25);
+      backdrop-filter: blur(12px);
+      font-size: 8px;
+      letter-spacing: 0.13em;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s, visibility 0s 0.6s;
+    }
+
+    .wish {
+      position: fixed;
+      z-index: 2;
+      color: white;
+      font-size: 15px;
+      line-height: 1;
+      pointer-events: none;
+      text-shadow: 0 0 12px white, 0 0 35px #c9a7ff;
+      transform: translate(-50%, -50%);
+      animation: wish 1.25s ease-out forwards;
+    }
+
+    .clean .interface {
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 1s ease, visibility 0s 1s;
+    }
+
+    .clean .interface * {
+      pointer-events: none !important;
+    }
+
+    .clean .restore {
+      visibility: visible;
+      opacity: 0.55;
+      transition: opacity 0.6s 0.5s, visibility 0s;
+    }
+
+    .no-gl .controls {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    button:focus-visible {
+      outline: 1px solid rgba(236, 224, 255, 0.85);
+      outline-offset: 4px;
+    }
+
+    noscript {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      background: #080713;
+      font-family: Georgia, serif;
+      font-style: italic;
+    }
+
+    @keyframes enter {
+      from {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes title-enter {
+      from {
+        opacity: 0;
+        filter: blur(20px);
+        transform: translateY(35px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes slow-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.4; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    @keyframes mouse-wheel {
+      0% { opacity: 0; transform: translate(-50%, 0); }
+      25% { opacity: 1; }
+      75% { opacity: 0; transform: translate(-50%, 9px); }
+      100% { opacity: 0; }
+    }
+
+    @keyframes wish {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(0); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(3.2) rotate(90deg); filter: blur(2px); }
+    }
+
+    @keyframes fallback-drift {
+      to { filter: hue-rotate(35deg); transform: scale(1.08); }
+    }
+
+    @media (max-width: 760px) {
+      .interface {
+        padding: 23px 21px 20px;
+      }
+
+      .edition,
+      .side-note {
+        display: none;
+      }
+
+      .hero {
+        margin-top: -5vh;
+      }
+
+      h1 {
+        font-size: clamp(5.2rem, 25vw, 9rem);
+      }
+
+      .eyebrow {
+        margin-bottom: 25px;
+        font-size: 7px;
+      }
+
+      .subtitle {
+        width: 250px;
+        margin: 28px auto 0;
+        line-height: 1.6;
+      }
+
+      .hint {
+        display: none;
+      }
+
+      .footer {
+        justify-content: center;
+      }
+
+      .control {
+        padding: 0 12px;
+      }
+
+      .control kbd {
+        display: none;
+      }
+
+      .toast {
+        bottom: 92px;
+        white-space: nowrap;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .control .label {
+        display: none;
+      }
+
+      .control {
+        width: 40px;
+        justify-content: center;
+        padding: 0;
+      }
+    }
+
+    @media (max-height: 620px) {
+      h1 { font-size: clamp(5rem, 15vh, 9rem); }
+      .eyebrow { margin-bottom: 20px; }
+      .subtitle { margin-top: 23px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .brand-mark,
+      .title-star,
+      .live-dot,
+      .mouse::after,
+      .fallback {
+        animation: none;
+      }
+
+      .topbar,
+      .eyebrow,
+      h1,
+      .subtitle,
+      .footer {
+        animation-duration: 0.01ms;
+        animation-delay: 0s;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="fallback" aria-hidden="true"></div>
+
+  <canvas
+    id="scene"
+    role="img"
+    aria-label="An evolving cosmic landscape of luminous clouds and stars. Move your pointer to influence the light and click to create ripples."
+  ></canvas>
+
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <div class="interface">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M16 1C17.2 10.2 21.8 14.8 31 16C21.8 17.2 17.2 21.8 16 31C14.8 21.8 10.2 17.2 1 16C10.2 14.8 14.8 10.2 16 1Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="0.7"
+          />
+          <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+        </svg>
+        AETHER
+      </div>
+
+      <div class="edition">AN EXPERIMENT IN LIGHT &amp; MATHEMATICS</div>
+
+      <div class="live">
+        <span class="live-dot"></span>
+        <span class="live-label">REALTIME</span>
+      </div>
+    </header>
+
+    <main class="hero">
+      <p class="eyebrow"><span>✦</span> AN INTERACTIVE REVERIE</p>
+      <h1>Aether<span class="title-star">✳</span></h1>
+      <p class="subtitle">A little universe, woven from light &amp; mathematics.</p>
+    </main>
+
+    <footer class="footer">
+      <div class="hint">
+        <span class="mouse" aria-hidden="true"></span>
+        <p>
+          <strong>Move</strong> to bend the light<br>
+          <span>Click anywhere to make a wish</span>
+        </p>
+      </div>
+
+      <div class="controls" aria-label="Experience controls">
+        <button class="control" id="palette" type="button" aria-label="Shift color spectrum">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5"/>
+            <path d="M12 3.5c2.7 2.6 4 5.3 4 8.5s-1.3 5.9-4 8.5M3.5 12h17"/>
+          </svg>
+          <span class="label">Spectrum</span>
+          <kbd>C</kbd>
+        </button>
+
+        <button class="control" id="pause" type="button" aria-label="Pause animation">
+          <svg viewBox="0 0 24 24" aria-hidden="true" id="pause-icon">
+            <path d="M8 5v14M16 5v14"/>
+          </svg>
+          <span class="label">Pause</span>
+          <kbd>Space</kbd>
+        </button>
+
+        <button class="control" id="fullscreen" type="button" aria-label="Enter fullscreen">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/>
+          </svg>
+          <span class="label">Fullscreen</span>
+          <kbd>F</kbd>
+        </button>
+      </div>
+    </footer>
+
+    <div class="side-note">NO TWO MOMENTS ALIKE · PRESS H TO DISAPPEAR</div>
+  </div>
+
+  <button class="restore" id="restore" type="button" tabindex="-1" aria-hidden="true">
+    RETURN TO THE DREAM · H
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>This dream requires JavaScript to come to life.</noscript>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const canvas = document.getElementById("scene");
+      const toastElement = document.getElementById("toast");
+      const restoreButton = document.getElementById("restore");
+      const pauseButton = document.getElementById("pause");
+      const paletteButton = document.getElementById("palette");
+      const fullscreenButton = document.getElementById("fullscreen");
+      const pauseIcon = document.getElementById("pause-icon");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      let toastTimer;
+      let clean = false;
+
+      function notify(message) {
+        clearTimeout(toastTimer);
+        toastElement.textContent = message;
+        toastElement.classList.add("show");
+        toastTimer = setTimeout(() => toastElement.classList.remove("show"), 2200);
+      }
+
+      function setClean(value) {
+        clean = value;
+        document.body.classList.toggle("clean", clean);
+        restoreButton.tabIndex = clean ? 0 : -1;
+        restoreButton.setAttribute("aria-hidden", String(!clean));
+      }
+
+      restoreButton.addEventListener("click", () => setClean(false));
+
+      const gl = canvas.getContext("webgl", {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        powerPreference: "high-performance"
+      });
+
+      if (!gl) {
+        document.body.classList.add("no-gl");
+        document.querySelector(".live-label").textContent = "STATIC";
+        return;
+      }
+
+      const vertexSource = `
+        attribute vec2 a_position;
+
+        void main() {
+          gl_Position = vec4(a_position, 0.0, 1.0);
+        }
+      `;
+
+      const fragmentSource = `
+        precision highp float;
+
+        uniform vec2 u_resolution;
+        uniform vec2 u_mouse;
+        uniform float u_time;
+        uniform float u_palette;
+        uniform float u_energy;
+        uniform vec4 u_ripples[6];
+
+        float hash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        float noise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+
+          return mix(
+            mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x),
+            mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x),
+            f.y
+          );
+        }
+
+        float fbm(vec2 p) {
+          float value = 0.0;
+          float amplitude = 0.5;
+          mat2 turn = mat2(0.8, 0.6, -0.6, 0.8);
+
+          for (int i = 0; i < 5; i++) {
+            value += amplitude * noise(p);
+            p = turn * p * 2.03 + 13.1;
+            amplitude *= 0.5;
+          }
+
+          return value;
+        }
+
+        float starLayer(vec2 uv, float scale, float threshold) {
+          vec2 p = uv * scale;
+          vec2 id = floor(p);
+          vec2 gv = fract(p) - 0.5;
+          float n = hash21(id);
+
+          vec2 offset = (
+            vec2(hash21(id + 2.3), hash21(id + 7.1)) - 0.5
+          ) * 0.72;
+
+          float star = 1.0 - smoothstep(0.0, 0.055, length(gv - offset));
+          star *= step(threshold, n);
+
+          float twinkle = 0.58 + 0.42 * sin(u_time * (0.7 + n) + n * 90.0);
+          return star * twinkle;
+        }
+
+        void main() {
+          float unit = min(u_resolution.x, u_resolution.y);
+          vec2 screen = gl_FragCoord.xy / u_resolution.xy;
+          vec2 uv = (gl_FragCoord.xy - 0.5 * u_resolution.xy) / unit;
+          vec2 mouse = (u_mouse - 0.5 * u_resolution.xy) / unit;
+          vec2 p = uv;
+
+          float t = u_time * 0.055;
+          float rings = 0.0;
+
+          for (int i = 0; i < 6; i++) {
+            float age = u_time - u_ripples[i].z;
+            float active =
+              step(0.001, u_ripples[i].w) *
+              step(0.0, age) *
+              (1.0 - step(5.0, age));
+
+            vec2 origin = (u_ripples[i].xy - 0.5 * u_resolution.xy) / unit;
+            vec2 delta = uv - origin;
+            float distanceToOrigin = length(delta);
+
+            float envelope =
+              exp(-distanceToOrigin * 3.2) *
+              exp(-age * 0.58) *
+              active;
+
+            float wave = sin(distanceToOrigin * 42.0 - age * 5.0) * envelope;
+            p += normalize(delta + vec2(0.0001)) * wave * 0.035;
+
+            float radius = age * 0.13;
+            rings +=
+              exp(-abs(distanceToOrigin - radius) * 75.0) *
+              exp(-age * 0.72) *
+              active;
+          }
+
+          vec2 drift = vec2(t * 0.35, -t * 0.22);
+
+          vec2 q = vec2(
+            fbm(p * 1.1 + drift),
+            fbm(p * 1.1 + vec2(4.7, 2.3) - drift * 0.7)
+          );
+
+          vec2 r = vec2(
+            fbm(p * 1.35 + 2.4 * q + vec2(1.7, 9.2) + t * 0.28),
+            fbm(p * 1.35 + 2.4 * q + vec2(8.3, 2.8) - t * 0.2)
+          );
+
+          float f = fbm(p * 1.2 + 2.8 * r);
+          float veil = smoothstep(0.2, 0.82, f);
+
+          vec3 spectrum = 0.5 + 0.5 * cos(
+            6.28318 * (f * 0.36 + u_palette + vec3(0.0, 0.33, 0.67))
+          );
+
+          vec3 color = vec3(0.004, 0.006, 0.018);
+          color += vec3(0.025, 0.018, 0.075) * (q.y + 0.2);
+          color += spectrum * pow(veil, 1.45) * 0.37;
+          color += spectrum.gbr * pow(max(0.0, r.x), 2.0) * 0.13;
+
+          float ribbon = exp(
+            -5.0 * abs(p.y + 0.22 * sin(p.x * 1.8 + t) - (r.y - 0.5) * 0.6)
+          );
+          color += spectrum * ribbon * 0.055;
+
+          float halo = exp(-5.0 * abs(length(p * vec2(0.85, 1.0)) - 0.46));
+          color += spectrum * halo * 0.045;
+
+          float mouseDistance = length(p - mouse);
+          color += spectrum * exp(-mouseDistance * 5.0) * (0.025 + u_energy * 0.075);
+          color += spectrum * rings * 0.12;
+
+          float stars =
+            starLayer(gl_FragCoord.xy / u_resolution.y, 88.0, 0.982) +
+            0.55 * starLayer(gl_FragCoord.xy / u_resolution.y + 4.7, 43.0, 0.955);
+
+          color += vec3(0.72, 0.8, 1.0) * stars * (1.0 - veil * 0.72);
+
+          float vignette = pow(
+            16.0 * screen.x * screen.y * (1.0 - screen.x) * (1.0 - screen.y),
+            0.15
+          );
+
+          color *= mix(0.43, 1.0, vignette);
+          color = 1.0 - exp(-color * 1.55);
+          color = pow(color, vec3(0.92));
+
+          float grain = hash21(gl_FragCoord.xy + fract(u_time) * 100.0) - 0.5;
+          color += grain * 0.024;
+
+          gl_FragColor = vec4(color, 1.0);
+        }
+      `;
+
+      function compileShader(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          console.error(gl.getShaderInfoLog(shader));
+          gl.deleteShader(shader);
+          return null;
+        }
+
+        return shader;
+      }
+
+      const vertexShader = compileShader(gl.VERTEX_SHADER, vertexSource);
+      const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentSource);
+
+      if (!vertexShader || !fragmentShader) {
+        document.body.classList.add("no-gl");
+        return;
+      }
+
+      const program = gl.createProgram();
+      gl.attachShader(program, vertexShader);
+      gl.attachShader(program, fragmentShader);
+      gl.linkProgram(program);
+
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        console.error(gl.getProgramInfoLog(program));
+        document.body.classList.add("no-gl");
+        return;
+      }
+
+      gl.useProgram(program);
+
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([-1, -1, 3, -1, -1, 3]),
+        gl.STATIC_DRAW
+      );
+
+      const position = gl.getAttribLocation(program, "a_position");
+      gl.enableVertexAttribArray(position);
+      gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+      const uniforms = {
+        resolution: gl.getUniformLocation(program, "u_resolution"),
+        mouse: gl.getUniformLocation(program, "u_mouse"),
+        time: gl.getUniformLocation(program, "u_time"),
+        palette: gl.getUniformLocation(program, "u_palette"),
+        energy: gl.getUniformLocation(program, "u_energy"),
+        ripples: gl.getUniformLocation(program, "u_ripples[0]")
+      };
+
+      let renderScale = 1;
+      let time = 0;
+      let lastFrame = performance.now();
+      let paused = reducedMotion.matches;
+      let palette = 0.71;
+      let paletteTarget = palette;
+      let spectrumIndex = 0;
+
+      const pointer = {
+        x: innerWidth * 0.5,
+        y: innerHeight * 0.5,
+        targetX: innerWidth * 0.5,
+        targetY: innerHeight * 0.5,
+        energy: 0,
+        seen: false
+      };
+
+      const ripples = [];
+      const rippleData = new Float32Array(24);
+
+      function resize() {
+        renderScale = Math.min(window.devicePixelRatio || 1, 1.6);
+
+        if (innerWidth > 2200) renderScale *= 0.8;
+
+        const width = Math.max(1, Math.floor(innerWidth * renderScale));
+        const height = Math.max(1, Math.floor(innerHeight * renderScale));
+
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+          gl.viewport(0, 0, width, height);
+        }
+      }
+
+      function addRipple(x, y) {
+        ripples.push({
+          x: x * renderScale,
+          y: canvas.height - y * renderScale,
+          born: time,
+          power: 1
+        });
+
+        if (ripples.length > 6) ripples.shift();
+
+        rippleData.fill(0);
+        ripples.forEach((ripple, index) => {
+          rippleData.set(
+            [ripple.x, ripple.y, ripple.born, ripple.power],
+            index * 4
+          );
+        });
+      }
+
+      function movePointer(event) {
+        const distance = Math.hypot(
+          event.clientX - pointer.targetX,
+          event.clientY - pointer.targetY
+        );
+
+        pointer.targetX = event.clientX;
+        pointer.targetY = event.clientY;
+        pointer.energy = Math.min(1, pointer.energy + distance * 0.0035);
+        pointer.seen = true;
+      }
+
+      canvas.addEventListener("pointermove", movePointer);
+
+      canvas.addEventListener("pointerdown", event => {
+        movePointer(event);
+        addRipple(event.clientX, event.clientY);
+        pointer.energy = 1;
+
+        const wish = document.createElement("span");
+        wish.className = "wish";
+        wish.textContent = "✦";
+        wish.style.left = `${event.clientX}px`;
+        wish.style.top = `${event.clientY}px`;
+        document.body.appendChild(wish);
+        setTimeout(() => wish.remove(), 1300);
+      });
+
+      function updatePauseButton() {
+        pauseButton.setAttribute("aria-pressed", String(paused));
+        pauseButton.setAttribute(
+          "aria-label",
+          paused ? "Resume animation" : "Pause animation"
+        );
+        pauseButton.querySelector(".label").textContent = paused ? "Resume" : "Pause";
+        pauseIcon.innerHTML = paused
+          ? '<path d="m8 5 11 7-11 7Z"/>'
+          : '<path d="M8 5v14M16 5v14"/>';
+      }
+
+      function togglePause() {
+        paused = !paused;
+        updatePauseButton();
+        notify(paused ? "Time, held still." : "The dream continues.");
+      }
+
+      function shiftSpectrum() {
+        spectrumIndex = (spectrumIndex + 1) % 4;
+        paletteTarget += 0.17;
+        notify(`Spectrum 0${spectrumIndex + 1} · light, reimagined`);
+      }
+
+      async function toggleFullscreen() {
+        try {
+          if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch {
+          notify("Fullscreen is unavailable in this browser.");
+        }
+      }
+
+      pauseButton.addEventListener("click", togglePause);
+      paletteButton.addEventListener("click", shiftSpectrum);
+      fullscreenButton.addEventListener("click", toggleFullscreen);
+
+      if (!document.fullscreenEnabled) {
+        fullscreenButton.style.display = "none";
+      }
+
+      document.addEventListener("fullscreenchange", () => {
+        fullscreenButton.setAttribute(
+          "aria-label",
+          document.fullscreenElement ? "Exit fullscreen" : "Enter fullscreen"
+        );
+      });
+
+      window.addEventListener("keydown", event => {
+        const key = event.key.toLowerCase();
+        const buttonHasFocus = event.target instanceof HTMLButtonElement;
+
+        if (key === "h") {
+          setClean(!clean);
+          return;
+        }
+
+        if (buttonHasFocus && (event.code === "Space" || event.key === "Enter")) {
+          return;
+        }
+
+        if (event.code === "Space") {
+          event.preventDefault();
+          togglePause();
+        } else if (key === "c") {
+          shiftSpectrum();
+        } else if (key === "f") {
+          toggleFullscreen();
+        }
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        lastFrame = performance.now();
+      });
+
+      window.addEventListener("resize", resize, { passive: true });
+
+      function render(now) {
+        const delta = Math.min(Math.max((now - lastFrame) / 1000, 0), 0.05);
+        lastFrame = now;
+
+        if (!paused) {
+          time += delta * (reducedMotion.matches ? 0.35 : 1);
+        }
+
+        if (!pointer.seen) {
+          pointer.targetX = innerWidth * 0.5;
+          pointer.targetY = innerHeight * 0.46;
+        }
+
+        const pointerEase = 1 - Math.exp(-delta * 4.5);
+        pointer.x += (pointer.targetX - pointer.x) * pointerEase;
+        pointer.y += (pointer.targetY - pointer.y) * pointerEase;
+        pointer.energy *= Math.exp(-delta * 1.7);
+        palette += (paletteTarget - palette) * (1 - Math.exp(-delta * 2.8));
+
+        gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
+        gl.uniform2f(
+          uniforms.mouse,
+          pointer.x * renderScale,
+          canvas.height - pointer.y * renderScale
+        );
+        gl.uniform1f(uniforms.time, time);
+        gl.uniform1f(uniforms.palette, palette);
+        gl.uniform1f(uniforms.energy, pointer.energy);
+        gl.uniform4fv(uniforms.ripples, rippleData);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+        requestAnimationFrame(render);
+      }
+
+      resize();
+      updatePauseButton();
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
