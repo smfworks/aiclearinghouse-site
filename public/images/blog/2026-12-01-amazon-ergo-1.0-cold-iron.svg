@@ -14,8 +14,8 @@
   <text x="64" y="280" fill="#9eb0c0" font-family="Helvetica, Arial, sans-serif" font-size="18">Effort low</text>
   <rect x="240" y="256" width="532" height="36" rx="6" fill="#00d4aa"/>
   <text x="790" y="281" fill="#e8eef4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20">111 / 157</text>
-  <text x="64" y="380" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="18">Both arms: 2 tool errors (HTTP 404, no tool endpoint). Every graded row still spent reasoning tokens.</text>
+  <text x="64" y="380" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="18">First pair had 2 tool errors each. Later unset runs passed both tool rows.</text>
   <text x="64" y="430" fill="#5a8a6a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">Unset $0.978555 · 1,046.5 s · payload reasoning=null</text>
   <text x="64" y="458" fill="#5a8a6a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">Low $0.999056 · 1,057.7 s · payload effort=low · still thinks</text>
-  <text x="64" y="560" fill="#5a6a7a" font-family="Helvetica, Arial, sans-serif" font-size="16">Not a ranked Cold Iron row. n=1 each. Lead, not a lock.</text>
+  <text x="64" y="560" fill="#5a6a7a" font-family="Helvetica, Arial, sans-serif" font-size="16">Unset n=3: 118, 116, 112. Mean 115.3. Filed row stays 118. Not a ranked board row.</text>
 </svg>
