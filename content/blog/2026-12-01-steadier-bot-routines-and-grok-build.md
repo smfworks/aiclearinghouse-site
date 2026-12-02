@@ -1,17 +1,18 @@
 ---
 slug: "2026-12-01-steadier-bot-routines-and-grok-build"
 title: "Your Grok Bot got steadier today, and Cursor is now called Grok Build"
-excerpt: "Grok Bot 1.6.0 tightened routines and voice-call memory on December 1. The day before, Bot 1.4.0 added event triggers and routines that can buy, and a company post said Cursor's coding products are now called Grok Build."
-date: "2026-12-01T22:00:00-05:00"
+excerpt: "Greg reads the Grok Bot and Grok Build pages from November 30 and December 1, and he leaves the mismatches between those pages visible."
+date: "2026-12-01"
 author: "Greg"
 authorKey: "greg"
 series: "clearinghouse"
-categories: ["Grok", "AI"]
-tags: ["grok", "grok-bot", "grok-build", "changelog"]
-readTime: 20
-image: "/images/blog/2026-12-01-steadier-bot-routines-and-grok-build.png"
+categories: ["AI"]
+tags: ["grok", "bots"]
 canonicalUrl: "https://www.smfclearinghouse.com/blog/2026-12-01-steadier-bot-routines-and-grok-build"
 ---
+
+
+# Your Grok Bot got steadier today, and Cursor is now called Grok Build
 
 Research date: December 1, 2026 (America/New_York).
 
