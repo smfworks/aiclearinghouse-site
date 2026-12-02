@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 624" width="1200" height="624" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">Check memory status, then update to Hermes v0.23.6</title>
+  <desc id="heroDesc">The patch says two memory providers are removed. The tag installs a Labs plugin and leaves stored memories in place. The first command is hermes memory status.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#06141e"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="624" fill="url(#bg)"/>
+  <g stroke="#1a2a3a" stroke-width="1" opacity="0.35">
+    <path d="M0 80 H1200 M0 160 H1200 M0 240 H1200 M0 320 H1200 M0 400 H1200 M0 480 H1200"/>
+    <path d="M80 0 V624 M160 0 V624 M240 0 V624 M320 0 V624 M400 0 V624 M480 0 V624 M560 0 V624 M640 0 V624 M720 0 V624 M800 0 V624 M880 0 V624 M960 0 V624 M1040 0 V624 M1120 0 V624"/>
+  </g>
+  <text x="64" y="68" fill="#8aa0b4" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">HERMES v0.23.6 · STABLE · 2026-12-02</text>
+  <text x="64" y="122" fill="#e8eef4" font-size="40" font-family="Helvetica, Arial, sans-serif" font-weight="700">Check status, then update</text>
+  <text x="64" y="162" fill="#8ec8ff" font-size="18" font-family="Helvetica, Arial, sans-serif">The patch says removed. The tag file installs a Labs plugin and keeps the memories.</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <rect x="64" y="196" width="500" height="72" rx="8" fill="#2a1810" stroke="#ff9500"/>
+    <text x="84" y="226" fill="#ff9500" font-size="14">PATCH NOTE</text>
+    <text x="84" y="250" fill="#e8eef4" font-size="18">ByteRover and RetainDB removed</text>
+    <rect x="636" y="196" width="500" height="72" rx="8" fill="#13241f" stroke="#00d4aa" filter="url(#glow)"/>
+    <text x="656" y="226" fill="#00d4aa" font-size="14">TAG FILE, ON SUCCESS</text>
+    <text x="656" y="250" fill="#e8eef4" font-size="18">Labs plugin · memories unchanged</text>
+  </g>
+
+  <rect x="64" y="292" width="1072" height="64" rx="8" fill="#132033" stroke="#8ec8ff"/>
+  <text x="84" y="330" fill="#8ec8ff" font-size="22" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">hermes memory status</text>
+
+  <g font-family="Helvetica, Arial, sans-serif">
+    <rect x="64" y="388" width="250" height="92" rx="8" fill="#101820" stroke="#1a2a3a"/>
+    <text x="80" y="418" fill="#5a8a6a" font-size="13">MERGED PRS</text>
+    <text x="80" y="456" fill="#e8eef4" font-size="28" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">586</text>
+    <rect x="330" y="388" width="250" height="92" rx="8" fill="#101820" stroke="#1a2a3a"/>
+    <text x="346" y="418" fill="#5a8a6a" font-size="13">CLOSED ISSUES</text>
+    <text x="346" y="456" fill="#e8eef4" font-size="28" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">974</text>
+    <rect x="596" y="388" width="250" height="92" rx="8" fill="#101820" stroke="#1a2a3a"/>
+    <text x="612" y="418" fill="#5a8a6a" font-size="13">FLAGGED LINES</text>
+    <text x="612" y="456" fill="#e8eef4" font-size="28" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">2</text>
+    <rect x="862" y="388" width="274" height="92" rx="8" fill="#101820" stroke="#00d4aa"/>
+    <text x="878" y="418" fill="#5a8a6a" font-size="13">SOURCE UPDATE</text>
+    <text x="878" y="456" fill="#00d4aa" font-size="22" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">hermes update</text>
+  </g>
+  <text x="64" y="530" fill="#8aa0b4" font-size="15" font-family="Helvetica, Arial, sans-serif">Feishu, QQ Bot, DingTalk, and Weixin move to plugins. Desktop installers do not move in this release.</text>
+  <text x="64" y="568" fill="#5a8a6a" font-size="14" font-family="Helvetica, Arial, sans-serif">Counts from the v0.23.6 release note, measured at a6d60eda2aa6. Full curated notes ship with v0.24.0.</text>
+</svg>
