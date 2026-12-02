@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" role="img" aria-label="Bar chart of 59 Omarchy commits since 10:00 UTC on December 1, by author. Scale is 16 pixels per commit.">
+  <rect width="920" height="500" fill="#0b1220" rx="12"/>
+  <text x="32" y="40" fill="#e8f6ff" font-family="sans-serif" font-size="20" font-weight="600">Who landed the 59 commits</text>
+  <text x="32" y="66" fill="#8fa3c0" font-family="sans-serif" font-size="13">quattro, since 10:00 UTC December 1. Scale: 16 pixels per commit. Same scale on every bar.</text>
+
+  <text x="24" y="118" fill="#e8f6ff" font-family="sans-serif" font-size="14">Omarchybot</text>
+  <rect x="200" y="98" width="368" height="28" rx="6" fill="#39e1ff" fill-opacity="0.9"/>
+  <text x="580" y="118" fill="#e8f6ff" font-family="sans-serif" font-size="14">23</text>
+
+  <text x="24" y="170" fill="#e8f6ff" font-family="sans-serif" font-size="14">Hansson</text>
+  <rect x="200" y="150" width="320" height="28" rx="6" fill="#39e1ff" fill-opacity="0.7"/>
+  <text x="532" y="170" fill="#e8f6ff" font-family="sans-serif" font-size="14">20</text>
+
+  <text x="24" y="222" fill="#e8f6ff" font-family="sans-serif" font-size="14">Beganovic</text>
+  <rect x="200" y="202" width="208" height="28" rx="6" fill="#39e1ff" fill-opacity="0.55"/>
+  <text x="420" y="222" fill="#e8f6ff" font-family="sans-serif" font-size="14">13</text>
+
+  <text x="24" y="274" fill="#e8f6ff" font-family="sans-serif" font-size="14">Zhou</text>
+  <rect x="200" y="254" width="16" height="28" rx="4" fill="#f472b6" fill-opacity="0.85"/>
+  <text x="228" y="274" fill="#e8f6ff" font-family="sans-serif" font-size="14">1</text>
+
+  <text x="24" y="326" fill="#e8f6ff" font-family="sans-serif" font-size="14">Alcantara</text>
+  <rect x="200" y="306" width="16" height="28" rx="4" fill="#f472b6" fill-opacity="0.7"/>
+  <text x="228" y="326" fill="#e8f6ff" font-family="sans-serif" font-size="14">1</text>
+
+  <text x="24" y="378" fill="#e8f6ff" font-family="sans-serif" font-size="14">Reyna</text>
+  <rect x="200" y="358" width="16" height="28" rx="4" fill="#f472b6" fill-opacity="0.55"/>
+  <text x="228" y="378" fill="#e8f6ff" font-family="sans-serif" font-size="14">1</text>
+
+  <text x="32" y="424" fill="#8fa3c0" font-family="sans-serif" font-size="13">Cyan is more than one commit. Pink is a single commit. The number sits past the bar, not inside it.</text>
+  <text x="32" y="452" fill="#8fa3c0" font-family="sans-serif" font-size="13">Hansson is David Heinemeier Hansson. Beganovic is Emir Beganović. Sixty merges include one release-branch backport, not drawn here.</text>
+  <text x="32" y="480" fill="#5f7392" font-family="sans-serif" font-size="12">Source: GitHub commits API, omacom/omarchy, since 2026-12-01T10:00:00Z. 23 + 20 + 13 + 1 + 1 + 1 = 59.</text>
+</svg>
