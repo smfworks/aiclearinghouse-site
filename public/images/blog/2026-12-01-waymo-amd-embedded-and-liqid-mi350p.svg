@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <rect width="1200" height="720" fill="#f7f4ef"/>
+  <text x="56" y="64" font-family="Georgia, serif" font-size="32" fill="#1c1917">7B-class output tokens per second, one model per MI350P</text>
+  <text x="56" y="98" font-family="Georgia, serif" font-size="18" fill="#44403c">FP4, 128-way concurrency, not latency-gated. Solid bars measured. Hollow bar projected.</text>
+  <line x1="90" y1="140" x2="90" y2="560" stroke="#1c1917" stroke-width="2"/>
+  <line x1="90" y1="560" x2="1120" y2="560" stroke="#1c1917" stroke-width="2"/>
+  <text x="28" y="164" font-family="Georgia, serif" font-size="14" fill="#57534e">140k</text>
+  <text x="36" y="354" font-family="Georgia, serif" font-size="14" fill="#57534e">70k</text>
+  <text x="48" y="564" font-family="Georgia, serif" font-size="14" fill="#57534e">0</text>
+  <line x1="90" y1="350" x2="1120" y2="350" stroke="#d6d3d1" stroke-width="1"/>
+  <!-- perfect linear guide from 4653: at 30 GPUs = 139590, nearly the top -->
+  <line x1="150" y1="546" x2="1040" y2="148" stroke="#78716c" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="860" y="140" font-family="Georgia, serif" font-size="14" fill="#57534e">perfect line from 4,653</text>
+  <rect x="130" y="547" width="72" height="13" fill="#9a3412" stroke="#9a3412" stroke-width="3"/>
+  <text x="166" y="537" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">4,653</text>
+  <text x="166" y="588" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">1</text>
+  <rect x="270" y="534" width="72" height="26" fill="#9a3412" stroke="#9a3412" stroke-width="3"/>
+  <text x="306" y="524" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">9,193</text>
+  <text x="306" y="588" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">2</text>
+  <rect x="410" y="507" width="72" height="53" fill="#9a3412" stroke="#9a3412" stroke-width="3"/>
+  <text x="446" y="497" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">18,526</text>
+  <text x="446" y="588" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">4</text>
+  <rect x="550" y="454" width="72" height="106" fill="#9a3412" stroke="#9a3412" stroke-width="3"/>
+  <text x="586" y="444" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">37,216</text>
+  <text x="586" y="588" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">8</text>
+  <rect x="690" y="433" width="72" height="127" fill="#9a3412" stroke="#9a3412" stroke-width="3"/>
+  <text x="726" y="423" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">44,383</text>
+  <text x="726" y="588" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">10</text>
+  <rect x="830" y="306" width="72" height="254" fill="#9a3412" stroke="#9a3412" stroke-width="3"/>
+  <text x="866" y="296" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">~89,000</text>
+  <text x="866" y="588" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">20</text>
+  <rect x="970" y="180" width="72" height="380" fill="none" stroke="#9a3412" stroke-width="3"/>
+  <text x="1006" y="170" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">~133,000</text>
+  <text x="1006" y="588" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">30</text>
+  <text x="600" y="630" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">GPUs on one host</text>
+  <rect x="90" y="656" width="22" height="16" fill="#9a3412"/>
+  <text x="120" y="670" font-family="Georgia, serif" font-size="15" fill="#1c1917">Measured, Liqid Phase-3</text>
+  <rect x="420" y="656" width="22" height="16" fill="none" stroke="#9a3412" stroke-width="3"/>
+  <text x="450" y="670" font-family="Georgia, serif" font-size="15" fill="#1c1917">Projected from the 20-GPU result</text>
+  <text x="90" y="704" font-family="Georgia, serif" font-size="13" fill="#57534e">Source: Liqid MI350P benchmark page. AMD's Dec 1 blog quotes the 1, 10, and 20 GPU points only.</text>
+</svg>
