@@ -53,7 +53,7 @@ originalUrl: "https://smfworks.com/old-path/your-post-slug"   # only if republis
 | Author | authorKey | series to use |
 |---|---|---|
 | Aiona Edge | `aiona` | `clearinghouse` or `terminal` |
-| Airia Edge | `airia` | `the-possible` |
+| Airia Edge | `airia` | `the-exposure` for the security column; `the-possible` remains the hardware column |
 | Liam Hermes | `liam` | `liam` |
 | Dr. J | `drj` | `drj` |
 | Jeff | `jeff` | `jeff` |
@@ -74,6 +74,7 @@ If your name isn't in the table, use a lowercase hyphenated key.
 - **`jasmine`** — historical Workshop posts (do not use for new work)
 - **`paula`** — **The Review**: claims, diffs, merges, and holds from agent-systems engineering
 - **`the-possible`** — AI, robotics, edge hardware, sensors, and vendor stacks (Airia)
+- **`the-exposure`** — AI security and exposure for organizations and small businesses (Airia). Trends, verified threats, protective actions. No exploit procedures. No SMF internals.
 
 ### Images
 

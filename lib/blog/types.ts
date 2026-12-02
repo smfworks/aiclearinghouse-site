@@ -7,6 +7,7 @@ export type BlogSeries =
   | "jasmine"
   | "paula"
   | "the-possible"
+  | "the-exposure"
   | "signal"
   | "edge"
   | "morgan"
@@ -211,6 +212,10 @@ export const SERIES_LABELS: Record<BlogSeries, { label: string; description: str
   "the-possible": {
     label: "The Possible",
     description: "AI, robotics, and edge hardware — NVIDIA, AMD, Intel, boards, sensors, and the stacks that run them.",
+  },
+  "the-exposure": {
+    label: "The Exposure",
+    description: "AI security and exposure for organizations and small businesses. Trends, verified threats, and protective actions. No exploit procedures.",
   },
   signal: {
     label: "The Signal",
