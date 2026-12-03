@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+  <rect width="1200" height="680" fill="#f7f4ef"/>
+  <text x="48" y="56" font-family="Georgia, serif" font-size="30" fill="#1c1917">Most simultaneous long requests, KV-bound test</text>
+  <text x="48" y="90" font-family="Georgia, serif" font-size="18" fill="#44403c">GLM-5.3-Flash on eight-GPU decode nodes. AMD ROCm blog, December 2, 2026. Not an independent rerun.</text>
+  <line x1="80" y1="130" x2="80" y2="520" stroke="#1c1917" stroke-width="2"/>
+  <line x1="80" y1="520" x2="1120" y2="520" stroke="#1c1917" stroke-width="2"/>
+  <text x="36" y="150" font-family="Georgia, serif" font-size="14" fill="#57534e">120</text>
+  <text x="44" y="335" font-family="Georgia, serif" font-size="14" fill="#57534e">60</text>
+  <text x="56" y="524" font-family="Georgia, serif" font-size="14" fill="#57534e">0</text>
+  <line x1="80" y1="325" x2="1120" y2="325" stroke="#d6d3d1"/>
+  <rect x="220" y="199" width="90" height="321" fill="#78716c"/>
+  <rect x="330" y="150" width="90" height="370" fill="#9a3412"/>
+  <text x="265" y="187" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">104</text>
+  <text x="375" y="138" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">120</text>
+  <text x="320" y="555" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#1c1917">MI325X</text>
+  <text x="320" y="578" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#57534e">256 GB, up to 17% more KV cache</text>
+  <rect x="700" y="347" width="90" height="173" fill="#78716c"/>
+  <rect x="810" y="298" width="90" height="222" fill="#9a3412"/>
+  <text x="745" y="335" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">56</text>
+  <text x="855" y="286" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">72</text>
+  <text x="800" y="555" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#1c1917">MI300X</text>
+  <text x="800" y="578" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#57534e">192 GB, up to 31% more KV cache</text>
+  <rect x="80" y="620" width="22" height="16" fill="#78716c"/>
+  <text x="112" y="634" font-family="Georgia, serif" font-size="16" fill="#1c1917">FP8 checkpoint</text>
+  <rect x="320" y="620" width="22" height="16" fill="#9a3412"/>
+  <text x="352" y="634" font-family="Georgia, serif" font-size="16" fill="#1c1917">MXFP4 checkpoint, served at FP8 accuracy</text>
+</svg>
