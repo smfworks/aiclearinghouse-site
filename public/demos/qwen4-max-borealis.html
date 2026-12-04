@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#040711"/>
+<meta name="description" content="BOREALIS — an interactive aurora borealis, painted in a single file by one fragment shader."/>
+<title>BOREALIS — a nocturne in light</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='24' font-size='24' fill='%237dffc4'%3E✦%3C/text%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italiana&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   BOREALIS · stylesheet
+   ============================================================ */
+:root{
+  --ink:        #e8f3ff;
+  --ink-dim:    rgba(206,228,255,.62);
+  --ink-faint:  rgba(180,214,255,.38);
+  --mint:       #7dffc4;
+  --ice:        #9fd8ff;
+  --hairline:   rgba(190,225,255,.22);
+  --serif:      'Italiana', 'Didot', 'Bodoni MT', 'Times New Roman', serif;
+  --text:       'Cormorant Garamond', 'Georgia', serif;
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+html,body{ height:100%; overflow:hidden; }
+body{
+  background:
+    radial-gradient(120% 90% at 72% 8%,  #0a1a2f 0%, transparent 60%),
+    radial-gradient(100% 70% at 28% 22%, rgba(18,78,68,.55) 0%, transparent 55%),
+    linear-gradient(#020409, #071224 55%, #04101c);
+  color:var(--ink);
+  font-family:var(--text);
+  -webkit-font-smoothing:antialiased;
+  user-select:none;
+  -webkit-user-select:none;
+  cursor:default;
+}
+::selection{ background:rgba(125,255,196,.25); }
+
+/* ---------- canvas ---------- */
+#scene{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; z-index:0;
+}
+
+/* ---------- graceful fallback if WebGL is unavailable ---------- */
+body.no-gl #scene{ display:none; }
+body.no-gl::before{
+  content:''; position:fixed; inset:-20%; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(42% 36% at 30% 28%, rgba(60,255,170,.22), transparent 70%),
+    radial-gradient(46% 42% at 66% 22%, rgba(120,80,255,.18), transparent 70%),
+    radial-gradient(36% 30% at 50% 42%, rgba(40,200,220,.15), transparent 70%);
+  filter:blur(34px);
+  animation:drift 26s ease-in-out infinite alternate;
+}
+@keyframes drift{ to{ transform:translate(4%,-3%) scale(1.08) rotate(2deg); } }
+
+/* ---------- cursor glow ---------- */
+#glow{
+  position:fixed; left:0; top:0; z-index:2;
+  width:340px; height:340px; margin:-170px 0 0 -170px;
+  border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle, rgba(140,255,210,.10) 0%, rgba(120,180,255,.05) 38%, transparent 68%);
+  mix-blend-mode:screen;
+  opacity:0; transition:opacity 1.2s ease;
+  will-change:transform;
+}
+@media (pointer:coarse){ #glow{ display:none; } }
+
+/* ---------- poster frame ---------- */
+.frame{ position:fixed; inset:18px; z-index:3; pointer-events:none; opacity:.5; }
+.frame i{ position:absolute; width:22px; height:22px; border:0 solid var(--hairline); }
+.frame i:nth-child(1){ left:0;  top:0;    border-left-width:1px; border-top-width:1px; }
+.frame i:nth-child(2){ right:0; top:0;    border-right-width:1px; border-top-width:1px; }
+.frame i:nth-child(3){ left:0;  bottom:0; border-left-width:1px; border-bottom-width:1px; }
+.frame i:nth-child(4){ right:0; bottom:0; border-right-width:1px; border-bottom-width:1px; }
+.frame b{
+  position:absolute; top:-7px; left:50%; transform:translateX(-50%);
+  font-size:9px; color:var(--ink-faint); font-weight:400;
+}
+
+/* ---------- header / footer meta ---------- */
+.meta{
+  position:fixed; left:0; right:0; z-index:4;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:30px 42px; pointer-events:none;
+  font-size:10px; letter-spacing:.34em; text-transform:uppercase;
+  color:var(--ink-faint); font-weight:500;
+  opacity:0; animation:fadeIn 2s ease 2.3s forwards;
+}
+.meta.top{ top:0; }
+.meta.bottom{ bottom:0; align-items:flex-end; }
+.meta .loc{ font-style:italic; text-transform:none; letter-spacing:.12em; font-size:13px; color:var(--ink-dim); }
+
+/* ---------- hero ---------- */
+.hero{
+  position:fixed; inset:0; z-index:4;
+  display:grid; place-items:center;
+  pointer-events:none; text-align:center;
+}
+.hero-inner{ transform:translateY(-4vh); animation:float 11s ease-in-out infinite alternate; will-change:transform; }
+@keyframes float{ from{ transform:translateY(calc(-4vh - 6px)); } to{ transform:translateY(calc(-4vh + 6px)); } }
+
+.hero-halo{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:min(920px,120vw); height:420px; z-index:-1;
+  background:radial-gradient(ellipse, rgba(3,6,14,.44) 0%, transparent 66%);
+}
+.eyebrow{
+  font-size:11px; letter-spacing:.58em; text-transform:uppercase; font-weight:500;
+  color:rgba(158,226,200,.78); margin-bottom:2.2rem; padding-left:.58em;
+  opacity:0; animation:fadeUp 1.8s cubic-bezier(.16,1,.3,1) 1.7s forwards;
+}
+.title{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(3.2rem, 13vw, 10rem);
+  line-height:1; letter-spacing:.16em; margin-right:-.16em;
+  color:#f2f8ff; pointer-events:auto;
+  text-shadow:
+    0 0 18px rgba(125,255,196,.30),
+    0 0 64px rgba(90,170,255,.24),
+    0 2px 26px rgba(0,0,0,.40);
+}
+.title span{
+  display:inline-block; opacity:0;
+  animation:riseIn 1.5s cubic-bezier(.16,1,.3,1) var(--d, .6s) forwards;
+  transition:text-shadow .6s ease, transform .6s ease;
+}
+.title span:hover{
+  transform:translateY(-5px);
+  text-shadow:0 0 26px rgba(125,255,196,.65), 0 0 90px rgba(120,200,255,.45);
+}
+@keyframes riseIn{
+  from{ opacity:0; transform:translateY(28px); filter:blur(12px); }
+  to  { opacity:1; transform:translateY(0);    filter:blur(0); }
+}
+.divider{
+  display:flex; align-items:center; gap:16px;
+  width:min(300px,60vw); margin:2.1rem auto 1.6rem;
+  opacity:0; animation:fadeUp 1.8s ease 2s forwards;
+}
+.divider::before,.divider::after{
+  content:''; flex:1; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(190,225,255,.55));
+}
+.divider::after{ background:linear-gradient(90deg, rgba(190,225,255,.55), transparent); }
+.divider b{ font-size:9px; color:var(--ice); font-weight:400; }
+.sub{
+  font-style:italic; font-weight:300;
+  font-size:clamp(1.05rem, 2.3vw, 1.4rem);
+  letter-spacing:.05em; color:var(--ink-dim);
+  opacity:0; animation:fadeUp 1.8s ease 2.2s forwards;
+}
+@keyframes fadeUp{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes fadeIn{ to{ opacity:1; } }
+
+/* ---------- hint / toast ---------- */
+.hint{
+  position:fixed; bottom:32px; left:50%; transform:translateX(-50%);
+  z-index:4; pointer-events:none;
+  font-size:10px; letter-spacing:.32em; text-transform:uppercase;
+  color:var(--ink-faint); white-space:nowrap;
+  opacity:0; animation:fadeIn 2s ease 3s forwards;
+}
+#toast{
+  position:fixed; bottom:92px; left:50%; z-index:5;
+  transform:translateX(-50%) translateY(6px);
+  font-style:italic; font-size:15px; letter-spacing:.06em;
+  color:rgba(190,240,215,.9); pointer-events:none;
+  opacity:0; transition:opacity .6s ease, transform .6s ease;
+  text-shadow:0 0 20px rgba(125,255,196,.35);
+}
+#toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ---------- sound toggle ---------- */
+.snd{
+  pointer-events:auto; display:flex; align-items:center; gap:12px;
+  background:none; border:none; cursor:pointer;
+  color:var(--ink-dim); font-family:var(--text);
+  font-size:10px; letter-spacing:.32em; text-transform:uppercase;
+  transition:color .4s ease;
+}
+.snd:hover{ color:var(--ink); }
+.snd:focus-visible{ outline:1px solid rgba(160,230,255,.8); outline-offset:5px; border-radius:24px; }
+.snd .orb{
+  width:40px; height:40px; border-radius:50%;
+  border:1px solid var(--hairline);
+  display:flex; align-items:center; justify-content:center; gap:2.5px;
+  transition:border-color .4s ease, box-shadow .4s ease;
+}
+.snd:hover .orb{ border-color:rgba(190,235,255,.55); box-shadow:0 0 24px rgba(125,255,196,.22); }
+.snd .orb i{
+  width:2px; height:5px; background:currentColor; border-radius:1px;
+  transform-origin:center; transition:height .4s ease;
+}
+.snd.on{ color:var(--mint); }
+.snd.on .orb{ border-color:rgba(125,255,196,.55); box-shadow:0 0 28px rgba(125,255,196,.30); }
+.snd.on .orb i{ animation:eq 1.1s ease-in-out infinite alternate; }
+.snd.on .orb i:nth-child(1){ animation-delay:0s;   }
+.snd.on .orb i:nth-child(2){ animation-delay:.22s; }
+.snd.on .orb i:nth-child(3){ animation-delay:.44s; }
+.snd.on .orb i:nth-child(4){ animation-delay:.11s; }
+@keyframes eq{ from{ height:4px; } to{ height:15px; } }
+
+/* ---------- intro veil ---------- */
+#veil{
+  position:fixed; inset:0; z-index:10; background:#010208;
+  pointer-events:none;
+  animation:veilOut 2.2s ease .25s forwards;
+}
+@keyframes veilOut{ to{ opacity:0; visibility:hidden; } }
+
+/* ---------- small screens ---------- */
+@media (max-width:720px){
+  .meta{ padding:24px 26px; }
+  .meta .loc, .meta .file{ display:none; }
+  .hint{ font-size:9px; letter-spacing:.22em; bottom:26px; }
+  .frame{ inset:12px; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .hero-inner{ animation:none; transform:translateY(-4vh); }
+  .title span, .eyebrow, .divider, .sub, .meta, .hint{ animation-duration:.01s; animation-delay:0s; }
+  #veil{ animation-duration:.6s; }
+  .snd.on .orb i{ animation:none; height:10px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="scene" role="img" aria-label="A living night sky: green and violet aurora curtains ripple above dark arctic mountains, reflected in a still lake under a crescent moon and falling snow."></canvas>
+<div id="glow"></div>
+
+<div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><b>✦</b></div>
+
+<header class="meta top" aria-hidden="true">
+  <span>66°33′ N &nbsp;·&nbsp; 25°44′ E</span>
+  <span class="file">one file · zero libraries · pure light</span>
+</header>
+
+<main class="hero">
+  <div class="hero-inner">
+    <div class="hero-halo" aria-hidden="true"></div>
+    <p class="eyebrow">— &nbsp;a nocturne in light&nbsp; —</p>
+    <h1 class="title" aria-label="BOREALIS"><span aria-hidden="true" style="--d:.55s">B</span><span aria-hidden="true" style="--d:.64s">O</span><span aria-hidden="true" style="--d:.73s">R</span><span aria-hidden="true" style="--d:.82s">E</span><span aria-hidden="true" style="--d:.91s">A</span><span aria-hidden="true" style="--d:1.0s">L</span><span aria-hidden="true" style="--d:1.09s">I</span><span aria-hidden="true" style="--d:1.18s">S</span></h1>
+    <div class="divider" aria-hidden="true"><b>✦</b></div>
+    <p class="sub">the sky remembers every wish you never spoke aloud</p>
+  </div>
+</main>
+
+<p class="hint" id="hint">drift to stir the sky &nbsp;·&nbsp; click to make a wish</p>
+<div id="toast" role="status"></div>
+
+<footer class="meta bottom">
+  <span class="loc">— somewhere above the arctic circle, some winter night</span>
+  <button class="snd" id="sndBtn" aria-pressed="false" aria-label="Toggle ambient sound">
+    <span>sound</span>
+    <span class="orb" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+</footer>
+
+<div id="veil" aria-hidden="true"></div>
+
+<script>
+/* ============================================================
+   BOREALIS · engine
+   One fragment shader paints the entire world.
+   ============================================================ */
+(function(){
+'use strict';
+
+/* ---------------- shaders ---------------- */
+const VERT = 'attribute vec2 aPos; void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }';
+
+const FRAG = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+
+uniform vec2  uRes;
+uniform float uTime;
+uniform vec2  uMouse;     /* smoothed, uv space */
+uniform float uEnergy;    /* cursor excitement 0..1.4 */
+uniform vec4  uShoot;     /* x, y, startTime, seed */
+
+/* ---- noise toolkit ---- */
+float hash21(vec2 p){
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+float noise(vec2 p){
+  vec2 i = floor(p), f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  float a = hash21(i);
+  float b = hash21(i + vec2(1.0, 0.0));
+  float c = hash21(i + vec2(0.0, 1.0));
+  float d = hash21(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+const mat2 M2 = mat2(1.6, 1.2, -1.2, 1.6);
+float fbm(vec2 p){
+  float v = 0.0, a = 0.5;
+  for(int i = 0; i < 4; i++){ v += a * noise(p); p = M2 * p; a *= 0.5; }
+  return v;
+}
+float fbm3(vec2 p){
+  float v = 0.0, a = 0.5;
+  for(int i = 0; i < 3; i++){ v += a * noise(p); p = M2 * p; a *= 0.5; }
+  return v;
+}
+
+/* ---- stars: hashed cells, twinkle, diffraction spikes on the bright ones ---- */
+vec3 starLayer(vec2 p, float scale, float t, float th){
+  vec2 q  = p * scale;
+  vec2 id = floor(q);
+  vec2 gv = fract(q) - 0.5;
+  float h = hash21(id);
+  vec3 col = vec3(0.0);
+  if(h > th){
+    vec2 off = vec2(hash21(id + 11.1), hash21(id + 27.7)) - 0.5;
+    vec2 dv  = gv - off * 0.72;
+    float d  = length(dv);
+    float mag = pow(hash21(id + 3.3), 6.0);
+    float tw  = 0.55 + 0.45 * sin(t * (0.6 + 2.5 * h) + h * 61.0);
+    float b   = (0.0016 + 0.012 * mag) / (d * d + 0.0009) * tw;
+    vec3 tint = mix(vec3(0.72, 0.82, 1.0), vec3(1.0, 0.88, 0.75), hash21(id + 9.2));
+    col += tint * b;
+    if(mag > 0.75){
+      float sp = exp(-abs(dv.x) * 46.0) * exp(-dv.y * dv.y * 900.0)
+               + exp(-abs(dv.y) * 46.0) * exp(-dv.x * dv.x * 900.0);
+      col += tint * sp * 0.35 * tw;
+    }
+  }
+  return col;
+}
+
+/* ---- aurora: three warped curtains, green hem fading to violet, pink fringe ---- */
+vec3 aurora(vec2 uv, vec2 p, float t){
+  vec3 col = vec3(0.0);
+  float mx    = uMouse.x;
+  float bend  = uEnergy * 0.09 * exp(-pow((uv.x - mx) * 3.2, 2.0));
+  float boost = 1.0 + uEnergy * 0.9 * exp(-pow((uv.x - mx) * 2.6, 2.0));
+  float drift = (uMouse.x - 0.5) * 0.30;
+  for(int i = 0; i < 3; i++){
+    float fi = float(i);
+    float x  = p.x * (1.0 + 0.24 * fi) + fi * 7.31 + drift * (1.0 + 0.3 * fi);
+    float w  = fbm(vec2(x * 1.15 + t * (0.05 + 0.023 * fi), fi * 3.7 + t * 0.043));
+    float edge = 0.585 + 0.075 * fi + (w - 0.47) * 0.34 + bend;
+    float d  = uv.y - edge;
+    float lower = smoothstep(-0.012, 0.014, d);
+    float upper = exp(-max(d, 0.0) * (3.4 - 0.5 * fi));
+    float rays  = noise(vec2(x * 16.0 + w * 5.0, fi * 9.1 + t * 0.22));
+    rays = 0.30 + 0.85 * pow(rays, 1.6);
+    rays *= 0.75 + 0.45 * noise(vec2(x * 46.0 - t * 0.35, fi * 4.0));
+    float inten = lower * upper * rays * boost * (0.85 - 0.22 * fi);
+    vec3 c = mix(vec3(0.10, 0.95, 0.45), vec3(0.08, 0.65, 0.75), smoothstep(0.02, 0.22, d));
+    c = mix(c, vec3(0.42, 0.18, 0.85), smoothstep(0.16, 0.42, d));
+    col += c * inten;
+    col += vec3(0.95, 0.35, 0.55) * exp(-abs(d) * 55.0) * 0.16 * rays * boost * (1.0 - 0.3 * fi);
+  }
+  return col;
+}
+
+/* ---- crescent moon with a cool halo ---- */
+vec3 moon(vec2 uv, float aspect, vec2 par){
+  vec2 mp = vec2(0.775, 0.815) + par * 0.004;
+  vec2 dv = (uv - mp) * vec2(aspect, 1.0);
+  float d = length(dv);
+  float r = 0.030;
+  float disc = 1.0 - smoothstep(r * 0.94, r, d);
+  float sh   = 1.0 - smoothstep(r * 0.80, r * 1.02, length(dv - vec2(0.013, 0.007)));
+  float cres = clamp(disc - sh * 0.95, 0.0, 1.0);
+  float tex  = 0.88 + 0.12 * noise(uv * 260.0);
+  vec3 col = vec3(0.86, 0.92, 1.0) * cres * 0.9 * tex;
+  col += vec3(0.45, 0.58, 0.85) * (0.00035 / (d * d + 0.0006)) * 0.55;
+  return col;
+}
+
+/* ---- shooting star (a wish) ---- */
+vec3 shooting(vec2 p, float t, float aspect){
+  vec3 col = vec3(0.0);
+  float age = t - uShoot.z;
+  if(uShoot.z > 0.0 && age > 0.0 && age < 1.6){
+    float sd = uShoot.w;
+    vec2 dir   = normalize(vec2(-0.72 - 0.35 * fract(sd * 7.31), -0.26 - 0.22 * fract(sd * 3.17)));
+    vec2 start = (uShoot.xy - 0.5) * vec2(aspect, 1.0);
+    vec2 head  = start + dir * 0.95 * age;
+    vec2 tail  = head - dir * 0.17 * smoothstep(0.0, 0.18, age);
+    vec2 pa = p - tail, ba = head - tail;
+    float hh = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-5), 0.0, 1.0);
+    float d  = length(pa - ba * hh);
+    float fade = (1.0 - age / 1.6) * smoothstep(0.0, 0.07, age);
+    float b = exp(-d * d * 7000.0) * fade * (0.35 + 0.65 * hh * hh);
+    col += vec3(0.80, 0.90, 1.0) * b * 1.5;
+    col += vec3(1.0) * exp(-d * d * 45000.0) * fade * 1.2;
+  }
+  return col;
+}
+
+/* ---- mountain ridges, kissed by aurora light ---- */
+vec3 mountains(vec3 col, vec2 uv, vec2 p, vec2 par){
+  float h = uv.y;
+  float x1 = p.x + par.x * 0.012;
+  float r1 = 0.372 + 0.125 * fbm3(vec2(x1 * 1.05 + 4.7, 2.3)) + 0.018 * noise(vec2(x1 * 5.0, 7.0));
+  float m1 = 1.0 - smoothstep(r1 - 0.002, r1 + 0.002, h);
+  vec3 mc1 = mix(vec3(0.020, 0.042, 0.070), vec3(0.010, 0.020, 0.040), 1.0 - smoothstep(r1 - 0.12, r1, h));
+  col = mix(col, mc1, m1);
+  col += vec3(0.15, 0.55, 0.40) * exp(-abs(h - r1) * 160.0) * 0.10;
+  float x2 = p.x + par.x * 0.026;
+  float r2 = 0.330 + 0.085 * fbm3(vec2(x2 * 1.6 + 9.2, 5.1)) + 0.012 * noise(vec2(x2 * 7.0, 3.0));
+  float m2 = 1.0 - smoothstep(r2 - 0.0015, r2 + 0.0015, h);
+  vec3 mc2 = mix(vec3(0.010, 0.020, 0.036), vec3(0.004, 0.008, 0.018), 1.0 - smoothstep(r2 - 0.10, r2, h));
+  col = mix(col, mc2, m2);
+  col += vec3(0.12, 0.45, 0.35) * exp(-abs(h - r2) * 200.0) * 0.10;
+  return col;
+}
+
+/* ---- the whole sky, evaluated once per pixel (also used for the reflection) ---- */
+vec3 render(vec2 uv, vec2 p, float t, vec2 par, float aspect){
+  vec3 top = vec3(0.004, 0.006, 0.020);
+  vec3 mid = vec3(0.012, 0.030, 0.060);
+  vec3 hor = vec3(0.030, 0.070, 0.100);
+  vec3 col = mix(hor, mid, smoothstep(0.30, 0.55, uv.y));
+  col = mix(col, top, smoothstep(0.55, 1.0, uv.y));
+  col += vec3(0.03, 0.10, 0.08) * exp(-pow((uv.y - 0.63) * 2.6, 2.0));
+  float sfade = smoothstep(0.30, 0.50, uv.y);
+  col += starLayer(p + par * 0.006 + vec2(0.0, t * 0.0004), 24.0, t, 0.80) * sfade;
+  col += starLayer(p + par * 0.013 + vec2(3.7, t * 0.0007), 47.0, t, 0.86) * sfade * 0.8;
+  col += moon(uv, aspect, par);
+  col += aurora(uv, p, t);
+  col += shooting(p, t, aspect);
+  col = mix(col, vec3(0.035, 0.075, 0.100), exp(-max(uv.y - 0.30, 0.0) * 9.0) * 0.40);
+  col = mountains(col, uv, p, par);
+  return col;
+}
+
+/* ---- foreground snowfall ---- */
+float snowLayer(vec2 p, float t, float sc, float sp, float th){
+  vec2 q = p * sc;
+  q.y += t * sp;
+  q.x += sin(t * 0.25 + p.y * 2.0) * 0.35 + t * 0.02;
+  vec2 id = floor(q), gv = fract(q) - 0.5;
+  float h = hash21(id);
+  float s = 0.0;
+  if(h > th){
+    vec2 off = vec2(hash21(id + 1.7), hash21(id + 4.3)) - 0.5;
+    float d = length(gv - off * 0.7);
+    s = (1.0 - smoothstep(0.0, 0.10, d)) * (0.35 + 0.65 * hash21(id + 8.9));
+    s *= 0.6 + 0.4 * sin(t * 1.5 + h * 40.0);
+  }
+  return s;
+}
+
+void main(){
+  vec2 uv = gl_FragCoord.xy / uRes;
+  float aspect = uRes.x / uRes.y;
+  vec2 p   = (uv - 0.5) * vec2(aspect, 1.0);
+  vec2 par = uMouse - 0.5;
+  float t  = uTime;
+  float H  = 0.30;                       /* waterline */
+  vec3 col;
+
+  if(uv.y >= H){
+    col = render(uv, p, t, par, aspect);
+  } else {
+    /* the lake: mirrored sky, rippled by depth */
+    float depth = H - uv.y;
+    float dn = depth / H;
+    float rip  = noise(vec2(p.x * 26.0, uv.y * 70.0 - t * 0.55));
+    float rip2 = noise(vec2(p.x * 63.0 + 7.0, uv.y * 150.0 - t * 0.95));
+    vec2 off = vec2((rip - 0.5) * 0.010, (rip2 - 0.5) * 0.022) * (0.25 + dn * 2.2);
+    vec2 ruv = vec2(uv.x + off.x, 2.0 * H - uv.y + off.y);
+    vec2 rp  = (ruv - 0.5) * vec2(aspect, 1.0);
+    vec3 refl = render(ruv, rp, t, par, aspect);
+    float fres = mix(0.62, 0.22, dn);
+    col = vec3(0.003, 0.008, 0.016) + refl * fres * vec3(0.85, 0.95, 1.0);
+    /* moonlight glitter path */
+    float gx = (uv.x - (0.775 + par.x * 0.004)) * aspect;
+    float path = exp(-gx * gx * 160.0);
+    float glit = pow(noise(vec2(p.x * 90.0, uv.y * 160.0 - t * 1.6)), 3.0);
+    col += vec3(0.55, 0.68, 0.95) * path * glit * 0.55 * (1.0 - dn * 0.6);
+    /* faint sheen lines drifting across the water */
+    float sheen = pow(noise(vec2(uv.y * 180.0 - t * 0.7, p.x * 1.5)), 6.0);
+    col += vec3(0.10, 0.30, 0.28) * sheen * 0.20 * (1.0 - dn);
+    col *= 1.0 - 0.35 * exp(-depth * 220.0);
+  }
+
+  /* snowfall in front of everything */
+  col += vec3(0.75, 0.85, 1.0) * (snowLayer(p, t, 8.0, 0.16, 0.90) * 0.20
+                                + snowLayer(p + 7.0, t, 14.0, 0.28, 0.93) * 0.12);
+
+  /* grade: breathing exposure, filmic curve, vignette, grain */
+  col *= 1.0 + 0.05 * sin(t * 0.11);
+  col = 1.0 - exp(-col * 2.1);
+  col = pow(col, vec3(0.92));
+  vec2 vq = uv - vec2(0.5, 0.52);
+  col *= 1.0 - 0.34 * pow(length(vq * vec2(1.05, 1.0)) * 1.25, 2.4);
+  col += (hash21(gl_FragCoord.xy + fract(t) * 373.0) - 0.5) * 0.028;
+
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+/* ---------------- WebGL setup ---------------- */
+const canvas = document.getElementById('scene');
+let gl = null, prog = null, U = {}, running = false;
+
+function setupGL(){
+  gl = canvas.getContext('webgl', { antialias:false, alpha:false, powerPreference:'high-performance' })
+    || canvas.getContext('experimental-webgl');
+  if(!gl){ document.body.classList.add('no-gl'); return false; }
+  function sh(type, src){
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)){
+      console.error(gl.getShaderInfoLog(s)); return null;
+    }
+    return s;
+  }
+  const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+  if(!vs || !fs){ document.body.classList.add('no-gl'); return false; }
+  prog = gl.createProgram();
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog, gl.LINK_STATUS)){ document.body.classList.add('no-gl'); return false; }
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'aPos');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  ['uRes','uTime','uMouse','uEnergy','uShoot'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+  return true;
+}
+if(!setupGL()) return;
+
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); running = false; });
+canvas.addEventListener('webglcontextrestored', () => { if(setupGL()){ resize(); running = true; requestAnimationFrame(loop); } });
+
+/* ---------------- state ---------------- */
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse  = matchMedia('(pointer: coarse)').matches;
+const timeScale = reduced ? 0.35 : 1.0;
+const maxScale  = Math.min(window.devicePixelRatio || 1, 2);
+let resScale    = Math.min(maxScale, 1.5);
+let t = 0, last = 0, ema = 1/60, frames = 0;
+let mx = 0.5, my = 0.62, tx = 0.5, ty = 0.62;   /* smoothed / target mouse (uv) */
+let gx = innerWidth/2, gy = innerHeight/2, cgx = gx, cgy = gy;
+let energy = 0, lastMove = -10, held = false;
+let shoot = [0, 0, -10, 0];
+let nextShoot = 3.0;
+
+function resize(){
+  canvas.width  = Math.max(2, Math.floor(innerWidth  * resScale));
+  canvas.height = Math.max(2, Math.floor(innerHeight * resScale));
+  gl.viewport(0, 0, canvas.width, canvas.height);
+}
+addEventListener('resize', resize);
+resize();
+
+/* ---------------- interaction ---------------- */
+const glow = document.getElementById('glow');
+const heroInner = document.querySelector('.hero-inner');
+
+addEventListener('pointermove', e => {
+  tx = e.clientX / innerWidth;
+  ty = 1 - e.clientY / innerHeight;
+  gx = e.clientX; gy = e.clientY;
+  lastMove = t;
+  glow.style.opacity = 1;
+}, { passive:true });
+
+addEventListener('pointerdown', e => {
+  if(e.target.closest('.snd')) return;
+  held = true; lastMove = t;
+  wish(e.clientX / innerWidth, 1 - e.clientY / innerHeight);
+});
+addEventListener('pointerup',     () => held = false);
+addEventListener('pointercancel', () => held = false);
+addEventListener('dblclick', e => {
+  if(e.target.closest('.snd')) return;
+  setTimeout(() => fireShoot(Math.random()*0.7+0.2, 0.72+Math.random()*0.2), 160);
+  setTimeout(() => fireShoot(Math.random()*0.7+0.2, 0.72+Math.random()*0.2), 340);
+});
+addEventListener('keydown', e => {
+  if(e.code === 'Space'){ e.preventDefault(); wish(0.25+Math.random()*0.5, 0.78); }
+});
+
+function fireShoot(x, y){
+  shoot = [x, Math.max(y, 0.60), t, Math.random()*100];
+}
+const toast = document.getElementById('toast');
+const phrases = [
+  '✦ your wish is riding the light',
+  '✦ the sky heard you',
+  '✦ somewhere, a star leaned closer'
+];
+let toastTimer = 0;
+function wish(x, y){
+  fireShoot(x, y);
+  chime();
+  toast.textContent = phrases[Math.floor(Math.random()*phrases.length)];
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
+}
+if(coarse) document.getElementById('hint').innerHTML =
+  'touch to stir the sky &nbsp;·&nbsp; tap to make a wish';
+
+/* ---------------- generative ambient audio ---------------- */
+let AC = null, master = null, delayBus = null, soundOn = false;
+
+function initAudio(){
+  AC = new (window.AudioContext || window.webkitAudioContext)();
+  master = AC.createGain(); master.gain.value = 0;
+  const comp = AC.createDynamicsCompressor();
+  master.connect(comp); comp.connect(AC.destination);
+
+  /* spacious feedback delay */
+  delayBus = AC.createDelay(2.0); delayBus.delayTime.value = 0.46;
+  const fb = AC.createGain(); fb.gain.value = 0.38;
+  const damp = AC.createBiquadFilter(); damp.type = 'lowpass'; damp.frequency.value = 1800;
+  delayBus.connect(damp); damp.connect(fb); fb.connect(delayBus);
+  const wet = AC.createGain(); wet.gain.value = 0.35;
+  delayBus.connect(wet); wet.connect(master);
+
+  /* slow-breathing A-minor(add9) pad */
+  const padFilter = AC.createBiquadFilter();
+  padFilter.type = 'lowpass'; padFilter.frequency.value = 1100; padFilter.Q.value = 0.4;
+  padFilter.connect(master); padFilter.connect(delayBus);
+  const flfo = AC.createOscillator(); flfo.frequency.value = 0.05;
+  const flg  = AC.createGain(); flg.gain.value = 420;
+  flfo.connect(flg); flg.connect(padFilter.frequency); flfo.start();
+  [[110,.050],[164.81,.040],[220,.034],[261.63,.028],[329.63,.020],[493.88,.012]]
+  .forEach(([f, g], i) => {
+    const o = AC.createOscillator();
+    o.type = i < 2 ? 'sine' : 'triangle';
+    o.frequency.value = f; o.detune.value = i % 2 ? 3 : -3;
+    const og = AC.createGain(); og.gain.value = g;
+    const lfo = AC.createOscillator(); lfo.frequency.value = 0.041 + 0.027 * i;
+    const lg  = AC.createGain(); lg.gain.value = g * 0.55;
+    lfo.connect(lg); lg.connect(og.gain);
+    o.connect(og); og.connect(padFilter);
+    o.start(); lfo.start();
+  });
+
+  /* arctic wind: looped noise through a wandering bandpass */
+  const len = AC.sampleRate * 3;
+  const buf = AC.createBuffer(1, len, AC.sampleRate);
+  const d = buf.getChannelData(0);
+  for(let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  const src = AC.createBufferSource(); src.buffer = buf; src.loop = true;
+  const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 480; bp.Q.value = 0.6;
+  const ng = AC.createGain(); ng.gain.value = 0.012;
+  const nlfo = AC.createOscillator(); nlfo.frequency.value = 0.07;
+  const nlg  = AC.createGain(); nlg.gain.value = 0.008;
+  nlfo.connect(nlg); nlg.connect(ng.gain);
+  src.connect(bp); bp.connect(ng); ng.connect(master);
+  src.start(); nlfo.start();
+}
+
+function chime(){
+  if(!soundOn || !AC) return;
+  const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+  const f = scale[Math.floor(Math.random() * scale.length)];
+  const t0 = AC.currentTime;
+  [[f, 0.10], [f * 2, 0.028]].forEach(([fr, g]) => {
+    const o = AC.createOscillator(); o.type = 'sine'; o.frequency.value = fr;
+    const og = AC.createGain();
+    og.gain.setValueAtTime(0, t0);
+    og.gain.linearRampToValueAtTime(g, t0 + 0.012);
+    og.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.8);
+    o.connect(og); og.connect(master); og.connect(delayBus);
+    o.start(t0); o.stop(t0 + 3.0);
+  });
+}
+
+const sndBtn = document.getElementById('sndBtn');
+sndBtn.addEventListener('click', () => {
+  if(!AC) initAudio();
+  AC.resume();
+  soundOn = !soundOn;
+  sndBtn.classList.toggle('on', soundOn);
+  sndBtn.setAttribute('aria-pressed', soundOn);
+  const now = AC.currentTime;
+  master.gain.cancelScheduledValues(now);
+  master.gain.setValueAtTime(master.gain.value, now);
+  master.gain.linearRampToValueAtTime(soundOn ? 0.9 : 0.0, now + 0.9);
+  if(!soundOn) setTimeout(() => { if(!soundOn && AC) AC.suspend(); }, 1000);
+});
+document.addEventListener('visibilitychange', () => {
+  if(!AC) return;
+  if(document.hidden) AC.suspend();
+  else if(soundOn) AC.resume();
+});
+
+/* ---------------- render loop ---------------- */
+function loop(ts){
+  if(!running) return;
+  requestAnimationFrame(loop);
+  const dt = Math.min(Math.max((ts - last) / 1000, 0), 0.05) || 0.016;
+  last = ts;
+  t += dt * timeScale;
+
+  /* smooth cursor + energy */
+  const k = Math.min(1, dt * 4);
+  mx += (tx - mx) * k;
+  my += (ty - my) * k;
+  const targetE = held ? 1.35 : (t - lastMove < 0.5 ? 0.9 : 0.0);
+  energy += (targetE - energy) * Math.min(1, dt * (targetE > energy ? 2.5 : 0.8));
+
+  /* cursor glow + gentle counter-parallax on the title */
+  cgx += (gx - cgx) * Math.min(1, dt * 8);
+  cgy += (gy - cgy) * Math.min(1, dt * 8);
+  glow.style.transform = 'translate(' + cgx + 'px,' + cgy + 'px) scale(' + (1 + energy * 0.25) + ')';
+  if(!reduced && !coarse){
+    heroInner.style.marginLeft = ((0.5 - mx) * 14) + 'px';
+    heroInner.style.marginTop  = ((my - 0.5) * 10) + 'px';
+  }
+
+  /* occasional spontaneous meteors */
+  if(!reduced && t > nextShoot){
+    fireShoot(0.15 + Math.random() * 0.75, 0.72 + Math.random() * 0.22);
+    nextShoot = t + 8 + Math.random() * 9;
+  }
+
+  /* draw */
+  gl.uniform2f(U.uRes, canvas.width, canvas.height);
+  gl.uniform1f(U.uTime, t % 3600);
+  gl.uniform2f(U.uMouse, mx, my);
+  gl.uniform1f(U.uEnergy, energy);
+  gl.uniform4f(U.uShoot, shoot[0], shoot[1], shoot[2], shoot[3]);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+  /* adaptive resolution: keep it silky on any machine */
+  ema = ema * 0.95 + dt * 0.05;
+  if(++frames % 120 === 0){
+    if(ema > 0.027 && resScale > 0.55){ resScale *= 0.85; resize(); }
+    else if(ema < 0.016 && resScale < maxScale){ resScale = Math.min(maxScale, resScale * 1.12); resize(); }
+  }
+}
+running = true;
+requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>
