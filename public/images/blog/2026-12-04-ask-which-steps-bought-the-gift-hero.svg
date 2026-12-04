@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" overflow="hidden" role="img">
+  <rect width="1200" height="630" fill="#0A1628"/>
+  <circle cx="1080" cy="70" r="200" fill="#C46A2E" opacity="0.16"/>
+  <circle cx="90" cy="560" r="170" fill="#E8B84A" opacity="0.08"/>
+  <rect x="48" y="40" width="1104" height="550" rx="28" fill="none" stroke="#E8B84A" stroke-opacity="0.28" stroke-width="2"/>
+  <line x1="210" y1="110" x2="210" y2="530" stroke="#E8B84A" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="210" cy="140" r="16" fill="#E07A3D"/>
+  <circle cx="210" cy="188" r="11" fill="#E8B84A"/>
+  <circle cx="210" cy="248" r="16" fill="#E07A3D"/>
+  <circle cx="210" cy="292" r="10" fill="#C46A2E"/>
+  <circle cx="210" cy="348" r="16" fill="#E8B84A"/>
+  <circle cx="210" cy="392" r="11" fill="#E07A3D"/>
+  <circle cx="210" cy="448" r="16" fill="#E07A3D"/>
+  <circle cx="210" cy="500" r="12" fill="#E8B84A"/>
+  <path d="M240 248 C340 220 400 180 470 168" fill="none" stroke="#E07A3D" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+  <path d="M240 348 C360 330 410 300 480 286" fill="none" stroke="#E8B84A" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+  <path d="M240 448 C350 460 420 470 490 430" fill="none" stroke="#C46A2E" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+  <rect x="500" y="110" width="620" height="430" rx="36" fill="#12263F" stroke="#E8B84A" stroke-width="4"/>
+  <rect x="540" y="160" width="250" height="160" rx="28" fill="#0A1628" stroke="#E07A3D" stroke-width="4"/>
+  <circle cx="600" cy="230" r="18" fill="#E07A3D"/>
+  <circle cx="650" cy="250" r="12" fill="#E8B84A"/>
+  <circle cx="710" cy="220" r="14" fill="#E07A3D"/>
+  <rect x="820" y="160" width="250" height="160" rx="28" fill="#0A1628" stroke="#E8B84A" stroke-width="4"/>
+  <circle cx="890" cy="230" r="18" fill="#E8B84A"/>
+  <circle cx="950" cy="255" r="12" fill="#E07A3D"/>
+  <circle cx="1000" cy="215" r="14" fill="#C46A2E"/>
+  <rect x="540" y="360" width="530" height="140" rx="28" fill="#0A1628" stroke="#C46A2E" stroke-width="4" stroke-dasharray="18 12"/>
+  <circle cx="620" cy="430" r="16" fill="#E07A3D"/>
+  <circle cx="700" cy="430" r="12" fill="#E8B84A"/>
+  <circle cx="780" cy="430" r="16" fill="#E07A3D"/>
+  <circle cx="860" cy="430" r="12" fill="#E8B84A"/>
+  <circle cx="960" cy="430" r="18" fill="none" stroke="#E07A3D" stroke-width="6"/>
+</svg>
