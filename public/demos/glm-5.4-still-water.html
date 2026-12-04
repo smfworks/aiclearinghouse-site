@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#04070c">
+<title>止水 · Still Water</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#e9e2d3;
+    --dim:rgba(233,226,211,.55);
+    --seal:#a83a28;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    background:#04070c;
+    color:var(--ink);
+    font-family:'Cormorant Garamond',serif;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  canvas{
+    position:fixed;inset:0;display:block;
+    cursor:none;
+    opacity:0;transition:opacity 2.2s ease;
+  }
+  body.ready canvas{opacity:1}
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    position:fixed;top:36px;left:40px;
+    display:flex;gap:18px;align-items:flex-start;
+    pointer-events:none;
+    opacity:0;transform:translateY(12px);
+    animation:rise 1.5s cubic-bezier(.2,.7,.2,1) .6s forwards;
+  }
+  .seal{
+    width:46px;height:46px;flex:none;
+    background:var(--seal);color:#f5ead6;
+    display:grid;place-items:center;
+    font-family:'Noto Serif JP',serif;
+    font-size:25px;font-weight:400;
+    border-radius:8px 5px 9px 5px;
+    box-shadow:0 3px 14px rgba(0,0,0,.45), inset 0 0 0 1px rgba(0,0,0,.22);
+    transform:rotate(-2.5deg);
+    user-select:none;
+  }
+  .titles h1{display:flex;flex-direction:column;line-height:1}
+  .kanji{
+    font-family:'Noto Serif JP',serif;font-weight:300;
+    font-size:34px;letter-spacing:.34em;margin-right:-.34em;
+  }
+  .latin{
+    font-size:11.5px;font-weight:500;
+    letter-spacing:.46em;text-transform:uppercase;
+    margin-top:10px;color:var(--dim);
+  }
+  .sub{
+    margin-top:11px;
+    font-style:italic;font-size:15px;
+    color:var(--dim);letter-spacing:.02em;
+  }
+
+  /* ---------- hint ---------- */
+  .hint{
+    position:fixed;right:42px;bottom:36px;
+    font-style:italic;font-size:14.5px;
+    color:var(--dim);letter-spacing:.05em;text-align:right;
+    pointer-events:none;
+    opacity:0;transform:translateY(12px);
+    animation:rise 1.5s cubic-bezier(.2,.7,.2,1) 1.1s forwards;
+    transition:opacity 1.2s ease;
+  }
+  .hint::before{
+    content:"";display:block;
+    width:36px;height:1px;margin:0 0 11px auto;
+    background:rgba(233,226,211,.32);
+  }
+  .hint.dim{opacity:.4}
+
+  /* ---------- dock (sound + status) ---------- */
+  .dock{
+    position:fixed;left:40px;bottom:34px;
+    display:flex;flex-direction:column;gap:11px;align-items:flex-start;
+    opacity:0;transform:translateY(12px);
+    animation:rise 1.5s cubic-bezier(.2,.7,.2,1) 1.3s forwards;
+  }
+  #soundBtn{
+    pointer-events:auto;
+    width:38px;height:38px;border-radius:50%;
+    border:1px solid rgba(233,226,211,.26);
+    background:rgba(6,10,16,.35);
+    color:var(--ink);
+    display:grid;place-items:center;
+    cursor:pointer;padding:0;
+    transition:border-color .35s,background .35s,transform .2s;
+  }
+  #soundBtn:hover{border-color:rgba(233,226,211,.6);background:rgba(233,226,211,.07)}
+  #soundBtn:active{transform:scale(.92)}
+  #soundBtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  #status{
+    font-size:13.5px;font-style:italic;
+    color:var(--dim);letter-spacing:.04em;
+    min-height:1.1em;opacity:0;transition:opacity 1s ease;
+  }
+  #status.show{opacity:1}
+
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media (max-width:560px){
+    .masthead{top:20px;left:20px;gap:13px}
+    .seal{width:38px;height:38px;font-size:20px}
+    .kanji{font-size:26px}
+    .latin{font-size:10px;margin-top:7px}
+    .sub{font-size:13px;margin-top:8px}
+    .hint{right:20px;bottom:20px;font-size:12.5px}
+    .dock{left:20px;bottom:20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .masthead,.hint,.dock{animation-duration:.01s;animation-delay:0s}
+    canvas{transition:none;opacity:1}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="pond"></canvas>
+
+<header class="masthead">
+  <div class="seal" aria-hidden="true"><span>鯉</span></div>
+  <div class="titles">
+    <h1>
+      <span class="kanji">止水</span>
+      <span class="latin">Still Water</span>
+    </h1>
+    <p class="sub">a pond painted in code — eight koi, awake at dusk</p>
+  </div>
+</header>
+
+<div class="hint" id="hint">move to stir the water&ensp;·&ensp;click to scatter feed</div>
+
+<div class="dock">
+  <button id="soundBtn" aria-label="Toggle sound" aria-pressed="false">
+    <svg id="icOn" viewBox="0 0 24 24" style="display:none">
+      <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/>
+      <path d="M15 9.2a4 4 0 0 1 0 5.6"/>
+      <path d="M17.6 7a7.5 7.5 0 0 1 0 10"/>
+    </svg>
+    <svg id="icOff" viewBox="0 0 24 24">
+      <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/>
+      <path d="M15.5 9.5l5 5"/>
+      <path d="M20.5 9.5l-5 5"/>
+    </svg>
+  </button>
+  <p id="status"></p>
+</div>
+
+<script>
+'use strict';
+/* ============================================================
+   止水 · STILL WATER — an interactive koi pond
+   Everything procedural: fish, water, petals, sound.
+   ============================================================ */
+
+const TAU = Math.PI * 2;
+const rand = (a = 1, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a));
+const pick = arr => arr[(Math.random() * arr.length) | 0];
+const lerp = (a, b, t) => a + (b - a) * t;
+
+// shortest-path angular turn, capped at maxDelta radians
+function turnToward(a, b, maxDelta) {
+  let d = (b - a + Math.PI) % TAU;
+  if (d < 0) d += TAU;
+  d -= Math.PI;
+  return a + Math.max(-maxDelta, Math.min(maxDelta, d));
+}
+
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const cvs = document.getElementById('pond');
+const ctx = cvs.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+
+/* ---------- offscreen layers (rebuilt on resize) ---------- */
+let water, shimTile, vignette, grainPattern;
+
+function buildWater() {
+  water = document.createElement('canvas');
+  water.width = W; water.height = H;
+  const g = water.getContext('2d');
+  // deep dusk water
+  const base = g.createRadialGradient(W * .5, H * .42, 10, W * .5, H * .42, Math.max(W, H) * .78);
+  base.addColorStop(0, '#0b1826');
+  base.addColorStop(.55, '#071019');
+  base.addColorStop(1, '#04070d');
+  g.fillStyle = base;
+  g.fillRect(0, 0, W, H);
+  // mottled depth — darker hollows on the bottom
+  for (let i = 0; i < 6; i++) {
+    const x = rand(W), y = rand(H), r = rand(140, 420);
+    const d = g.createRadialGradient(x, y, 0, x, y, r);
+    d.addColorStop(0, 'rgba(2,5,9,0.42)');
+    d.addColorStop(1, 'rgba(2,5,9,0)');
+    g.fillStyle = d;
+    g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  // a whisper of last light, top right; cool shade, bottom left
+  let c = g.createRadialGradient(W * .8, H * .16, 0, W * .8, H * .16, W * .5);
+  c.addColorStop(0, 'rgba(255,186,130,0.045)');
+  c.addColorStop(1, 'rgba(255,186,130,0)');
+  g.fillStyle = c; g.fillRect(0, 0, W, H);
+  c = g.createRadialGradient(W * .12, H * .9, 0, W * .12, H * .9, W * .45);
+  c.addColorStop(0, 'rgba(96,148,186,0.035)');
+  c.addColorStop(1, 'rgba(96,148,186,0)');
+  g.fillStyle = c; g.fillRect(0, 0, W, H);
+}
+
+function buildShimmer() {
+  // a drifting tile of soft light blobs — reads as light playing on the surface
+  shimTile = document.createElement('canvas');
+  shimTile.width = shimTile.height = 512;
+  const g = shimTile.getContext('2d');
+  for (let i = 0; i < 15; i++) {
+    const x = rand(512), y = rand(512), r = rand(38, 105);
+    const d = g.createRadialGradient(x, y, 0, x, y, r);
+    d.addColorStop(0, 'rgba(188,214,235,0.55)');
+    d.addColorStop(1, 'rgba(188,214,235,0)');
+    g.fillStyle = d;
+    g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+  }
+  for (let i = 0; i < 22; i++) { // tiny glints that twinkle as layers slide
+    const x = rand(512), y = rand(512), r = rand(1.5, 5);
+    g.fillStyle = 'rgba(220,236,248,0.8)';
+    g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+  }
+}
+
+function buildVignette() {
+  vignette = document.createElement('canvas');
+  vignette.width = W; vignette.height = H;
+  const g = vignette.getContext('2d');
+  const d = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .34, W / 2, H / 2, Math.max(W, H) * .74);
+  d.addColorStop(0, 'rgba(1,3,7,0)');
+  d.addColorStop(1, 'rgba(1,3,7,0.58)');
+  g.fillStyle = d;
+  g.fillRect(0, 0, W, H);
+}
+
+function buildGrain() {
+  const tile = document.createElement('canvas');
+  tile.width = tile.height = 160;
+  const g = tile.getContext('2d');
+  const img = g.createImageData(160, 160);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = 96 + Math.random() * 64;
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+    img.data[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  grainPattern = ctx.createPattern(tile, 'repeat');
+}
+
+/* ---------- lily pads ---------- */
+let pads = [];
+
+function placePads() {
+  pads = [];
+  const defs = [[.14, .22, .95], [.86, .68, 1.2], [.30, .86, .72], [.66, .12, .62]];
+  const n = Math.max(W, H) > 1150 ? 4 : 3;
+  for (let i = 0; i < n; i++) {
+    const d = defs[i];
+    const r = Math.min(W, H) * .085 * d[2] * rand(.9, 1.1);
+    const seed = rand(TAU), na = rand(TAU);
+    const pad = {
+      bx: W * d[0] + rand(-30, 30), by: H * d[1] + rand(-30, 30),
+      r, seed, na, rot: rand(TAU), rs: rand(-.022, .022), ph: rand(TAU),
+      x: 0, y: 0, path: null, veins: null,
+      hx: rand(-r * .4, r * .4), hy: rand(-r * .4, r * .4)
+    };
+    // body path (slightly irregular circle with a notch wedge)
+    const p = new Path2D();
+    const notch = .34;
+    p.moveTo(0, 0);
+    let first = true;
+    for (let a = na + notch; a <= na + TAU - notch + .001; a += (TAU - notch * 2) / 44) {
+      const rr = r * (1 + .035 * Math.sin(a * 3 + seed) + .02 * Math.sin(a * 7 + seed * 2));
+      const x = Math.cos(a) * rr, y = Math.sin(a) * rr;
+      if (first) { p.lineTo(x, y); first = false; } else p.lineTo(x, y);
+    }
+    p.closePath();
+    pad.path = p;
+    // veins
+    const v = new Path2D();
+    for (let k = 0; k < 9; k++) {
+      const a = na + notch + (TAU - notch * 2) * (k + .5) / 9;
+      v.moveTo(0, 0);
+      v.lineTo(Math.cos(a) * r * .82, Math.sin(a) * r * .82);
+    }
+    pad.veins = v;
+    pads.push(pad);
+  }
+}
+
+function drawPads(t) {
+  for (const pad of pads) {
+    pad.rot += pad.rs * (1 / 60);
+    pad.x = pad.bx + Math.sin(t * .07 + pad.ph) * 3.5;
+    pad.y = pad.by + Math.cos(t * .055 + pad.ph) * 3;
+    ctx.save();
+    ctx.translate(pad.x, pad.y);
+    ctx.rotate(pad.rot);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, pad.r);
+    g.addColorStop(0, '#2b5345');
+    g.addColorStop(.75, '#1f3e33');
+    g.addColorStop(1, '#16302a');
+    ctx.fillStyle = g;
+    ctx.fill(pad.path);
+    ctx.strokeStyle = 'rgba(188,226,204,0.13)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke(pad.path);
+    ctx.strokeStyle = 'rgba(150,205,180,0.07)';
+    ctx.lineWidth = 1;
+    ctx.stroke(pad.veins);
+    // a resting drop of water
+    ctx.rotate(-pad.rot * .4);
+    ctx.fillStyle = 'rgba(214,236,246,0.10)';
+    ctx.beginPath(); ctx.ellipse(pad.hx, pad.hy, pad.r * .1, pad.r * .085, .4, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.16)';
+    ctx.beginPath(); ctx.arc(pad.hx - pad.r * .02, pad.hy - pad.r * .02, pad.r * .028, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+}
+
+function drawPadShadows() {
+  for (const pad of pads) {
+    const g = ctx.createRadialGradient(pad.x + 15, pad.y + 21, 2, pad.x + 15, pad.y + 21, pad.r * 1.12);
+    g.addColorStop(0, 'rgba(0,0,0,0.32)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(pad.x + 15, pad.y + 21, pad.r * 1.12, 0, TAU);
+    ctx.fill();
+  }
+}
+
+/* ---------- koi ---------- */
+const PROFILE = [0.30, 0.58, 0.80, 0.95, 1, 0.99, 0.90, 0.76, 0.55, 0.32, 0.10];
+const REDS = ['#d4552a', '#c9401f', '#b5381f'];
+
+function redPatches() {
+  const n = 2 + (Math.random() < .55 ? 1 : 0);
+  const arr = [];
+  let u = rand(.12, .3);
+  for (let i = 0; i < n; i++) {
+    arr.push({ u: Math.min(u, .85), v: rand(-.45, .45), rx: rand(.11, .19), ry: rand(.16, .3), c: pick(REDS) });
+    u += rand(.22, .34);
+  }
+  return arr;
+}
+
+function makePatterns(count) {
+  const makers = [
+    () => ({ base: '#f2ead9', patches: redPatches(), fin: 'rgba(240,230,214,0.45)', rim: 'rgba(255,255,255,0.10)', eye: '#0b0d12' }),
+    () => { // showa: white with red and ink
+      const p = redPatches();
+      p.push({ u: rand(.3, .6), v: rand(-.3, .3), rx: rand(.14, .22), ry: rand(.24, .34), c: '#171a20' });
+      return { base: '#ece4d2', patches: p, fin: 'rgba(238,228,210,0.45)', rim: 'rgba(255,255,255,0.10)', eye: '#0b0d12' };
+    },
+    () => ({ base: '#d9a441', patches: [{ u: .45, v: 0, rx: .38, ry: .5, c: 'rgba(150,98,22,0.22)' }], fin: 'rgba(222,172,80,0.45)', rim: 'rgba(255,230,160,0.16)', eye: '#241a08' }),
+    () => ({ base: '#f2ead9', patches: [{ u: .10, v: 0, rx: .085, ry: .11, c: '#c33d1e' }], fin: 'rgba(240,230,214,0.45)', rim: 'rgba(255,255,255,0.10)', eye: '#0b0d12' }),
+    () => ({ base: '#262c36', patches: [], fin: 'rgba(190,200,214,0.32)', rim: 'rgba(200,212,226,0.20)', eye: '#c9a25a' }),
+    () => ({ base: '#f2ead9', patches: redPatches(), fin: 'rgba(240,230,214,0.45)', rim: 'rgba(255,255,255,0.10)', eye: '#0b0d12' }),
+    () => ({ base: '#ece4d2', patches: redPatches().slice(0, 2), fin: 'rgba(238,228,210,0.45)', rim: 'rgba(255,255,255,0.10)', eye: '#0b0d12' }),
+    () => ({ base: '#d9a441', patches: [], fin: 'rgba(222,172,80,0.45)', rim: 'rgba(255,230,160,0.16)', eye: '#241a08' })
+  ];
+  // shuffle the deck so the shoal feels accidental
+  for (let i = makers.length - 1; i > 0; i--) {
+    const j = (Math.random() * (i + 1)) | 0;
+    [makers[i], makers[j]] = [makers[j], makers[i]];
+  }
+  return makers.slice(0, count).map(m => m());
+}
+
+class Koi {
+  constructor(pattern) {
+    this.pattern = pattern;
+    this.len = rand(58, 122);
+    this.depth = rand();                    // 0 = deep, 1 = surface
+    this.alpha = .74 + this.depth * .26;
+    this.x = rand(80, Math.max(90, W - 80));
+    this.y = rand(80, Math.max(90, H - 80));
+    this.angle = rand(TAU);
+    this.speed = rand(14, 26);
+    this.cruise = rand(15, 30);
+    this.phase = rand(20);
+    this.seed = rand(100);
+    this.satisfied = 0;
+    this.startled = 0;
+    this.target = null;
+    this.trail = [];
+    this.trailLen = 0;
+    for (let i = 0; i < 40; i++) {
+      this.trail.push({ x: this.x - Math.cos(this.angle) * i * 2, y: this.y - Math.sin(this.angle) * i * 2 });
+    }
+    this._sp = [];
+    for (let i = 0; i < 11; i++) this._sp.push({ x: 0, y: 0, dx: 1, dy: 0, hw: 0 });
+  }
+
+  startle(px, py) {
+    this.angle = Math.atan2(this.y - py, this.x - px) + rand(-.4, .4);
+    this.startled = .65;
+    this.speed = Math.max(this.speed, 150);
+  }
+
+  update(dt, tNow) {
+    if (this.satisfied > 0) this.satisfied -= dt;
+    if (this.startled > 0) this.startled -= dt;
+
+    // choose a pellet to chase
+    if (this.target && this.target.dead) this.target = null;
+    if (!this.target && this.satisfied <= 0 && this.startled <= 0) {
+      let best = null, bd = 1e9;
+      for (const p of pellets) {
+        if (p.dead) continue;
+        const d = Math.hypot(p.x - this.x, p.y - this.y);
+        if (d < bd && d < 900) { bd = d; best = p; }
+      }
+      this.target = best;
+    }
+
+    const chasing = !!this.target && this.startled <= 0;
+    let desired;
+    if (chasing) {
+      desired = Math.atan2(this.target.y - this.y, this.target.x - this.x);
+    } else {
+      // gentle meander from layered sines
+      const w = Math.sin(tNow * .5 + this.seed) + Math.sin(tNow * 1.31 + this.seed * 2.7) * .6;
+      desired = this.angle + w * .9;
+    }
+
+    this.angle = turnToward(this.angle, desired, (chasing ? 2.6 : 1.1) * dt);
+
+    // soft edge: bend back toward the middle
+    const m = 90;
+    if (this.x < m || this.x > W - m || this.y < m || this.y > H - m) {
+      const toC = Math.atan2(H / 2 - this.y, W / 2 - this.x);
+      this.angle = turnToward(this.angle, toC, 3 * dt);
+    }
+
+    let sp;
+    if (this.startled > 0) sp = 165;
+    else if (chasing) sp = Math.hypot(this.target.x - this.x, this.target.y - this.y) < 70 ? 30 : 78;
+    else sp = this.cruise + Math.sin(tNow * .37 + this.seed) * 7;
+    this.speed = lerp(this.speed, sp, Math.min(1, dt * (chasing || this.startled > 0 ? 2.4 : .9)));
+
+    this.x += Math.cos(this.angle) * this.speed * dt;
+    this.y += Math.sin(this.angle) * this.speed * dt;
+    this.phase += dt * (2.6 + this.speed * .055);
+
+    // record the wake trail (the spine is sampled from it)
+    const h = this.trail[0];
+    const d = Math.hypot(this.x - h.x, this.y - h.y);
+    if (d > .3) {
+      this.trail.unshift({ x: this.x, y: this.y });
+      this.trailLen += d;
+      const cap = this.len * 1.9 + 24;
+      while (this.trailLen > cap && this.trail.length > 4) {
+        const n = this.trail.length;
+        this.trailLen -= Math.hypot(this.trail[n - 1].x - this.trail[n - 2].x, this.trail[n - 1].y - this.trail[n - 2].y);
+        this.trail.pop();
+      }
+    }
+
+    // nibble
+    if (this.target) {
+      const pd = Math.hypot(this.target.x - this.x, this.target.y - this.y);
+      if (pd < this.len * .12 + this.target.r + 5) {
+        this.speed = Math.min(this.speed, 22);
+        this.target.life -= dt * 1.5;
+        if (Math.random() < dt * 7)
+          ripples.push({ x: this.target.x, y: this.target.y, r: 2, v: 22, a: .1, life: 1, dur: .7 });
+        if (this.target.life <= 0 && !this.target.dead) {
+          this.target.dead = true;
+          this.target = null;
+          this.satisfied = rand(4, 7);
+          onFed();
+        }
+      }
+    }
+  }
+
+  computeSpine() {
+    const N = 11, out = this._sp;
+    const seg = this.len / (N - 1);
+    out[0].x = this.x; out[0].y = this.y;
+    let j = 1, need = seg, acc = 0;
+    const tr = this.trail;
+    for (let k = 0; k < tr.length - 1 && j < N; k++) {
+      const ax = tr[k].x, ay = tr[k].y, bx = tr[k + 1].x, by = tr[k + 1].y;
+      const d = Math.hypot(bx - ax, by - ay) || 1e-4;
+      while (acc + d >= need && j < N) {
+        const f = (need - acc) / d;
+        out[j].x = ax + (bx - ax) * f;
+        out[j].y = ay + (by - ay) * f;
+        j++; need += seg;
+      }
+      acc += d;
+    }
+    while (j < N) { // trail too short — extend straight
+      const a = out[j - 1], b = out[j - 2] || { x: a.x + 1, y: a.y };
+      let dx = a.x - b.x, dy = a.y - b.y;
+      const d = Math.hypot(dx, dy) || 1;
+      out[j].x = a.x + dx / d * seg;
+      out[j].y = a.y + dy / d * seg;
+      j++;
+    }
+    // directions + swimming undulation (amplitude grows toward the tail)
+    for (let i = 0; i < N; i++) {
+      const a = out[Math.max(0, i - 1)], b = out[Math.min(N - 1, i + 1)];
+      let dx = b.x - a.x, dy = b.y - a.y;
+      const d = Math.hypot(dx, dy) || 1;
+      dx /= d; dy /= d;
+      const w = i / (N - 1);
+      const off = Math.sin(this.phase - i * .62) * this.len * .045 * Math.pow(w, 1.7);
+      out[i].x += -dy * off;
+      out[i].y += dx * off;
+      out[i].dx = dx; out[i].dy = dy;
+      out[i].hw = PROFILE[i] * this.len * .16;
+    }
+    return out;
+  }
+
+  draw() {
+    const pts = this.computeSpine();
+    const N = pts.length;
+    ctx.globalAlpha = this.alpha;
+
+    // shadow on the pond floor — sells the depth
+    const off = 8 + (1 - this.depth) * 13;
+    ctx.save();
+    ctx.translate(this.x + off, this.y + off * 1.15);
+    ctx.rotate(this.angle);
+    ctx.scale(1, .48);
+    const sg = ctx.createRadialGradient(0, 0, 2, 0, 0, this.len * .52);
+    sg.addColorStop(0, 'rgba(0,0,0,0.30)');
+    sg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sg;
+    ctx.beginPath(); ctx.arc(0, 0, this.len * .52, 0, TAU); ctx.fill();
+    ctx.restore();
+
+    const finC = this.pattern.fin;
+
+    // ---- tail fin (two flowing lobes) ----
+    const tp = pts[N - 1];
+    const baseAng = Math.atan2(tp.dy, tp.dx);
+    const wave = Math.sin(this.phase - 2.2) * .6;
+    const tl = this.len * .30 * (1 + .08 * Math.sin(this.phase * 1.3));
+    ctx.fillStyle = finC;
+    ctx.beginPath();
+    for (const s of [-1, 1]) {
+      const a0 = baseAng + s * (.5 + wave * .28);
+      const bx = tp.x - tp.dx * tp.hw * .4, by = tp.y - tp.dy * tp.hw * .4;
+      const tipx = bx + Math.cos(a0) * tl, tipy = by + Math.sin(a0) * tl;
+      const c1x = bx + Math.cos(baseAng + s * .95) * tl * .45;
+      const c1y = by + Math.sin(baseAng + s * .95) * tl * .45;
+      const c2x = bx + Math.cos(baseAng + s * .12) * tl * .55;
+      const c2y = by + Math.sin(baseAng + s * .12) * tl * .55;
+      ctx.moveTo(bx, by);
+      ctx.quadraticCurveTo(c1x, c1y, tipx, tipy);
+      ctx.quadraticCurveTo(c2x, c2y, bx + tp.dx * 2, by + tp.dy * 2);
+    }
+    ctx.fill();
+
+    // ---- pectoral fins ----
+    const pp = pts[2];
+    ctx.beginPath();
+    for (const s of [-1, 1]) {
+      const bx = pp.x - pp.dy * s * pp.hw * .85;
+      const by = pp.y + pp.dx * s * pp.hw * .85;
+      const flap = Math.sin(this.phase * 1.5 + s * 1.7) * .35;
+      const fa = Math.atan2(pp.dy, pp.dx) + s * (1.15 + flap);
+      const fl = this.len * .17;
+      const tipx = bx + Math.cos(fa) * fl, tipy = by + Math.sin(fa) * fl;
+      ctx.moveTo(bx, by);
+      ctx.quadraticCurveTo(
+        bx + Math.cos(fa - s * .7) * fl * .55, by + Math.sin(fa - s * .7) * fl * .55,
+        tipx, tipy);
+      ctx.quadraticCurveTo(
+        bx + Math.cos(fa + s * .35) * fl * .6, by + Math.sin(fa + s * .35) * fl * .6,
+        bx + pp.dx * 3, by + pp.dy * 3);
+    }
+    ctx.fill();
+
+    // ---- body outline as a smoothed closed polygon ----
+    const poly = [];
+    poly.push({ x: pts[0].x + pts[0].dx * pts[0].hw * 1.7, y: pts[0].y + pts[0].dy * pts[0].hw * 1.7 });
+    for (let i = 0; i < N; i++)
+      poly.push({ x: pts[i].x - pts[i].dy * pts[i].hw, y: pts[i].y + pts[i].dx * pts[i].hw });
+    poly.push({ x: pts[N - 1].x + pts[N - 1].dx * 3, y: pts[N - 1].y + pts[N - 1].dy * 3 });
+    for (let i = N - 1; i >= 0; i--)
+      poly.push({ x: pts[i].x + pts[i].dy * pts[i].hw, y: pts[i].y - pts[i].dx * pts[i].hw });
+
+    const body = new Path2D();
+    const n = poly.length;
+    body.moveTo((poly[0].x + poly[1].x) / 2, (poly[0].y + poly[1].y) / 2);
+    for (let i = 1; i <= n; i++) {
+      const a = poly[i % n], b = poly[(i + 1) % n];
+      body.quadraticCurveTo(a.x, a.y, (a.x + b.x) / 2, (a.y + b.y) / 2);
+    }
+    body.closePath();
+
+    ctx.fillStyle = this.pattern.base;
+    ctx.fill(body);
+
+    // ---- markings, clipped to the body ----
+    if (this.pattern.patches.length) {
+      ctx.save();
+      ctx.clip(body);
+      for (const q of this.pattern.patches) {
+        const f = q.u * (N - 1), i = Math.floor(f), ft = f - i;
+        const a = pts[i], b = pts[Math.min(N - 1, i + 1)];
+        const x = lerp(a.x, b.x, ft), y = lerp(a.y, b.y, ft);
+        const hw = lerp(a.hw, b.hw, ft);
+        const dx = lerp(a.dx, b.dx, ft), dy = lerp(a.dy, b.dy, ft);
+        const cx = x - dy * q.v * hw, cy = y + dx * q.v * hw;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(Math.atan2(dy, dx));
+        ctx.fillStyle = q.c;
+        const rx = this.len * q.rx, ry = this.len * q.ry;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, TAU);
+        ctx.ellipse(rx * .55, ry * .25, rx * .6, ry * .72, .5, 0, TAU); // organic second lobe
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    // soft sheen along the spine
+    ctx.strokeStyle = 'rgba(255,255,255,0.055)';
+    ctx.lineWidth = pts[4].hw * 1.15;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(pts[1].x, pts[1].y);
+    for (let i = 2; i <= 7; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.stroke();
+
+    // rim light separates the fish from the dark water
+    ctx.strokeStyle = this.pattern.rim;
+    ctx.lineWidth = 1.1;
+    ctx.stroke(body);
+
+    // eyes
+    const e = pts[1];
+    const er = Math.max(.8, this.len * .013);
+    ctx.fillStyle = this.pattern.eye;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.arc(
+        e.x - e.dy * s * e.hw * .55 - e.dx * e.hw * .25,
+        e.y + e.dx * s * e.hw * .55 - e.dy * e.hw * .25,
+        er, 0, TAU);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+
+/* ---------- world state ---------- */
+let fish = [], pellets = [], ripples = [], petals = [], specks = [];
+let t = 0, fed = 0;
+let nextPetal = 0, nextKiss = 0;
+
+const hintEl = document.getElementById('hint');
+const statusEl = document.getElementById('status');
+
+function onFed() {
+  fed++;
+  statusEl.textContent = fed === 1
+    ? 'the koi have taken their first morsel.'
+    : `the koi have taken ${fed} morsels.`;
+  statusEl.classList.add('show');
+  hintEl.classList.add('dim');
+  nibbleSound();
+}
+
+/* ---------- sound (all synthesized, off by default) ---------- */
+let AC = null, master = null, noiseBuf = null, enabled = false;
+const btn = document.getElementById('soundBtn');
+const icOn = document.getElementById('icOn');
+const icOff = document.getElementById('icOff');
+
+function initAudio() {
+  AC = new (window.AudioContext || window.webkitAudioContext)();
+  master = AC.createGain();
+  master.gain.value = 0;
+  master.connect(AC.destination);
+  noiseBuf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate);
+  const d = noiseBuf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  // ambient water hush
+  const src = AC.createBufferSource();
+  src.buffer = noiseBuf; src.loop = true;
+  const flt = AC.createBiquadFilter();
+  flt.type = 'lowpass'; flt.frequency.value = 240; flt.Q.value = .4;
+  const g = AC.createGain(); g.gain.value = .055;
+  const lfo = AC.createOscillator(); lfo.frequency.value = .07;
+  const lg = AC.createGain(); lg.gain.value = 110;
+  lfo.connect(lg); lg.connect(flt.frequency);
+  src.connect(flt); flt.connect(g); g.connect(master);
+  src.start(); lfo.start();
+}
+
+function tone(f1, f2, dur, type, vol) {
+  if (!AC || !enabled) return;
+  const t0 = AC.currentTime;
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(f1, t0);
+  o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+  g.gain.setValueAtTime(.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol, t0 + .02);
+  g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+  o.connect(g); g.connect(master);
+  o.start(t0); o.stop(t0 + dur + .05);
+}
+
+function noiseBurst(dur, freq, vol, q = 1) {
+  if (!AC || !enabled) return;
+  const t0 = AC.currentTime;
+  const s = AC.createBufferSource(); s.buffer = noiseBuf;
+  const f = AC.createBiquadFilter();
+  f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+  const g = AC.createGain();
+  g.gain.setValueAtTime(vol, t0);
+  g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+  s.connect(f); f.connect(g); g.connect(master);
+  s.start(t0); s.stop(t0 + dur + .02);
+}
+
+const plopSound = () => { tone(rand(340, 420), 110, .22, 'sine', .5); noiseBurst(.16, 900, .12, .8); };
+const nibbleSound = () => tone(rand(520, 700), rand(300, 380), .07, 'triangle', .12);
+const kissSound = () => tone(205, 135, .3, 'sine', .13);
+const tickSound = () => noiseBurst(.05, 2400, .05, 2);
+
+btn.addEventListener('click', () => {
+  if (!AC) initAudio();
+  AC.resume();
+  enabled = !enabled;
+  master.gain.cancelScheduledValues(AC.currentTime);
+  master.gain.linearRampToValueAtTime(enabled ? .85 : 0, AC.currentTime + .4);
+  icOn.style.display = enabled ? '' : 'none';
+  icOff.style.display = enabled ? 'none' : '';
+  btn.setAttribute('aria-pressed', String(enabled));
+});
+
+/* ---------- pointer ---------- */
+let mx = W / 2, my = H / 2, mouseActive = false, isMouse = false;
+let lastRipX = 0, lastRipY = 0, lastMoveT = 0, lastPX = 0, lastPY = 0;
+const cursor = { x: 0, y: 0, a: 0, pulse: 1 };
+
+window.addEventListener('pointermove', e => {
+  const now = performance.now();
+  mx = e.clientX; my = e.clientY;
+  mouseActive = true;
+  isMouse = e.pointerType === 'mouse';
+  // wake ripples along the path
+  if (Math.hypot(mx - lastRipX, my - lastRipY) > 34) {
+    ripples.push({ x: mx, y: my, r: 1.5, v: 26, a: .1, life: 1, dur: .9 });
+    lastRipX = mx; lastRipY = my;
+  }
+  // a quick sweep startles nearby koi
+  if (lastMoveT) {
+    const dt = Math.max(1, now - lastMoveT);
+    const sp = Math.hypot(mx - lastPX, my - lastPY) / dt * 1000;
+    if (sp > 950) {
+      ripples.push({ x: mx, y: my, r: 3, v: 44, a: .18, life: 1, dur: 1 });
+      for (const f of fish)
+        if (Math.hypot(f.x - mx, f.y - my) < 110) f.startle(mx, my);
+    }
+  }
+  lastMoveT = now; lastPX = mx; lastPY = my;
+}, { passive: true });
+
+window.addEventListener('pointerleave', () => { mouseActive = false; });
+
+cvs.addEventListener('pointerdown', e => {
+  if (e.button !== 0 && e.pointerType === 'mouse') return;
+  mx = e.clientX; my = e.clientY;
+  cursor.pulse = 1.8;
+  // scatter three morsels
+  for (let i = 0; i < 3; i++) {
+    pellets.push({
+      x: Math.min(W - 46, Math.max(46, mx + rand(-18, 18))),
+      y: Math.min(H - 46, Math.max(46, my + rand(-18, 18))),
+      r: rand(2.2, 3.4), life: 1, dead: false, ph: rand(TAU)
+    });
+  }
+  // splash
+  ripples.push({ x: mx, y: my, r: 4, v: 58, a: .32, life: 1, dur: 1.15 });
+  ripples.push({ x: mx, y: my, r: 2, v: 40, a: .22, life: 1, dur: .9 });
+  for (let i = 0; i < 6; i++) {
+    const a = rand(TAU), sp = rand(40, 95);
+    specks.push({ x: mx, y: my, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1 });
+  }
+  plopSound();
+});
+
+/* ---------- petals ---------- */
+function spawnPetal() {
+  const dir = Math.random() < .5 ? -1 : 1;
+  petals.push({
+    x: dir > 0 ? -14 : W + 14,
+    y: rand(H * .08, H * .92),
+    vx: dir * rand(7, 15), vy: rand(-3, 3),
+    rot: rand(TAU), rs: rand(-.6, .6), sw: rand(TAU),
+    s: rand(4.5, 7.5), c: pick(['#e8b4ac', '#eac9be', '#f0d8cf', '#dda3a0']),
+    life: 0, max: rand(20, 34)
+  });
+  tickSound();
+}
+
+function updatePetals(dt) {
+  for (let i = petals.length - 1; i >= 0; i--) {
+    const p = petals[i];
+    p.life += dt;
+    p.x += p.vx * dt;
+    p.y += (p.vy + Math.sin(t * .6 + p.sw) * 2) * dt;
+    p.rot += p.rs * dt;
+    const gone = p.x < -30 || p.x > W + 30;
+    if (gone || p.life > p.max + 3) {
+      if (!gone) ripples.push({ x: p.x, y: p.y, r: 1.5, v: 20, a: .09, life: 1, dur: .8 });
+      petals.splice(i, 1);
+    }
+  }
+}
+
+function drawPetals() {
+  for (const p of petals) {
+    const fade = p.life > p.max ? Math.max(0, 1 - (p.life - p.max) / 3) : 1;
+    ctx.globalAlpha = fade;
+    // its small shadow on the water
+    ctx.fillStyle = 'rgba(0,0,0,0.18)';
+    ctx.beginPath(); ctx.ellipse(p.x + 2, p.y + 3.5, p.s * .9, p.s * .5, p.rot, 0, TAU); ctx.fill();
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot + Math.sin(t * 1.1 + p.sw) * .25);
+    ctx.fillStyle = p.c;
+    ctx.beginPath();
+    ctx.moveTo(0, -p.s);
+    ctx.bezierCurveTo(p.s * .9, -p.s * .55, p.s * .75, p.s * .55, 0, p.s);
+    ctx.bezierCurveTo(-p.s * .75, p.s * .55, -p.s * .9, -p.s * .55, 0, -p.s);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,240,232,0.28)';
+    ctx.lineWidth = .6;
+    ctx.stroke();
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+}
+
+/* ---------- resize & setup ---------- */
+function resize() {
+  DPR = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cvs.width = W * DPR; cvs.height = H * DPR;
+  cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  buildWater(); buildShimmer(); buildVignette(); buildGrain(); placePads();
+  cursor.x = mx; cursor.y = my;
+}
+window.addEventListener('resize', resize);
+resize();
+
+const COUNT = Math.max(6, Math.min(9, Math.round((W * H) / 210000)));
+fish = makePatterns(COUNT).map(p => new Koi(p));
+
+/* ---------- update ---------- */
+function update(dt) {
+  t += dt;
+  nextPetal -= dt;
+  nextKiss -= dt;
+
+  if (nextPetal <= 0) { spawnPetal(); nextPetal = rand(6, 14); }
+
+  if (nextKiss <= 0) { // a koi kisses the surface now and then
+    const shallow = fish.filter(f => f.depth > .45);
+    const f = (shallow.length ? shallow : fish)[(Math.random() * (shallow.length || fish.length)) | 0];
+    ripples.push({ x: f.x, y: f.y, r: 2, v: 24, a: .15, life: 1, dur: .9 });
+    kissSound();
+    nextKiss = rand(7, 16);
+  }
+
+  for (const f of fish) f.update(dt, t);
+
+  for (const r of ripples) { r.life -= dt / r.dur; r.r += r.v * dt; r.v *= Math.max(0, 1 - 1.6 * dt); }
+  ripples = ripples.filter(r => r.life > 0);
+
+  for (const s of specks) {
+    s.x += s.vx * dt; s.y += s.vy * dt;
+    s.vx *= Math.max(0, 1 - 3 * dt); s.vy *= Math.max(0, 1 - 3 * dt);
+    s.life -= dt * 2;
+  }
+  specks = specks.filter(s => s.life > 0);
+  pellets = pellets.filter(p => !p.dead);
+
+  updatePetals(dt);
+
+  // cursor ring eases after the pointer
+  cursor.x += (mx - cursor.x) * Math.min(1, dt * 12);
+  cursor.y += (my - cursor.y) * Math.min(1, dt * 12);
+  cursor.pulse += (1 - cursor.pulse) * Math.min(1, dt * 6);
+  const wantA = mouseActive && isMouse && (performance.now() - lastMoveT < 2500) ? 1 : 0;
+  cursor.a += (wantA - cursor.a) * Math.min(1, dt * 4);
+}
+
+/* ---------- render ---------- */
+function tiledLayer(ox, oy, alpha) {
+  const s = 512;
+  const sx = ((ox % s) + s) % s, sy = ((oy % s) + s) % s;
+  ctx.globalAlpha = alpha;
+  for (let x = -sx; x < W; x += s)
+    for (let y = -sy; y < H; y += s)
+      ctx.drawImage(shimTile, x, y);
+}
+
+function render() {
+  // 1. still water
+  ctx.drawImage(water, 0, 0);
+
+  // 2. lily pad shadows on the bottom
+  drawPadShadows();
+
+  // 3. koi, deepest first
+  const sorted = fish.slice().sort((a, b) => a.depth - b.depth);
+  for (const f of sorted) f.draw();
+
+  // 4. morsels at the surface
+  for (const p of pellets) {
+    const r = p.r * Math.sqrt(Math.max(0, p.life));
+    const bob = Math.sin(t * 3 + p.ph) * .6;
+    ctx.fillStyle = '#b98a4e';
+    ctx.beginPath(); ctx.arc(p.x, p.y + bob, r, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(58,38,18,0.55)';
+    ctx.lineWidth = .8;
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255,240,210,0.5)';
+    ctx.beginPath(); ctx.arc(p.x - r * .3, p.y + bob - r * .3, r * .32, 0, TAU); ctx.fill();
+  }
+
+  // 5. ripple rings
+  for (const r of ripples) {
+    const a = r.a * Math.pow(Math.max(0, r.life), 1.6);
+    if (a < .004) continue;
+    ctx.strokeStyle = `rgba(218,234,244,${a})`;
+    ctx.lineWidth = .5 + 1.6 * r.life;
+    ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = `rgba(218,234,244,${a * .45})`;
+    ctx.lineWidth = .4 + .9 * r.life;
+    ctx.beginPath(); ctx.arc(r.x, r.y, r.r * .84, 0, TAU); ctx.stroke();
+  }
+
+  // 6. drifting light on the surface (leans faintly toward the pointer)
+  ctx.globalCompositeOperation = 'screen';
+  const px = (mx - W / 2) * .012, py = (my - H / 2) * .012;
+  tiledLayer(t * 7 + px * 40, t * 2.6 + py * 40, .05);
+  tiledLayer(-t * 4.2 - px * 30, t * 3.4 - py * 20, .032);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = 1;
+
+  // 7. petals, then pads floating above everything below
+  drawPetals();
+  drawPads(t);
+
+  // 8. splash specks
+  for (const s of specks) {
+    ctx.fillStyle = `rgba(228,240,248,${s.life * .7})`;
+    ctx.beginPath(); ctx.arc(s.x, s.y, 1.3, 0, TAU); ctx.fill();
+  }
+
+  // 9. film grain (a quiet, living texture)
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, REDUCED ? 0 : (Math.random() * 160) | 0, REDUCED ? 0 : (Math.random() * 160) | 0);
+  ctx.globalCompositeOperation = 'overlay';
+  ctx.globalAlpha = .055;
+  ctx.fillStyle = grainPattern;
+  ctx.fillRect(-160, -160, cvs.width + 320, cvs.height + 320);
+  ctx.restore();
+
+  // 10. vignette
+  ctx.drawImage(vignette, 0, 0);
+
+  // 11. the cursor becomes a ring on the water
+  if (cursor.a > .01) {
+    const r = 9 * cursor.pulse;
+    ctx.strokeStyle = `rgba(236,229,214,${.55 * cursor.a})`;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(cursor.x, cursor.y, r, 0, TAU); ctx.stroke();
+    ctx.fillStyle = `rgba(236,229,214,${.6 * cursor.a})`;
+    ctx.beginPath(); ctx.arc(cursor.x, cursor.y, 1.3, 0, TAU); ctx.fill();
+  }
+}
+
+/* ---------- boot ---------- */
+// pre-simulate so the koi arrive already swimming, trails formed
+for (let i = 0; i < 150; i++) {
+  t += 1 / 30;
+  for (const f of fish) f.update(1 / 30, t);
+}
+nextPetal = rand(2, 5);
+nextKiss = rand(4, 9);
+// two petals already adrift
+spawnPetal(); spawnPetal();
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000);
+  last = now;
+  update(dt);
+  render();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+requestAnimationFrame(() => document.body.classList.add('ready'));
+</script>
+</body>
+</html>
