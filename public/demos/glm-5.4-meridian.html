@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian — A Sky You Can Hold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden}
+  body{background:#05070f;color:#fff;font-family:'Space Grotesk',sans-serif;-webkit-font-smoothing:antialiased;user-select:none}
+  #sky{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;animation:canvasIn 1.8s ease both}
+  @keyframes canvasIn{from{opacity:0}to{opacity:1}}
+
+  .vignette{position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 45%, transparent 52%, rgba(2,4,12,.34) 100%)}
+  .grain{position:fixed;inset:-60px;pointer-events:none;opacity:.06;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size:180px;animation:grain .7s steps(6) infinite}
+  @keyframes grain{
+    0%{transform:translate(0,0)}17%{transform:translate(-24px,12px)}
+    33%{transform:translate(14px,-20px)}50%{transform:translate(-10px,-14px)}
+    67%{transform:translate(22px,8px)}83%{transform:translate(-16px,24px)}
+    100%{transform:translate(0,0)}}
+  .frame{position:fixed;inset:16px;border:1px solid rgba(255,255,255,.14);pointer-events:none}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .mark{position:fixed;top:38px;left:40px;animation:rise 1s .25s ease both;text-shadow:0 1px 18px rgba(0,0,0,.4)}
+  .mark h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:27px;letter-spacing:.42em;color:#fff}
+  .mark p{display:flex;align-items:center;margin-top:9px;font-size:9.5px;letter-spacing:.44em;color:rgba(255,255,255,.55)}
+  .mark p::before{content:"";display:inline-block;width:26px;height:1px;background:rgba(255,255,255,.4);margin-right:12px}
+
+  .elev{position:fixed;top:42px;right:40px;text-align:right;font-size:9.5px;letter-spacing:.34em;
+    color:rgba(255,255,255,.5);animation:rise 1s .4s ease both;text-shadow:0 1px 18px rgba(0,0,0,.4)}
+  .elev b{display:block;font-weight:500;color:rgba(255,255,255,.85);letter-spacing:.18em;font-size:12px;margin-top:6px}
+
+  .hud{position:fixed;left:40px;right:40px;bottom:36px;display:flex;justify-content:space-between;
+    align-items:flex-end;gap:24px;animation:rise 1s .55s ease both;text-shadow:0 2px 26px rgba(0,0,0,.38)}
+  .clock{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(46px,6.5vw,74px);line-height:.95}
+  .phase{margin-top:12px;font-size:10px;font-weight:500;letter-spacing:.52em;color:rgba(255,255,255,.75)}
+  .poem{margin-top:7px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;
+    color:rgba(255,255,255,.62);transition:opacity .45s ease;min-height:1.4em}
+
+  .controls{display:flex;align-items:center;gap:20px}
+  .hint{font-size:9.5px;letter-spacing:.3em;color:rgba(255,255,255,.5);transition:opacity .8s;text-align:right}
+  #play{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
+    background:rgba(255,255,255,.05);backdrop-filter:blur(6px);cursor:pointer;
+    display:grid;place-items:center;transition:border-color .3s,background .3s;flex:none}
+  #play:hover{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.1)}
+  #play svg{width:14px;height:14px;fill:rgba(255,255,255,.9)}
+  #play .icoPause{display:none}
+  #play.playing .icoPause{display:block}
+  #play.playing .icoPlay{display:none}
+
+  @media (max-width:640px){
+    .elev,.hint{display:none}
+    .mark{top:26px;left:24px}
+    .hud{left:24px;right:24px;bottom:26px}
+    .frame{inset:10px}
+  }
+  @media (prefers-reduced-motion:reduce){.grain{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="vignette"></div>
+<div class="grain"></div>
+<div class="frame"></div>
+
+<header class="mark">
+  <h1>MERIDIAN</h1>
+  <p>A SKY YOU CAN HOLD</p>
+</header>
+
+<div class="elev">SOLAR ELEVATION<b id="elevVal">+10.0°</b></div>
+
+<footer class="hud">
+  <div class="timeblock">
+    <div class="clock" id="clock">17:24</div>
+    <div class="phase" id="phase">GOLDEN HOUR</div>
+    <div class="poem" id="poem"></div>
+  </div>
+  <div class="controls">
+    <span class="hint" id="hint">DRAG THE SUN OR MOON<br>SCROLL TO BEND TIME</span>
+    <button id="play" aria-label="Pause time">
+      <svg class="icoPlay" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>
+      <svg class="icoPause" viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>
+    </button>
+  </div>
+</footer>
+
+<script>
+'use strict';
+const cv=document.getElementById('sky'),ctx=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+const clockEl=$('clock'),phaseEl=$('phase'),poemEl=$('poem'),elevEl=$('elevVal'),
+      hintEl=$('hint'),playBtn=$('play');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let W,H,DPR,minWH;
+function resize(){
+  DPR=Math.min(devicePixelRatio||1,2);
+  W=innerWidth;H=innerHeight;
+  cv.width=W*DPR;cv.height=H*DPR;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  minWH=Math.min(W,H);
+  buildStars();
+}
+addEventListener('resize',resize);
+
+/* ---------- utilities ---------- */
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const lerp=(a,b,u)=>a+(b-a)*u;
+const mixC=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u),lerp(a[2],b[2],u)];
+const rgba=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+function mulberry(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ---------- 24-hour color script (hand-tuned keyframes) ---------- */
+const N0={t:0,  top:[5,8,18],   mid:[11,17,36],  bot:[18,26,52],  glow:[110,130,175],sun:[255,244,214],moon:[205,216,235],mtn:[7,10,18],  mist:[46,58,88],  cloud:[36,44,64], stars:1,  glowA:.22,mistA:.10,cloudA:.16};
+const KEYS=[N0,
+ {t:4.6, top:[9,13,32],  mid:[24,32,62],  bot:[58,52,80],  glow:[190,120,105],sun:[255,170,120],moon:[215,222,238],mtn:[11,15,27], mist:[74,74,100], cloud:[62,58,80], stars:.55,glowA:.5, mistA:.16,cloudA:.3},
+ {t:6,   top:[26,38,70], mid:[118,84,98], bot:[236,152,104],glow:[255,146,84],sun:[255,178,108],moon:[225,228,240],mtn:[21,25,38], mist:[190,148,132],cloud:[235,172,150],stars:.05,glowA:1, mistA:.24,cloudA:.5},
+ {t:7.6, top:[108,148,184],mid:[214,182,152],bot:[246,216,168],glow:[255,198,140],sun:[255,228,178],moon:[240,240,246],mtn:[43,54,64],mist:[232,214,194],cloud:[250,236,216],stars:0,glowA:.55,mistA:.18,cloudA:.5},
+ {t:12,  top:[66,120,174],mid:[138,178,210],bot:[204,222,230],glow:[255,244,214],sun:[255,250,236],moon:[248,248,252],mtn:[47,67,73],mist:[224,234,238],cloud:[252,252,250],stars:0,glowA:.4,mistA:.13,cloudA:.5},
+ {t:16.4,top:[86,124,162],mid:[168,180,186],bot:[228,206,168],glow:[255,218,158],sun:[255,234,188],moon:[245,245,250],mtn:[45,59,63],mist:[228,214,192],cloud:[250,240,224],stars:0,glowA:.5,mistA:.15,cloudA:.5},
+ {t:18,  top:[44,54,96], mid:[186,102,88], bot:[248,158,90], glow:[255,138,66],sun:[255,148,78], moon:[235,230,238],mtn:[26,28,40], mist:[198,128,108],cloud:[238,158,118],stars:.05,glowA:1, mistA:.22,cloudA:.5},
+ {t:19.6,top:[17,23,52], mid:[58,50,92],  bot:[136,86,92],  glow:[214,116,88],sun:[255,158,108],moon:[220,224,238],mtn:[14,18,30], mist:[88,78,104], cloud:[78,68,94], stars:.45,glowA:.6, mistA:.18,cloudA:.3},
+ {t:21,  top:[8,12,30],  mid:[18,28,58],  bot:[36,44,74],   glow:[130,135,180],sun:[255,220,200],moon:[208,216,235],mtn:[8,12,20],  mist:[48,58,86], cloud:[34,42,62], stars:.85,glowA:.3, mistA:.12,cloudA:.18},
+ {...N0,t:24}];
+
+function palette(t){
+  let a=KEYS[0],b=KEYS[1];
+  for(let i=0;i<KEYS.length-1;i++)
+    if(t>=KEYS[i].t&&t<=KEYS[i+1].t){a=KEYS[i];b=KEYS[i+1];break;}
+  const u=(t-a.t)/((b.t-a.t)||1);
+  return{top:mixC(a.top,b.top,u),mid:mixC(a.mid,b.mid,u),bot:mixC(a.bot,b.bot,u),
+    glow:mixC(a.glow,b.glow,u),sun:mixC(a.sun,b.sun,u),moon:mixC(a.moon,b.moon,u),
+    mtn:mixC(a.mtn,b.mtn,u),mist:mixC(a.mist,b.mist,u),cloud:mixC(a.cloud,b.cloud,u),
+    stars:lerp(a.stars,b.stars,u),glowA:lerp(a.glowA,b.glowA,u),
+    mistA:lerp(a.mistA,b.mistA,u),cloudA:lerp(a.cloudA,b.cloudA,u)};
+}
+
+/* ---------- mountains (seeded, stable across resize) ---------- */
+const LAYERS=[
+  {base:.44,amp:.045,depth:.14},{base:.53,amp:.062,depth:.32},
+  {base:.63,amp:.085,depth:.55},{base:.745,amp:.10,depth:.85},
+  {base:.87,amp:.085,depth:1.2}];
+LAYERS.forEach((L,i)=>{
+  const r=mulberry(100+i*7);L.c=[];
+  const fr=[1.6+r()*1.2,4+r()*2.5,9+r()*4,19+r()*9],am=[1,.42,.2,.09];
+  for(let k=0;k<4;k++)L.c.push({f:fr[k],a:am[k],p:r()*Math.PI*2});
+});
+function ridgeY(L,x){
+  const xn=x/W;let y=H*L.base;
+  for(const c of L.c)y+=Math.sin(xn*c.f*Math.PI*2+c.p)*c.a*L.amp*H;
+  return y;
+}
+
+/* ---------- stars / clouds / birds / meteors ---------- */
+let stars=[];
+function buildStars(){
+  const r=mulberry(7),n=Math.min(280,Math.round(W*H/5200));stars=[];
+  for(let i=0;i<n;i++)stars.push({x:r()*W,y:r()*H*.72,r:.4+r()*1.1,b:r()<.08,ph:r()*6.28,sp:.5+r()*1.6});
+}
+const clouds=[];{
+  const r=mulberry(42);
+  for(let i=0;i<6;i++){
+    const blobs=[],nb=4+(r()*3|0);
+    for(let k=0;k<nb;k++)blobs.push({ox:(r()-.5)*220,oy:(r()-.5)*60,r:60+r()*90});
+    clouds.push({x:r()*W,y:H*(.08+r()*.34),v:(3+r()*7)*(r()<.5?1:-1),s:.7+r()*.9,blobs});
+  }
+}
+let flock=null;
+function maybeBirds(dt,daylight){
+  if(flock){
+    flock.x+=flock.dir*flock.sp*dt;flock.t+=dt;
+    if(flock.x<-180||flock.x>W+180)flock=null;
+  }else if(daylight>.5&&Math.random()<dt*.09){
+    const dir=Math.random()<.5?1:-1,members=[],n=5+(Math.random()*3|0);
+    for(let i=0;i<n;i++)members.push({ox:(Math.random()-.5)*90,oy:(Math.random()-.5)*40,ph:Math.random()*6.28});
+    flock={x:dir>0?-160:W+160,y:H*(.16+Math.random()*.26),dir,sp:55+Math.random()*30,t:0,members};
+  }
+}
+let meteors=[];
+
+/* ---------- state ---------- */
+let t=17.4,targetT=null,auto=!RM,dragging=false,dragBody='sun';
+let px=0,py=0,pxs=0,pys=0;
+let last=performance.now();
+
+function sunElev(){return Math.sin((t-6)/24*Math.PI*2);}
+function orbPositions(){
+  const phi=(t-6)/24*Math.PI*2,cx=W*.5,cy=H*.60,Rx=W*.42,Ry=H*.47;
+  return{cx,cy,Rx,Ry,
+    s:{x:cx-Rx*Math.cos(phi),y:cy-Ry*Math.sin(phi)},
+    m:{x:cx+Rx*Math.cos(phi),y:cy+Ry*Math.sin(phi)}};
+}
+function hitTest(x,y){
+  const o=orbPositions(),r=Math.max(64,minWH*.065);
+  if(Math.hypot(x-o.s.x,y-o.s.y)<r)return'sun';
+  if(Math.hypot(x-o.m.x,y-o.m.y)<r)return'moon';
+  return null;
+}
+function applyDrag(x,y){
+  const o=orbPositions();
+  let phi=Math.atan2((o.cy-y)/o.Ry,(o.cx-x)/o.Rx);
+  if(phi<0)phi+=Math.PI*2;
+  if(dragBody==='moon')phi-=Math.PI;
+  targetT=((6+phi/(Math.PI*2)*24)%24+24)%24;
+}
+addEventListener('pointerdown',e=>{
+  const b=hitTest(e.clientX,e.clientY);
+  if(b){dragging=true;dragBody=b;auto=false;updatePlay();
+    hintEl.style.opacity=.25;cv.style.cursor='grabbing';
+    applyDrag(e.clientX,e.clientY);}
+});
+addEventListener('pointermove',e=>{
+  pxs=(e.clientX/W-.5)*2;pys=(e.clientY/H-.5)*2;
+  if(dragging)applyDrag(e.clientX,e.clientY);
+  else cv.style.cursor=hitTest(e.clientX,e.clientY)?'grab':'default';
+});
+addEventListener('pointerup',()=>{dragging=false;cv.style.cursor='default';});
+addEventListener('wheel',e=>{e.preventDefault();t=((t+e.deltaY*.0007)%24+24)%24;},{passive:false});
+addEventListener('keydown',e=>{
+  if(e.code==='Space'){e.preventDefault();auto=!auto;updatePlay();}
+  if(e.key==='ArrowRight')t=(t+.25)%24;
+  if(e.key==='ArrowLeft')t=(t-.25+24)%24;
+});
+playBtn.addEventListener('click',()=>{auto=!auto;updatePlay();});
+function updatePlay(){
+  playBtn.classList.toggle('playing',auto);
+  playBtn.setAttribute('aria-label',auto?'Pause time':'Let time flow');
+}
+
+/* ---------- HUD ---------- */
+const PHASES=[
+ [22,24,'DEEP NIGHT','The world holds its breath.'],
+ [0,4.4,'DEEP NIGHT','The world holds its breath.'],
+ [4.4,5.6,'ASTRONOMICAL DAWN','First light is still a rumor.'],
+ [5.6,6.8,'SUNRISE','The horizon catches fire.'],
+ [6.8,10.8,'MORNING','Everything begins, again.'],
+ [10.8,13.2,'SOLAR NOON','A held breath of pure blue.'],
+ [13.2,16.2,'AFTERNOON','The light grows patient.'],
+ [16.2,17.7,'GOLDEN HOUR','Even time turns golden here.'],
+ [17.7,18.7,'SUNSET','The day exhales in color.'],
+ [18.7,20.2,'DUSK','Embers cling to the ridgeline.'],
+ [20.2,22,'BLUE HOUR','Between day and night, a hush.']];
+let curPhase='',poemPending=false;
+function updateHUD(){
+  clockEl.textContent=String(t|0).padStart(2,'0')+':'+String((t%1*60)|0).padStart(2,'0');
+  const p=PHASES.find(p=>t>=p[0]&&t<p[1])||PHASES[0];
+  if(p[2]!==curPhase){
+    curPhase=p[2];phaseEl.textContent=p[2];
+    if(!poemPending){poemPending=true;poemEl.style.opacity=0;
+      setTimeout(()=>{poemEl.textContent=p[3];poemEl.style.opacity=1;poemPending=false;},280);}
+    else poemEl.textContent=p[3];
+  }
+  const e=sunElev();
+  elevEl.textContent=(e>=0?'+':'\u2212')+Math.abs(e*90).toFixed(1)+'\u00B0';
+}
+
+/* ---------- cabin on the nearest ridge ---------- */
+function drawCabin(L,P){
+  const x=W*.64,y=ridgeY(L,x),s=Math.max(9,H*.017);
+  const dark=mixC(P.mtn,[0,0,0],.4);
+  ctx.fillStyle=rgba(dark,1);
+  ctx.fillRect(x-s,y-s*1.05,s*2,s*1.05);
+  ctx.beginPath();ctx.moveTo(x-s*1.3,y-s*1.05);ctx.lineTo(x,y-s*1.95);
+  ctx.lineTo(x+s*1.3,y-s*1.05);ctx.closePath();ctx.fill();
+  ctx.fillRect(x+s*.5,y-s*1.7,s*.3,s*.6);
+  const glow=clamp((.12-sunElev())*4,0,1);
+  if(glow>.02){
+    const wg=ctx.createRadialGradient(x-s*.2,y-s*.55,0,x-s*.2,y-s*.55,s*3.2);
+    wg.addColorStop(0,`rgba(255,186,100,${.35*glow})`);
+    wg.addColorStop(1,'rgba(255,186,100,0)');
+    ctx.fillStyle=wg;ctx.fillRect(x-s*3.4,y-s*3.7,s*6.4,s*6.4);
+    ctx.fillStyle=`rgba(255,196,120,${.95*glow})`;
+    ctx.fillRect(x-s*.45,y-s*.75,s*.5,s*.42);
+  }
+}
+
+/* ---------- render ---------- */
+function draw(time,dt){
+  const P=palette(t),o=orbPositions(),e=sunElev();
+  const daylight=clamp(e*3,0,1),night=clamp(-e*3,0,1);
+
+  // sky
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,rgba(P.top,1));g.addColorStop(.55,rgba(P.mid,1));g.addColorStop(1,rgba(P.bot,1));
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+
+  // stars & meteors
+  if(P.stars>.01){
+    ctx.save();ctx.translate(px*5,py*3);
+    for(const s of stars){
+      const a=P.stars*(.55+.45*Math.sin(time*s.sp+s.ph))*(s.b?1:.75);
+      ctx.fillStyle=`rgba(255,255,255,${a})`;
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();
+      if(s.b){ctx.strokeStyle=`rgba(255,255,255,${a*.4})`;ctx.lineWidth=.6;
+        ctx.beginPath();ctx.moveTo(s.x-s.r*4,s.y);ctx.lineTo(s.x+s.r*4,s.y);
+        ctx.moveTo(s.x,s.y-s.r*4);ctx.lineTo(s.x,s.y+s.r*4);ctx.stroke();}
+    }
+    if(!RM&&P.stars>.5&&Math.random()<dt*.3){
+      const th=2.15+Math.random()*.5,sp=380+Math.random()*300;
+      meteors.push({x:W*(.2+Math.random()*.6),y:H*(.04+Math.random()*.22),
+        vx:Math.cos(th)*sp,vy:Math.sin(th)*sp,life:0,max:.8+Math.random()*.4});
+    }
+    for(let i=meteors.length-1;i>=0;i--){
+      const m=meteors[i];m.x+=m.vx*dt;m.y+=m.vy*dt;m.life+=dt;
+      if(m.life>m.max){meteors.splice(i,1);continue;}
+      const a=Math.sin(m.life/m.max*Math.PI)*P.stars;
+      const spd=Math.hypot(m.vx,m.vy),tx=m.x-m.vx/spd*80,ty=m.y-m.vy/spd*80;
+      const lg=ctx.createLinearGradient(m.x,m.y,tx,ty);
+      lg.addColorStop(0,`rgba(255,255,255,${a})`);lg.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.strokeStyle=lg;ctx.lineWidth=1.4;
+      ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(tx,ty);ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // sun glow + disc (drawn before mountains so it can set behind them)
+  const gr=minWH*(.32+.25*P.glowA);
+  const gg=ctx.createRadialGradient(o.s.x,o.s.y,0,o.s.x,o.s.y,gr);
+  gg.addColorStop(0,rgba(P.glow,P.glowA*.5));gg.addColorStop(1,rgba(P.glow,0));
+  ctx.fillStyle=gg;ctx.fillRect(o.s.x-gr,o.s.y-gr,gr*2,gr*2);
+  const sr=minWH*.031*(.85+.15*daylight);
+  const sg=ctx.createRadialGradient(o.s.x,o.s.y,0,o.s.x,o.s.y,sr);
+  sg.addColorStop(0,rgba(mixC(P.sun,[255,255,255],.55),1));
+  sg.addColorStop(1,rgba(P.sun,1));
+  ctx.fillStyle=sg;ctx.beginPath();ctx.arc(o.s.x,o.s.y,sr,0,7);ctx.fill();
+
+  // moon (opposite point on the circle — up whenever the sun is down)
+  const mAlpha=.22+.72*night,mr=minWH*.021;
+  const mg=ctx.createRadialGradient(o.m.x,o.m.y,0,o.m.x,o.m.y,mr*7);
+  mg.addColorStop(0,rgba(P.moon,.25*mAlpha));mg.addColorStop(1,rgba(P.moon,0));
+  ctx.fillStyle=mg;ctx.fillRect(o.m.x-mr*7,o.m.y-mr*7,mr*14,mr*14);
+  ctx.fillStyle=rgba(P.moon,mAlpha);
+  ctx.beginPath();ctx.arc(o.m.x,o.m.y,mr,0,7);ctx.fill();
+  if(night>.2){
+    ctx.fillStyle=`rgba(10,14,30,${.16*night})`;
+    ctx.beginPath();ctx.arc(o.m.x-mr*.3,o.m.y-mr*.2,mr*.28,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(o.m.x+mr*.25,o.m.y+mr*.3,mr*.2,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(o.m.x+mr*.1,o.m.y-mr*.45,mr*.13,0,7);ctx.fill();
+  }
+
+  // clouds
+  for(const c of clouds){
+    c.x+=c.v*dt;
+    if(c.x>W+260)c.x=-260;if(c.x<-260)c.x=W+260;
+    for(const b of c.blobs){
+      const bx=c.x+b.ox*c.s+px*8,by=c.y+b.oy*c.s+py*4,br=b.r*c.s;
+      const cg=ctx.createRadialGradient(bx,by,0,bx,by,br);
+      cg.addColorStop(0,rgba(P.cloud,P.cloudA*.4));cg.addColorStop(1,rgba(P.cloud,0));
+      ctx.fillStyle=cg;ctx.fillRect(bx-br,by-br,br*2,br*2);
+    }
+  }
+
+  // mountain layers, atmospheric perspective, mist between them
+  for(let i=0;i<LAYERS.length;i++){
+    const L=LAYERS[i];
+    ctx.save();ctx.translate(px*12*L.depth,py*5*L.depth);
+    ctx.fillStyle=rgba(mixC(P.mtn,P.bot,[.7,.48,.28,.12,0][i]),1);
+    ctx.beginPath();ctx.moveTo(-80,H+2);
+    for(let x=-80;x<=W+80;x+=6)ctx.lineTo(x,ridgeY(L,x));
+    ctx.lineTo(W+80,H+2);ctx.closePath();ctx.fill();
+    if(i===LAYERS.length-1)drawCabin(L,P);
+    ctx.restore();
+    if(i<LAYERS.length-1){
+      const yc=H*(L.base+L.amp*1.4),mh=H*.10;
+      const a=P.mistA*(.75+.25*Math.sin(time*.4+i*1.7));
+      const mg2=ctx.createLinearGradient(0,yc-mh/2,0,yc+mh/2);
+      mg2.addColorStop(0,rgba(P.mist,0));mg2.addColorStop(.5,rgba(P.mist,a));mg2.addColorStop(1,rgba(P.mist,0));
+      ctx.fillStyle=mg2;ctx.fillRect(0,yc-mh/2,W,mh);
+    }
+  }
+
+  // birds
+  maybeBirds(dt,daylight);
+  if(flock&&daylight>.05){
+    ctx.strokeStyle=`rgba(16,22,30,${.75*daylight})`;
+    ctx.lineWidth=1.3;ctx.lineCap='round';
+    for(const b of flock.members){
+      const bx=flock.x+b.ox,by=flock.y+b.oy+Math.sin(flock.t*1.3+b.ph)*6;
+      const w=Math.sin(flock.t*9+b.ph),s=minWH*.006;
+      ctx.beginPath();
+      ctx.moveTo(bx-s,by-w*s*.9);ctx.quadraticCurveTo(bx-s*.3,by,bx,by);
+      ctx.quadraticCurveTo(bx+s*.3,by,bx+s,by-w*s*.9);
+      ctx.stroke();
+    }
+  }
+}
+
+/* ---------- main loop ---------- */
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(targetT!=null){
+    const d=((targetT-t+36)%24)-12;
+    t=(t+d*(dragging?.35:.12)+24)%24;
+    if(!dragging&&Math.abs(d)<.005)targetT=null;
+  }
+  if(auto&&!dragging)t=(t+dt*24/210)%24;
+  px+=(pxs-px)*.05;py+=(pys-py)*.05;
+  draw(now/1000,dt);
+  updateHUD();
+  requestAnimationFrame(frame);
+}
+resize();updatePlay();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
