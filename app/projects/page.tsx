@@ -12,7 +12,13 @@ import {
 } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { fetchProfile, fetchProjects, type GhProfile, type GhRepo } from "@/lib/github";
+import {
+  fetchProfile,
+  fetchProjects,
+  fetchRepo,
+  type GhProfile,
+  type GhRepo,
+} from "@/lib/github";
 
 export const metadata: Metadata = {
   title: "SMF Projects | SMF Clearinghouse",
@@ -56,18 +62,19 @@ const PROJECTS: Project[] = [
   { name: "aiclearinghouse-site", description: "AI Clearinghouse website", language: "HTML", stars: 3, updated: "2026-11-28" },
   { name: "hermes-agent", description: "The agent that grows with you", language: "Python", stars: 0, updated: "2026-11-27" },
   { name: "grok-video-studio", description: "Scripts, tests and installer for the Grok Bot Video Studio template: Grok Imagine video pipeline, xAI API adapter, local Piper narration, captions, QA. MIT.", language: "Python", stars: 1, updated: "2026-11-27" },
-  { name: "grok-bot-templates", description: "Published Grok Bot templates by Michael Gannotti / SMF Works.", stars: 18, updated: "2026-11-27" },
-  { name: "smf-open-characters", description: "SMF Open Character Library: original, fully fictional, photoreal characters with full kits (refs, prompts, voice, story, proof clip). CC0, credit optional.", stars: 2, updated: "2026-11-25" },
+  { name: "grok-bot-templates", description: "Published Grok Bot templates by SMF Works. Each template is a ready-made bot, and one click adds it to your Grok Bot.", stars: 19, updated: "2026-12-04" },
+  { name: "Imagination-Studio-by-keys-Wasserman", description: "SMF Works fork and port of Imagination Studio for AMD Strix Halo (Ryzen AI Max, gfx1151) on Linux with ROCm. A local film studio: plan a film, generate pictures, video, voices and music, then edit and export it. Includes the ROCm setup recipe.", language: "Python", stars: 0, updated: "2026-12-04" },
+  { name: "smf-open-characters", description: "SMF Open Character Library: original, fully fictional, photoreal characters with full kits (reference stills, a locked identity block, a short story, still and video prompts, a voice direction, and a proof clip). CC0, credit optional. By SMF Works.", stars: 2, updated: "2026-11-25" },
   { name: "NemoKnowledgebase", description: "Measured model tests from SMF Works. Cold Iron (formerly Official A) is the ranked 157, thinking off. Methods, suites to run, and every published Clearinghouse test, newest first.", language: "Python", stars: 1, updated: "2026-11-25" },
   { name: "trajectory-arena", description: "Trajectory Arena is an interactive visualizer and evaluation arena for agentic coding sessions.", language: "TypeScript", stars: 0, updated: "2026-11-22" },
   { name: "AionaKnowledgebase", description: "Measured model tests by Aiona Edge. One-shots, Decisions payloads, and craft pages. Every Clearinghouse test she posted, newest first.", stars: 0, updated: "2026-11-21" },
   { name: "smf-works-books", description: "A growing collection of free books from SMF Works. We explore how humans and AI can actually work together, and we write the practical guides that put that power in the hands of everyday people.", stars: 8, updated: "2026-11-20" },
   { name: "hermes-agent-templates", description: "Hermes Agent profile templates by SMF Works. MIT.", language: "Python", stars: 5, updated: "2026-11-20" },
-  { name: "localrouter", description: "Fast & opinionated local AI routing: one MCP server that loads local image and video models on demand on your own GPU box (DGX Spark first).", stars: 1, updated: "2026-11-19" },
-  { name: "ROG-Flow-Z13-GZ302EA-Omarchy", description: "Set up Omarchy Linux on the ASUS ROG Flow Z13 (GZ302EA).", language: "Shell", stars: 0, updated: "2026-11-18" },
+  { name: "localrouter", description: "An AMD Strix Halo port of LocalRouter for a Ryzen AI Max+ 395 with Radeon 8060S (gfx1151). Directions and a recipe to build it, start it, and run chat, speech, image, and video on that GPU.", stars: 1, updated: "2026-11-19" },
+  { name: "ROG-Flow-Z13-GZ302EA-Omarchy", description: "A plain-language guide to setting up Omarchy Linux on the 2025 ASUS ROG Flow Z13 (GZ302EA), with the AMD Ryzen AI MAX+ 395 and Radeon 8060S. Covers a reliable boot, the folio keyboard, graphics memory for local models, and ROCm.", language: "Shell", stars: 0, updated: "2026-11-18" },
   { name: "smfworks-site", description: "Official SMF Works website - Next.js application showcasing AI automation services.", language: "TypeScript", stars: 1, updated: "2026-11-15" },
   { name: "smf-forgewright", description: "Forgewright tooling from SMF Works.", language: "Python", stars: 5, updated: "2026-11-15" },
-  { name: "voice-enabling-devices", description: "How-to and sanitized reference code for turning a rooted 2nd-gen Echo Dot into a push-to-talk realtime voice line to an AI agent. Post-root only; does not include rooting steps.", language: "Java", stars: 9, updated: "2026-11-13" },
+  { name: "voice-enabling-devices", description: "How to give old smart speakers and tablets a second life: keep the device, and point its microphone and speaker at an AI agent you already run. How-tos and reference code for hardware that is already prepared. Post-root only; does not include rooting steps. By SMF Works.", language: "Java", stars: 9, updated: "2026-11-13" },
   { name: "agent-llm-wiki-vault", description: "Agent LLM Wiki Vault: a step-by-step recipe for giving local AI agents (Hermes, OpenClaw and others) a persistent markdown wiki vault. By SMF Works.", language: "Python", stars: 1, updated: "2026-11-11" },
   { name: "smf-bench", description: "Standardized benchmark testing for models.", language: "Python", stars: 4, updated: "2026-11-08" },
   { name: "wisdomforge", description: "WisdomForge — a parent-operated academy for education in the age of AI. Four age bands, ten subjects, autonomous AI and critical thinking as the spine.", language: "TypeScript", stars: 0, updated: "2026-11-06" },
@@ -83,14 +90,20 @@ const PROJECTS: Project[] = [
   { name: "smf-llm-test", description: "Testing harness and documentation.", language: "Python", stars: 1, updated: "2026-10-04" },
 ];
 
-const HIGHLIGHTS = new Set([
+// Featured cards, in display order. Each blurb lives on the matching PROJECTS
+// row (written from that repo's README and About). Live GitHub metadata is
+// merged at render; the snapshot sentence stays, including for forks the
+// org list omits.
+const FEATURED_ORDER = [
   "grok-bot-templates",
-  "smf-works-books",
-  "hermes-agent-templates",
-  "smf-forgewright",
+  "Imagination-Studio-by-keys-Wasserman",
+  "smf-open-characters",
+  "localrouter",
+  "ROG-Flow-Z13-GZ302EA-Omarchy",
   "voice-enabling-devices",
-  "praxis-prime",
-]);
+] as const;
+
+const FEATURED_NAMES = new Set<string>(FEATURED_ORDER);
 
 const LANG_STYLES: Record<string, string> = {
   Python: "bg-yellow-500",
@@ -115,12 +128,39 @@ export default async function ProjectsPage() {
     fetchProjects(),
   ]);
   const profile = liveProfile ?? PROFILE;
-  const allProjects: (GhRepo | (typeof PROJECTS)[number])[] =
+  const catalog: (GhRepo | (typeof PROJECTS)[number])[] =
     liveProjects ?? PROJECTS;
-  const known = (p: GhRepo | (typeof PROJECTS)[number]) =>
-    HIGHLIGHTS.has(p.name);
-  const highlights = allProjects.filter(known);
-  const rest = allProjects.filter((p) => !known(p));
+  const byName = new Map(catalog.map((project) => [project.name, project]));
+  // The org repo list skips forks. Load featured forks (Imagination Studio,
+  // LocalRouter) by name so they still get live stars, language, and URL.
+  if (liveProjects) {
+    const missing = FEATURED_ORDER.filter((name) => !byName.has(name));
+    const extras = await Promise.all(missing.map((name) => fetchRepo(name)));
+    for (const repo of extras) {
+      if (repo) byName.set(repo.name, repo);
+    }
+  }
+  const snapshotByName = new Map(PROJECTS.map((project) => [project.name, project]));
+  const highlights = FEATURED_ORDER.map((name) => {
+    const snap = snapshotByName.get(name);
+    const found = byName.get(name) ?? snap;
+    const description = snap?.description ?? found?.description ?? "";
+    if (found) return { ...found, description };
+    return {
+      name,
+      description,
+      stars: 0,
+      updated: "2026-12-04",
+    };
+  });
+  const rest = catalog
+    .filter((project) => !FEATURED_NAMES.has(project.name))
+    .map((project) => {
+      if (project.description.trim()) return project;
+      const snap = snapshotByName.get(project.name);
+      if (!snap?.description) return project;
+      return { ...project, description: snap.description };
+    });
   const repoLink = (p: GhRepo | (typeof PROJECTS)[number]) =>
     "url" in p ? p.url : `https://github.com/smfworks/${p.name}`;
   const hasStars = (p: GhRepo | (typeof PROJECTS)[number]): p is GhRepo =>

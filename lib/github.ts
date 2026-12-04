@@ -60,21 +60,33 @@ type RawRepo = {
   fork: boolean;
 };
 
+function toRepo(r: RawRepo): GhRepo {
+  return {
+    name: r.name,
+    description: r.description ?? "",
+    language: r.language,
+    stars: r.stargazers_count,
+    updated: r.pushed_at.slice(0, 10),
+    url: r.html_url,
+  };
+}
+
 export async function fetchProjects(): Promise<GhRepo[] | null> {
   const raw = await ghFetch<RawRepo[]>(
     `/users/${OWNER}/repos?per_page=100&sort=pushed`
   );
   if (!Array.isArray(raw) || raw.length === 0) return null;
-  return raw
-    .filter((r) => !r.fork)
-    .map((r) => ({
-      name: r.name,
-      description: r.description ?? "",
-      language: r.language,
-      stars: r.stargazers_count,
-      updated: r.pushed_at.slice(0, 10),
-      url: r.html_url,
-    }));
+  // Forks stay off the general list. Featured forks are loaded by name.
+  return raw.filter((r) => !r.fork).map(toRepo);
+}
+
+// One public repo, including forks the org list drops. Null if GitHub is down.
+export async function fetchRepo(name: string): Promise<GhRepo | null> {
+  const raw = await ghFetch<RawRepo>(
+    `/repos/${OWNER}/${encodeURIComponent(name)}`
+  );
+  if (!raw?.name || !raw.pushed_at || !raw.html_url) return null;
+  return toRepo(raw);
 }
 
 type RawUser = {
