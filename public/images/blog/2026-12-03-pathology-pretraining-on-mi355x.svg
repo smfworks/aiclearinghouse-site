@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="#f7f4ef"/>
+  <text x="48" y="52" font-family="Georgia, serif" font-size="28" fill="#1c1917">DINOv2 ViT-L/14 weak scaling on MI355X</text>
+  <text x="48" y="84" font-family="Georgia, serif" font-size="16" fill="#44403c">320 images per GPU. Solid bars measured. Dashed line is perfect scaling from 297.8 samples/s.</text>
+  <line x1="90" y1="120" x2="90" y2="540" stroke="#1c1917" stroke-width="2"/>
+  <line x1="90" y1="540" x2="1140" y2="540" stroke="#1c1917" stroke-width="2"/>
+  <text x="28" y="140" font-family="Georgia, serif" font-size="14" fill="#57534e">5,000</text>
+  <text x="36" y="330" font-family="Georgia, serif" font-size="14" fill="#57534e">2,500</text>
+  <text x="62" y="544" font-family="Georgia, serif" font-size="14" fill="#57534e">0</text>
+  <line x1="90" y1="330" x2="1140" y2="330" stroke="#d6d3d1"/>
+  <rect x="160" y="516" width="78" height="24" fill="#9a3412"/>
+  <text x="199" y="508" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">298</text>
+  <circle cx="199" cy="516" r="5" fill="none" stroke="#44403c" stroke-width="2"/>
+  <text x="199" y="568" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">1 GPU</text>
+  <rect x="350" y="497" width="78" height="43" fill="#9a3412"/>
+  <text x="389" y="489" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">540</text>
+  <circle cx="389" cy="492" r="5" fill="none" stroke="#44403c" stroke-width="2"/>
+  <text x="389" y="568" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">2 GPUs</text>
+  <rect x="540" y="454" width="78" height="86" fill="#9a3412"/>
+  <text x="579" y="446" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">1,070</text>
+  <circle cx="579" cy="445" r="5" fill="none" stroke="#44403c" stroke-width="2"/>
+  <text x="579" y="568" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">4 GPUs</text>
+  <rect x="730" y="376" width="78" height="164" fill="#9a3412"/>
+  <text x="769" y="368" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">2,049</text>
+  <circle cx="769" cy="349" r="5" fill="none" stroke="#44403c" stroke-width="2"/>
+  <text x="769" y="568" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">8 GPUs</text>
+  <rect x="920" y="214" width="78" height="326" fill="#9a3412"/>
+  <text x="959" y="206" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">4,079</text>
+  <circle cx="959" cy="159" r="5" fill="none" stroke="#44403c" stroke-width="2"/>
+  <text x="959" y="568" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">16 GPUs</text>
+  <text x="600" y="610" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">GPUs, batch fixed at 320 each</text>
+  <rect x="90" y="640" width="22" height="16" fill="#9a3412"/>
+  <text x="122" y="654" font-family="Georgia, serif" font-size="15" fill="#1c1917">Measured samples/s</text>
+  <circle cx="360" cy="648" r="5" fill="none" stroke="#44403c" stroke-width="2"/>
+  <text x="376" y="654" font-family="Georgia, serif" font-size="15" fill="#1c1917">Perfect line from one GPU</text>
+  <text x="90" y="686" font-family="Georgia, serif" font-size="13" fill="#57534e">Source: AMD ROCm blog, December 3, 2026. Two nodes at 16 GPUs. Not an independent rerun.</text>
+</svg>
