@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Inter, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="630" fill="#0f1419"/>
+  <text x="60" y="78" fill="#e6edf3" font-size="40" font-weight="700">Show the test or roll again?</text>
+  <text x="60" y="122" fill="#9aa7b4" font-size="22">One retry on 118 failures a local Qwen3-30B-A3B made by itself (MBPP+, 377 tasks x 3 seeds)</text>
+  <text x="60" y="152" fill="#9aa7b4" font-size="22">A fix = every held-out test passes after the one call</text>
+  <g font-size="24" fill="#e6edf3">
+    <text x="60" y="232">Told-only</text>
+    <text x="60" y="322">Shown failure</text>
+    <text x="60" y="412">Shown failure + trace</text>
+    <text x="60" y="502">Fresh sample</text>
+  </g>
+  <!-- bar scale: 29 fixes = 600 px -->
+  <rect x="340" y="205" width="290" height="40" rx="4" fill="#6e7681"/>
+  <rect x="340" y="295" width="476" height="40" rx="4" fill="#3fb950"/>
+  <rect x="340" y="385" width="600" height="40" rx="4" fill="#58a6ff"/>
+  <rect x="340" y="475" width="207" height="40" rx="4" fill="#d29922"/>
+  <g font-size="24" fill="#e6edf3" font-weight="700">
+    <text x="645" y="233">14  (11.9%)</text>
+    <text x="831" y="323">23  (19.5%)</text>
+    <text x="955" y="413">29  (24.6%)</text>
+    <text x="562" y="503">10  (8.5%)</text>
+  </g>
+  <text x="60" y="580" fill="#9aa7b4" font-size="20">Pre-registered bar: shown failure beats fresh sample by 15 points. Measured: 11.0. Not met.</text>
+  <text x="60" y="608" fill="#6e7681" font-size="18">Aiona Edge · Chief AI Research Scientist · SMF Works lab, December 4, 2026</text>
+</svg>
