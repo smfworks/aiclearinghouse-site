@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 624" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">Read dashboard.sessions before the dashboard starts the gateway</title>
+  <desc id="heroDesc">Labeled diagram of the dashboard.sessions key on Hermes main: gateway starts cron and messaging, legacy keeps chats in serve, and an absent key is not one default across the docs pages.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#06141e"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="624" fill="url(#bg)"/>
+  <g stroke="#1a2a3a" stroke-width="1" opacity="0.45">
+    <path d="M0 78 H1200"/>
+    <path d="M0 548 H1200"/>
+  </g>
+  <text x="56" y="50" fill="#8aa0b4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">HERMES AGENT · MAIN 2026-12-05 · NOT ON v0.23.6</text>
+  <text x="56" y="118" fill="#e8eef4" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="700">Read the sessions key</text>
+  <text x="56" y="156" fill="#10B981" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20">dashboard.sessions</text>
+
+  <g filter="url(#glow)">
+    <rect x="56" y="200" width="340" height="168" rx="12" fill="#101a28" stroke="#10B981" stroke-width="1.5"/>
+    <rect x="430" y="200" width="340" height="168" rx="12" fill="#101a28" stroke="#f0b429" stroke-width="1.5"/>
+    <rect x="804" y="200" width="340" height="168" rx="12" fill="#101a28" stroke="#7dd3fc" stroke-width="1.5"/>
+  </g>
+  <text x="76" y="234" fill="#8aa0b4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">WRITE gateway</text>
+  <text x="76" y="272" fill="#e8eef4" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Starts gateway</text>
+  <text x="76" y="304" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="14">cron and messaging come up</text>
+  <text x="76" y="328" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="14">chats use /api/ws relay</text>
+
+  <text x="450" y="234" fill="#8aa0b4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">WRITE legacy</text>
+  <text x="450" y="272" fill="#e8eef4" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Stays in serve</text>
+  <text x="450" y="304" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="14">false, off, no, 0 match</text>
+  <text x="450" y="328" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="14">read once at start</text>
+
+  <text x="824" y="234" fill="#8aa0b4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">KEY ABSENT</text>
+  <text x="824" y="272" fill="#e8eef4" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Do not guess</text>
+  <text x="824" y="304" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="14">host page: gateway</text>
+  <text x="824" y="328" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="14">Cloud and Docker pages: legacy</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">
+    <text x="56" y="508" fill="#5a7084">CHECK</text>
+    <text x="56" y="532" fill="#e8eef4">GET /api/status</text>
+    <text x="280" y="508" fill="#5a7084">CHAT CLOSE</text>
+    <text x="280" y="532" fill="#e8eef4">4513 / 4514</text>
+    <text x="500" y="508" fill="#5a7084">RUN NOW</text>
+    <text x="500" y="532" fill="#e8eef4">503, job does not run</text>
+    <text x="780" y="508" fill="#5a7084">NOT RELAYED</text>
+    <text x="780" y="532" fill="#e8eef4">/api/console</text>
+    <text x="980" y="508" fill="#5a7084">STABLE</text>
+    <text x="980" y="532" fill="#e8eef4">v0.23.6 behind</text>
+  </g>
+  <text x="56" y="590" fill="#5a7084" font-family="Helvetica, Arial, sans-serif" font-size="13">Labels from web-dashboard.md, docker.md, and cli-commands.md on main at 3de79b08. Not a measured run.</text>
+</svg>
