@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640">
+  <rect width="1100" height="640" fill="#f7f4ef"/>
+  <text x="40" y="48" font-family="Georgia, serif" font-size="26" fill="#1c1917">KV tokens in an 8 GB budget, four RX 7900 XTX</text>
+  <text x="40" y="78" font-family="Georgia, serif" font-size="15" fill="#44403c">Qwen3.8-27B. INCloud numbers on the AMD ROCm blog, December 4, 2026. Not an independent rerun.</text>
+  <line x1="70" y1="110" x2="70" y2="500" stroke="#1c1917" stroke-width="2"/>
+  <line x1="70" y1="500" x2="1060" y2="500" stroke="#1c1917" stroke-width="2"/>
+  <text x="18" y="124" font-family="Georgia, serif" font-size="13" fill="#57534e">2.1M</text>
+  <text x="24" y="312" font-family="Georgia, serif" font-size="13" fill="#57534e">1.0M</text>
+  <text x="48" y="504" font-family="Georgia, serif" font-size="13" fill="#57534e">0</text>
+  <rect x="110" y="421" width="90" height="79" fill="#78716c"/>
+  <text x="155" y="413" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">0.45M</text>
+  <text x="155" y="528" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">fp16</text>
+  <rect x="265" y="185" width="90" height="315" fill="#a8a29e"/>
+  <text x="310" y="177" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">1.79M</text>
+  <text x="310" y="528" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">TQ k3v4</text>
+  <rect x="420" y="138" width="90" height="362" fill="#a8a29e"/>
+  <text x="465" y="130" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">2.05M</text>
+  <text x="465" y="528" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">TQ 3-bit</text>
+  <rect x="575" y="204" width="90" height="296" fill="#9a3412"/>
+  <text x="620" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">1.68M</text>
+  <text x="620" y="528" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">Oct k3v4</text>
+  <rect x="730" y="166" width="90" height="334" fill="#9a3412"/>
+  <text x="775" y="158" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">1.90M</text>
+  <text x="775" y="528" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">Oct k3v3</text>
+  <rect x="885" y="136" width="90" height="364" fill="#9a3412"/>
+  <text x="930" y="128" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">2.07M</text>
+  <text x="930" y="528" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">Compact</text>
+  <rect x="40" y="570" width="16" height="12" fill="#78716c"/>
+  <text x="64" y="581" font-family="Georgia, serif" font-size="14" fill="#1c1917">fp16</text>
+  <rect x="140" y="570" width="16" height="12" fill="#a8a29e"/>
+  <text x="164" y="581" font-family="Georgia, serif" font-size="14" fill="#1c1917">TurboQuant</text>
+  <rect x="290" y="570" width="16" height="12" fill="#9a3412"/>
+  <text x="314" y="581" font-family="Georgia, serif" font-size="14" fill="#1c1917">Octave KV</text>
+  <text x="40" y="616" font-family="Georgia, serif" font-size="14" fill="#57534e">Tallest is not automatically best. Compact and TurboQuant 3-bit hold almost the same number of tokens. The error table is the tie-break.</text>
+</svg>
