@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 624" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">Three tokens the gated Hermes Webapp will take on their own</title>
+  <desc id="heroDesc">Labeled diagram of the three credentials that work alone on the gateway Webapp sign-in gate, and the browser login token the gate refuses.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#06141e"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="624" fill="url(#bg)"/>
+  <g stroke="#1a2a3a" stroke-width="1" opacity="0.45">
+    <path d="M0 72 H1200"/>
+    <path d="M0 548 H1200"/>
+  </g>
+  <text x="48" y="46" fill="#8aa0b4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">HERMES AGENT · MAIN 2026-12-06 · NOT ON v0.23.6</text>
+  <text x="48" y="112" fill="#e8eef4" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700">Which token works alone</text>
+  <text x="48" y="148" fill="#10B981" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">gated Webapp · Bearer or ?token=</text>
+
+  <g filter="url(#glow)">
+    <rect x="48" y="188" width="260" height="210" rx="12" fill="#101a28" stroke="#10B981" stroke-width="1.5"/>
+    <rect x="328" y="188" width="260" height="210" rx="12" fill="#101a28" stroke="#7dd3fc" stroke-width="1.5"/>
+    <rect x="608" y="188" width="260" height="210" rx="12" fill="#101a28" stroke="#10B981" stroke-width="1.5"/>
+    <rect x="888" y="188" width="264" height="210" rx="12" fill="#101a28" stroke="#f07167" stroke-width="1.5"/>
+  </g>
+
+  <text x="68" y="222" fill="#8aa0b4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">1 · THIS LISTENER</text>
+  <text x="68" y="262" fill="#e8eef4" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Native sign-in</text>
+  <text x="68" y="294" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="15">Token this Webapp</text>
+  <text x="68" y="316" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="15">gave a native app</text>
+  <text x="68" y="360" fill="#10B981" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">TAKEN ALONE</text>
+
+  <text x="348" y="222" fill="#8aa0b4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">2 · DEPLOYMENT</text>
+  <text x="348" y="262" fill="#e8eef4" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Session token</text>
+  <text x="348" y="294" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="15">HERMES_DASHBOARD_</text>
+  <text x="348" y="316" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="15">SESSION_TOKEN</text>
+  <text x="348" y="360" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">HEADER OR BEARER</text>
+
+  <text x="628" y="222" fill="#8aa0b4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">3 · PORTAL</text>
+  <text x="628" y="262" fill="#e8eef4" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Machine pass</text>
+  <text x="628" y="294" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="15">hdk_ · hmb_ · act</text>
+  <text x="628" y="316" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="15">same portal and client</text>
+  <text x="628" y="360" fill="#10B981" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">SAME PROVIDER VERIFIES</text>
+
+  <text x="908" y="222" fill="#8aa0b4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">REFUSED</text>
+  <text x="908" y="262" fill="#e8eef4" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Browser login</text>
+  <text x="908" y="294" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="15">acg_ cookie token</text>
+  <text x="908" y="316" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="15">act claim does not help</text>
+  <text x="908" y="360" fill="#f07167" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">CANNOT SKIP SIGN-OUT</text>
+
+  <text x="48" y="590" fill="#5a8a6a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">SOURCE · web-dashboard.md @ 8cbb007af2 · 2026-12-06 08:09 UTC</text>
+</svg>
