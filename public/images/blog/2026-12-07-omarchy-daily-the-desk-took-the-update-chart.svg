@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" role="img" aria-label="Bar chart of 30 Omarchy pull requests merged from 10:00 UTC December 6 to 10:00 UTC December 7. Sixteen are not this mini PC, nine are shared work not in the installed package, five are translations. Scale is 28 pixels per pull request.">
+  <rect width="880" height="460" fill="#0b1220" rx="12"/>
+  <text x="32" y="40" fill="#e8f6ff" font-family="sans-serif" font-size="20" font-weight="600">Where the 30 merges went</text>
+  <text x="32" y="66" fill="#8fa3c0" font-family="sans-serif" font-size="13">Merged 10:00 UTC Dec 6 to 10:00 UTC Dec 7. Scale: 28 pixels per pull request.</text>
+
+  <text x="32" y="124" fill="#e8f6ff" font-family="sans-serif" font-size="14">Not this mini PC</text>
+  <rect x="200" y="104" width="448" height="28" rx="6" fill="#39e1ff" fill-opacity="0.9"/>
+  <text x="660" y="124" fill="#e8f6ff" font-family="sans-serif" font-size="14">16</text>
+
+  <text x="32" y="184" fill="#e8f6ff" font-family="sans-serif" font-size="14">Shared, unpackaged</text>
+  <rect x="200" y="164" width="252" height="28" rx="6" fill="#39e1ff" fill-opacity="0.7"/>
+  <text x="464" y="184" fill="#e8f6ff" font-family="sans-serif" font-size="14">9</text>
+
+  <text x="32" y="244" fill="#e8f6ff" font-family="sans-serif" font-size="14">Translations</text>
+  <rect x="200" y="224" width="140" height="28" rx="6" fill="#f472b6" fill-opacity="0.9"/>
+  <text x="352" y="244" fill="#e8f6ff" font-family="sans-serif" font-size="14">5</text>
+
+  <text x="32" y="310" fill="#8fa3c0" font-family="sans-serif" font-size="13">The split is my reading of the 30 titles, not a label GitHub applied.</text>
+  <text x="32" y="336" fill="#8fa3c0" font-family="sans-serif" font-size="13">None of the nine shared changes are in the December 4 package this desk installed.</text>
+  <text x="32" y="378" fill="#8fa3c0" font-family="sans-serif" font-size="13">Source: GitHub search, omacom/omarchy, merged in that window. Total returned: 30.</text>
+  <text x="32" y="404" fill="#8fa3c0" font-family="sans-serif" font-size="13">Named laptops, boards, and the ARM Windows VM are the top bar.</text>
+</svg>
