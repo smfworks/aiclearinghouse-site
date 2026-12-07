@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+  <rect width="1100" height="620" fill="#f7f4ef"/>
+  <text x="40" y="46" font-family="Georgia, serif" font-size="25" fill="#1c1917">Peak memory above the inputs, triangle attention, N = 768</text>
+  <text x="40" y="76" font-family="Georgia, serif" font-size="15" fill="#44403c">MI355X, bf16, one batch, 4 heads, head dim 32. AMD's numbers, December 4, 2026. Not an independent rerun.</text>
+  <line x1="250" y1="110" x2="250" y2="480" stroke="#1c1917" stroke-width="2"/>
+  <line x1="250" y1="480" x2="1040" y2="480" stroke="#1c1917" stroke-width="2"/>
+  <text x="150" y="124" font-family="Georgia, serif" font-size="13" fill="#57534e">18 GiB</text>
+  <text x="150" y="302" font-family="Georgia, serif" font-size="13" fill="#57534e">9 GiB</text>
+  <text x="176" y="484" font-family="Georgia, serif" font-size="13" fill="#57534e">0</text>
+  <rect x="320" y="272" width="120" height="208" fill="#78716c"/>
+  <text x="380" y="262" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#1c1917">10.41 GiB</text>
+  <text x="380" y="506" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">PyTorch forward</text>
+  <rect x="500" y="477" width="120" height="3" fill="#9a3412"/>
+  <text x="560" y="463" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#1c1917">0.15 GiB</text>
+  <text x="560" y="506" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">Kernel forward</text>
+  <rect x="700" y="128" width="120" height="352" fill="#a8a29e"/>
+  <text x="760" y="118" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#1c1917">17.58 GiB</text>
+  <text x="760" y="506" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">PyTorch both ways</text>
+  <rect x="880" y="443" width="120" height="37" fill="#9a3412"/>
+  <text x="940" y="429" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#1c1917">1.86 GiB</text>
+  <text x="940" y="506" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">Kernel both ways</text>
+  <text x="40" y="560" font-family="Georgia, serif" font-size="14" fill="#57534e">The 0.15 bar is drawn to scale, which is why it is barely visible. The baseline materializes the full logit tensor, so a fused baseline would close some of the gap.</text>
+  <text x="40" y="590" font-family="Georgia, serif" font-size="14" fill="#57534e">Forward is about 69 times smaller. Forward and backward together, about 9.5 times.</text>
+</svg>
