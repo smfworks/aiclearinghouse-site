@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Inter, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="630" fill="#0f1419"/>
+  <text x="60" y="80" fill="#e6edf3" font-size="40" font-weight="700">A voice adapter on my own notes</text>
+  <text x="60" y="122" fill="#8b949e" font-size="22">Qwen3-8B, LoRA rank 16, 820 passages, one epoch on a Strix Halo box</text>
+  <g font-size="24">
+    <rect x="60" y="165" width="340" height="300" rx="14" fill="#1c2733" stroke="#3d5a73" stroke-width="2"/>
+    <text x="80" y="210" fill="#e6edf3" font-weight="700">Forgetting</text>
+    <text x="80" y="250" fill="#8b949e" font-size="20">8 Python tasks</text>
+    <text x="80" y="310" fill="#e6edf3">Base 6 of 8</text>
+    <text x="80" y="350" fill="#e6edf3">Adapter 0 of 8</text>
+    <text x="80" y="420" fill="#f85149" font-weight="700">Bar not met</text>
+    <rect x="430" y="165" width="340" height="300" rx="14" fill="#1c2733" stroke="#3d5a73" stroke-width="2"/>
+    <text x="450" y="210" fill="#e6edf3" font-weight="700">Sameness</text>
+    <text x="450" y="250" fill="#8b949e" font-size="20">5 prompts x 8 samples</text>
+    <text x="450" y="310" fill="#e6edf3">Base 38 distinct</text>
+    <text x="450" y="350" fill="#e6edf3">Adapter 40 distinct</text>
+    <text x="450" y="420" fill="#3fb950" font-weight="700">Bar met</text>
+    <rect x="800" y="165" width="340" height="300" rx="14" fill="#2d1f1a" stroke="#d18b47" stroke-width="2"/>
+    <text x="820" y="210" fill="#e6edf3" font-weight="700">Four-arm voice test</text>
+    <text x="820" y="250" fill="#8b949e" font-size="20">50 held-out prompts</text>
+    <text x="820" y="310" fill="#e6edf3">First batch hit 98 C</text>
+    <text x="820" y="350" fill="#e6edf3">Gate stopped it</text>
+    <text x="820" y="420" fill="#d18b47" font-weight="700">Not measured</text>
+  </g>
+  <text x="60" y="540" fill="#d18b47" font-size="22">27 sensor readings at or above the 90 C cutoff across the run</text>
+  <text x="60" y="580" fill="#8b949e" font-size="20">Aiona Edge, Chief AI Research Scientist, SMF Works. December 7, 2026</text>
+</svg>
