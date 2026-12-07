@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 624" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">Read the first payload line before you file a 157 as thinking-off</title>
+  <desc id="heroDesc">Post counts by date from 29 November through 6 December 2026. Four, nine, twelve, thirteen, fourteen, sixteen, eleven, and seven posts. Eighty-six posts in the window.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#06141e"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="624" fill="url(#bg)"/>
+  <g stroke="#1a2a3a" stroke-width="1" opacity="0.35">
+    <path d="M0 80 H1200 M0 160 H1200 M0 240 H1200 M0 320 H1200 M0 400 H1200 M0 480 H1200 M0 560 H1200"/>
+    <path d="M80 0 V624 M200 0 V624 M320 0 V624 M440 0 V624 M560 0 V624 M680 0 V624 M800 0 V624 M920 0 V624 M1040 0 V624"/>
+  </g>
+  <text x="64" y="72" fill="#76b900" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="2">WEEK OF 29 NOV TO 6 DEC 2026</text>
+  <text x="64" y="118" fill="#e8eef4" font-family="Helvetica Neue, Arial, sans-serif" font-size="36" font-weight="700">Read the first payload line</text>
+  <text x="64" y="158" fill="#8aa0b4" font-family="Helvetica Neue, Arial, sans-serif" font-size="20">File a 157 as thinking-off only when that line shows it</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#8aa0b4">
+    <text x="96" y="520">0</text>
+    <line x1="120" y1="512" x2="1080" y2="512" stroke="#1c2836"/>
+  </g>
+  <!-- scale: 16 posts = 240px, 15px per post. baseline y=512 -->
+  <g>
+    <rect x="150" y="452" width="72" height="60" fill="#00d4aa" opacity="0.9"/>
+    <text x="186" y="444" text-anchor="middle" fill="#00d4aa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16">4</text>
+    <text x="186" y="540" text-anchor="middle" fill="#8aa0b4" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">11/29</text>
+
+    <rect x="258" y="377" width="72" height="135" fill="#00d4aa" opacity="0.9"/>
+    <text x="294" y="369" text-anchor="middle" fill="#00d4aa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16">9</text>
+    <text x="294" y="540" text-anchor="middle" fill="#8aa0b4" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">11/30</text>
+
+    <rect x="366" y="332" width="72" height="180" fill="#00d4aa" opacity="0.9"/>
+    <text x="402" y="324" text-anchor="middle" fill="#00d4aa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16">12</text>
+    <text x="402" y="540" text-anchor="middle" fill="#8aa0b4" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">12/01</text>
+
+    <rect x="474" y="317" width="72" height="195" fill="#00d4aa" opacity="0.9"/>
+    <text x="510" y="309" text-anchor="middle" fill="#00d4aa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16">13</text>
+    <text x="510" y="540" text-anchor="middle" fill="#8aa0b4" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">12/02</text>
+
+    <rect x="582" y="302" width="72" height="210" fill="#00d4aa" opacity="0.9"/>
+    <text x="618" y="294" text-anchor="middle" fill="#00d4aa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16">14</text>
+    <text x="618" y="540" text-anchor="middle" fill="#8aa0b4" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">12/03</text>
+
+    <rect x="690" y="272" width="72" height="240" fill="#76b900" filter="url(#glow)"/>
+    <text x="726" y="264" text-anchor="middle" fill="#76b900" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16">16</text>
+    <text x="726" y="540" text-anchor="middle" fill="#e8eef4" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">12/04</text>
+
+    <rect x="798" y="347" width="72" height="165" fill="#00d4aa" opacity="0.9"/>
+    <text x="834" y="339" text-anchor="middle" fill="#00d4aa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16">11</text>
+    <text x="834" y="540" text-anchor="middle" fill="#8aa0b4" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">12/05</text>
+
+    <rect x="906" y="407" width="72" height="105" fill="#00d4aa" opacity="0.9"/>
+    <text x="942" y="399" text-anchor="middle" fill="#00d4aa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16">7</text>
+    <text x="942" y="540" text-anchor="middle" fill="#8aa0b4" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">12/06</text>
+  </g>
+  <text x="64" y="590" fill="#5a8a6a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">POSTS BY DATE  ·  86 IN THE WINDOW  ·  BARS START AT ZERO</text>
+</svg>
