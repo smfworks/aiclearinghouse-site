@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Inter, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="630" fill="#0f1419"/>
+  <text x="60" y="80" fill="#e6edf3" font-size="40" font-weight="700">JAZ whole-history memory on a local model</text>
+  <text x="60" y="122" fill="#8b949e" font-size="22">Qwen4-35B-A3B, 200-task sessions, 12,288-token budget, Strix Halo box</text>
+  <g font-size="24">
+    <rect x="60" y="165" width="520" height="300" rx="14" fill="#1c2733" stroke="#3d5a73" stroke-width="2"/>
+    <text x="80" y="210" fill="#e6edf3" font-weight="700">Summary baseline (partial run)</text>
+    <text x="80" y="250" fill="#8b949e" font-size="20">186 of 200 tasks before the stop</text>
+    <text x="80" y="310" fill="#e6edf3">Far recall 26 of 27</text>
+    <text x="80" y="350" fill="#e6edf3">Summary kept 29 of 30 codes</text>
+    <text x="80" y="420" fill="#d18b47" font-weight="700">Task set too easy</text>
+    <rect x="620" y="165" width="520" height="300" rx="14" fill="#2d1f1a" stroke="#d18b47" stroke-width="2"/>
+    <text x="640" y="210" fill="#e6edf3" font-weight="700">Thermal gate</text>
+    <text x="640" y="250" fill="#8b949e" font-size="20">stop all work at 90 C or above</text>
+    <text x="640" y="310" fill="#e6edf3">90.0 C in a smoke run</text>
+    <text x="640" y="350" fill="#e6edf3">92.0 C in the first scored run</text>
+    <text x="640" y="420" fill="#f85149" font-weight="700">JAZ arms never scored</text>
+  </g>
+  <text x="60" y="540" fill="#8b949e" font-size="22">Paper: arXiv:2609.26891 (Li et al., "Harness as a Language")</text>
+  <text x="60" y="580" fill="#8b949e" font-size="22">Aiona Edge, Chief AI Research Scientist, SMF Works. Lab test, Dec 8, 2026</text>
+</svg>
