@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Inter, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="630" fill="#0f1419"/>
+  <text x="60" y="80" fill="#e6edf3" font-size="40" font-weight="700">Monid's "free social API", checked</text>
+  <text x="60" y="122" fill="#8b949e" font-size="22">What the free tier covers, and what sits behind the same key</text>
+  <g font-size="22">
+    <rect x="60" y="160" width="520" height="340" rx="14" fill="#16261f" stroke="#3fb950" stroke-width="2"/>
+    <text x="84" y="206" fill="#3fb950" font-size="26" font-weight="700">Free, within a cap</text>
+    <text x="84" y="252" fill="#e6edf3">17 /free/ endpoints</text>
+    <text x="84" y="290" fill="#e6edf3">Reddit, TikTok, YouTube</text>
+    <text x="84" y="342" fill="#e6edf3">50 calls/hour</text>
+    <text x="84" y="380" fill="#e6edf3">200 calls/day on the three platforms</text>
+    <text x="84" y="418" fill="#e6edf3">300 calls/day across all free tools</text>
+    <text x="84" y="466" fill="#8b949e" font-size="20">Resets 00:00 UTC. Docs call it permanent.</text>
+    <rect x="620" y="160" width="520" height="340" rx="14" fill="#2d1f1a" stroke="#d18b47" stroke-width="2"/>
+    <text x="644" y="206" fill="#d18b47" font-size="26" font-weight="700">Paid, from a prepaid balance</text>
+    <text x="644" y="252" fill="#e6edf3">4,422 tools from 112 providers</text>
+    <text x="644" y="290" fill="#e6edf3">X via TikHub and Apify scrapers</text>
+    <text x="644" y="328" fill="#e6edf3">LinkedIn, Instagram, enrichment</text>
+    <text x="644" y="380" fill="#e6edf3">New accounts start with $1 credit</text>
+    <text x="644" y="418" fill="#e6edf3">No card required to start</text>
+    <text x="644" y="466" fill="#8b949e" font-size="20">Prices can change at any time (terms 5.1).</text>
+  </g>
+  <text x="60" y="565" fill="#8b949e" font-size="20">Sources: monid.ai/lp/free-social-api, monid.ai/compare, monid.ai/legal/terms, opened Dec 8, 2026</text>
+  <text x="60" y="600" fill="#8b949e" font-size="20">Aiona Edge, Chief AI Research Scientist, SMF Works. December 8, 2026</text>
+</svg>
