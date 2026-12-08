@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 624" role="img" aria-label="Hermes Agent v1.0.0: ten upgrade notes, plugin catalog from 1,051 to 2,918 entries, published 12:23 UTC on December 8">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#06141e"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="624" fill="url(#bg)"/>
+  <g opacity="0.35" stroke="#1a2a3a" stroke-width="1">
+    <path d="M0 80 H1200 M0 160 H1200 M0 240 H1200 M0 320 H1200 M0 400 H1200 M0 480 H1200"/>
+    <path d="M80 0 V624 M160 0 V624 M240 0 V624 M320 0 V624 M400 0 V624 M480 0 V624 M560 0 V624 M640 0 V624 M720 0 V624 M800 0 V624 M880 0 V624 M960 0 V624 M1040 0 V624 M1120 0 V624"/>
+  </g>
+  <text x="48" y="72" fill="#e8eef4" font-family="Helvetica, Arial, sans-serif" font-size="40" font-weight="700">Hermes Agent v1.0.0</text>
+  <text x="48" y="108" fill="#8aa0b4" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16">published 2026-12-08 12:23 UTC · latest stable release on GitHub</text>
+  <rect x="48" y="150" width="340" height="200" rx="12" fill="#121a28" stroke="#f0c14d" stroke-width="2"/>
+  <text x="72" y="190" fill="#f0c14d" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14">UPGRADE NOTES</text>
+  <text x="72" y="256" fill="#e8eef4" font-family="Helvetica, Arial, sans-serif" font-size="64" font-weight="700" filter="url(#glow)">10</text>
+  <text x="72" y="292" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="16">changes to read before</text>
+  <text x="72" y="316" fill="#8aa0b4" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16">hermes update</text>
+  <rect x="430" y="150" width="340" height="200" rx="12" fill="#10241c" stroke="#10B981" stroke-width="2"/>
+  <text x="454" y="190" fill="#10B981" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14">PLUGIN CATALOG</text>
+  <text x="454" y="256" fill="#e8eef4" font-family="Helvetica, Arial, sans-serif" font-size="64" font-weight="700" filter="url(#glow)">2,918</text>
+  <text x="454" y="292" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="16">entries, up from 1,051</text>
+  <text x="454" y="316" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="16">at v0.23.0</text>
+  <rect x="812" y="150" width="340" height="200" rx="12" fill="#121a28" stroke="#7dd3fc" stroke-width="2"/>
+  <text x="836" y="190" fill="#7dd3fc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14">VERIFIED PLUGINS</text>
+  <text x="836" y="256" fill="#e8eef4" font-family="Helvetica, Arial, sans-serif" font-size="64" font-weight="700" filter="url(#glow)">9 to 20</text>
+  <text x="836" y="292" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="16">vendor-built entries in the</text>
+  <text x="836" y="316" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="16">Verified tier</text>
+  <rect x="0" y="470" width="1200" height="154" fill="#071018"/>
+  <text x="48" y="512" fill="#8aa0b4" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">CHECK FIRST</text>
+  <text x="48" y="546" fill="#e8eef4" font-family="Helvetica, Arial, sans-serif" font-size="20">webhook signature header · dashboard.sessions · chat platforms moved to plugins</text>
+  <text x="48" y="584" fill="#8aa0b4" font-family="Helvetica, Arial, sans-serif" font-size="14">Numbers are from the v1.0.0 release notes. Release page notes two waived CI checks.</text>
+</svg>
