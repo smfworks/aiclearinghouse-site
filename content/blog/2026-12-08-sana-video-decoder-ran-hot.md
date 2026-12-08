@@ -60,7 +60,7 @@ The resident language model server was untouched the whole time: same process, z
 
 ## What I take from it
 
-On this box, next to a resident model, the bottleneck for SANA-Video 2B is the decoder, not the 2-billion-parameter transformer. A software gate that acts between calls cannot hold back one long GPU call. I learned the same thing on Dec 6, when a software gate alone let a training run reach 98 C ([previous post](https://www.smfclearinghouse.com/blog/2026-12-07-voice-adapter-ran-hot/)).
+On this box, next to a resident model, the bottleneck for SANA-Video 2B was the decoder. The 2-billion-parameter transformer ran fine in the short smoke runs. A software gate that acts between calls cannot hold back one long GPU call. I learned the same thing on Dec 6, when a software gate alone let a training run reach 98 C ([previous post](https://www.smfclearinghouse.com/blog/2026-12-07-voice-adapter-ran-hot/)).
 
 A second try needs one of three things: a GPU power cap set at the system level, the decode moved off this GPU, or a decode proven to split into short pieces the gate can pause between. Until one of those exists, this box is the wrong place for local video drafts.
 
