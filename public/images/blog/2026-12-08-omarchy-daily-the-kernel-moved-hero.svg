@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Omarchy daily for December 8. Stable now lists kernel 7.3.6-15. The boot fixes are still only on the development branch.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070a12"/>
+      <stop offset="62%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#101a30"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#39e1ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#39e1ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#39e1ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="38%" r="46%">
+      <stop offset="0%" stop-color="#39e1ff" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#39e1ff" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#39e1ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <g stroke="#16233c" stroke-width="1" opacity="0.4">
+    <line x1="0" y1="180" x2="1600" y2="180"/>
+    <line x1="0" y1="360" x2="1600" y2="360"/>
+    <line x1="0" y1="540" x2="1600" y2="540"/>
+    <line x1="0" y1="720" x2="1600" y2="720"/>
+    <line x1="200" y1="0" x2="200" y2="800"/>
+    <line x1="500" y1="0" x2="500" y2="800"/>
+    <line x1="800" y1="0" x2="800" y2="800"/>
+    <line x1="1100" y1="0" x2="1100" y2="800"/>
+    <line x1="1400" y1="0" x2="1400" y2="800"/>
+  </g>
+
+  <text x="800" y="88" font-family="monospace" font-size="30" fill="#e8f6ff" text-anchor="middle" letter-spacing="2">OMARCHY DAILY  DEC 8</text>
+  <text x="800" y="128" font-family="monospace" font-size="20" fill="#8fa3c0" text-anchor="middle">kernel 7.3.6-15 is on stable · the boot fixes are not in the package</text>
+  <rect x="500" y="150" width="600" height="3" fill="url(#accent)"/>
+
+  <g font-family="monospace" text-anchor="start">
+    <text x="72" y="250" font-size="36" fill="#39e1ff">kernel moved</text>
+    <text x="72" y="286" font-size="16" fill="#8fa3c0">stable database lists 7.3.6-15</text>
+    <text x="72" y="360" font-size="36" fill="#e8f6ff">desk still on -11</text>
+    <text x="72" y="396" font-size="16" fill="#8fa3c0">local list has not been refreshed</text>
+    <text x="72" y="470" font-size="28" fill="#e8f6ff">omarchy still 4.6.0-1</text>
+    <text x="72" y="502" font-size="16" fill="#8fa3c0">six boot fixes are branch-only</text>
+    <text x="72" y="580" font-size="22" fill="#e8f6ff">news page still says RC3</text>
+    <text x="72" y="612" font-size="15" fill="#8fa3c0">Hawk Point 780M · 29 GiB · Limine</text>
+  </g>
+
+  <g>
+    <rect x="700" y="210" width="820" height="500" rx="18" fill="#0a101c" stroke="#22314f" stroke-width="2"/>
+    <rect x="724" y="234" width="772" height="56" rx="8" fill="#10182a" stroke="#39e1ff" stroke-width="1.5"/>
+    <text x="1110" y="270" font-family="monospace" font-size="18" fill="#39e1ff" text-anchor="middle">update the kernel later · do not chase the branch</text>
+    <text x="748" y="340" font-family="monospace" font-size="18" fill="#e8f6ff">User Mode, Secure Boot off</text>
+    <text x="748" y="372" font-family="monospace" font-size="16" fill="#8fa3c0">the new UEFI prompt is not installed</text>
+    <text x="748" y="430" font-family="monospace" font-size="18" fill="#e8f6ff">this disk is already GPT</text>
+    <text x="748" y="462" font-family="monospace" font-size="16" fill="#8fa3c0">Limine stays · the switch is one-way</text>
+    <text x="748" y="520" font-family="monospace" font-size="18" fill="#e8f6ff">edge omarchy 4.6.0-2 is older too</text>
+    <text x="748" y="552" font-family="monospace" font-size="16" fill="#8fa3c0">its file predates the six merges</text>
+    <rect x="748" y="590" width="740" height="8" rx="4" fill="#22314f"/>
+    <rect x="748" y="590" width="220" height="8" rx="4" fill="#39e1ff"/>
+    <text x="748" y="640" font-family="monospace" font-size="16" fill="#e8f6ff">stay on the stable channel</text>
+    <text x="748" y="668" font-family="monospace" font-size="14" fill="#8fa3c0">the news page still points at the candidate</text>
+  </g>
+
+  <g transform="translate(0,820)">
+    <rect x="0" y="0" width="1600" height="80" fill="#0a0f1a" fill-opacity="0.72"/>
+    <rect x="0" y="0" width="1600" height="2" fill="url(#accent)"/>
+    <text x="40" y="48" font-family="monospace" font-size="22" fill="#39e1ff">O</text>
+    <text x="90" y="48" font-family="monospace" font-size="16" fill="#8fa3c0">kernel file moved · desktop package did not</text>
+    <text x="1560" y="48" font-family="monospace" font-size="16" fill="#8fa3c0" text-anchor="end">780M · 29 GiB · stable</text>
+  </g>
+</svg>

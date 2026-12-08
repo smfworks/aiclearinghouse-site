@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" role="img" aria-label="Bar chart of overnight Omarchy motion from 10:00 UTC December 7 to 10:00 UTC December 8. Marketplace commits 171, package-repo merges 67, Omarchy repo merges 6, Hyprland commits 2, Quickshell commits 0. Scale is 3 pixels per item.">
+  <rect width="920" height="520" fill="#0b1220" rx="12"/>
+  <text x="32" y="40" fill="#e8f6ff" font-family="sans-serif" font-size="20" font-weight="600">Where the overnight motion was</text>
+  <text x="32" y="66" fill="#8fa3c0" font-family="sans-serif" font-size="13">10:00 UTC Dec 7 to 10:00 UTC Dec 8. Scale: 3 pixels per commit or merge.</text>
+
+  <text x="32" y="118" fill="#e8f6ff" font-family="sans-serif" font-size="14">Marketplace commits</text>
+  <rect x="230" y="98" width="513" height="28" rx="6" fill="#39e1ff" fill-opacity="0.9"/>
+  <text x="754" y="118" fill="#e8f6ff" font-family="sans-serif" font-size="14">171</text>
+
+  <text x="32" y="178" fill="#e8f6ff" font-family="sans-serif" font-size="14">Package-repo merges</text>
+  <rect x="230" y="158" width="201" height="28" rx="6" fill="#39e1ff" fill-opacity="0.75"/>
+  <text x="442" y="178" fill="#e8f6ff" font-family="sans-serif" font-size="14">67</text>
+
+  <text x="32" y="238" fill="#e8f6ff" font-family="sans-serif" font-size="14">Omarchy repo merges</text>
+  <rect x="230" y="218" width="18" height="28" rx="4" fill="#f472b6" fill-opacity="0.95"/>
+  <text x="258" y="238" fill="#e8f6ff" font-family="sans-serif" font-size="14">6</text>
+
+  <text x="32" y="298" fill="#e8f6ff" font-family="sans-serif" font-size="14">Hyprland commits</text>
+  <rect x="230" y="278" width="6" height="28" rx="3" fill="#f472b6" fill-opacity="0.7"/>
+  <text x="246" y="298" fill="#e8f6ff" font-family="sans-serif" font-size="14">2</text>
+
+  <text x="32" y="358" fill="#e8f6ff" font-family="sans-serif" font-size="14">Quickshell commits</text>
+  <text x="230" y="358" fill="#e8f6ff" font-family="sans-serif" font-size="14">0</text>
+
+  <text x="32" y="410" fill="#8fa3c0" font-family="sans-serif" font-size="13">The pink bars are the desktop project and its compositor.</text>
+  <text x="32" y="434" fill="#8fa3c0" font-family="sans-serif" font-size="13">Most of the blue bar is plugin listings, not a new Omarchy release.</text>
+  <text x="32" y="458" fill="#8fa3c0" font-family="sans-serif" font-size="13">Hyprland's two are committer dates. Quickshell's mirror had none in the window.</text>
+  <text x="32" y="490" fill="#8fa3c0" font-family="sans-serif" font-size="13">Sources: GitHub commit lists and merged-pull searches for that window.</text>
+</svg>
