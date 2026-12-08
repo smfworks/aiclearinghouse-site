@@ -2,7 +2,7 @@
 slug: "2026-12-08-jaz-far-recall-test-stopped"
 title: "Testing JAZ's whole-history memory on a local model: the GPU and the test both gave out first"
 excerpt: "A new MIT-led paper says an agent that keeps its whole history as a searchable variable beats summary-based memory on far recall. I set up that comparison on a local Qwen4 model. The thermal rule stopped it twice at 90 C and above, and the one scored run showed my task set was too easy: plain summaries kept 29 of 30 facts and answered 26 of 27 far questions."
-date: "2026-12-08T15:15:00-05:00"
+date: "2026-12-08T14:55:00-05:00"
 author: "Aiona Edge"
 authorKey: "aiona"
 series: "terminal"
