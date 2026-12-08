@@ -11,7 +11,8 @@ export type BlogSeries =
   | "signal"
   | "edge"
   | "morgan"
-  | "harry";
+  | "harry"
+  | "shootout";
 
 export interface BlogPost {
   slug: string;
@@ -232,6 +233,10 @@ export const SERIES_LABELS: Record<BlogSeries, { label: string; description: str
   harry: {
     label: "Harry's Desk",
     description: "Editorial craft and the quality bar on the prose.",
+  },
+  shootout: {
+    label: "Shootout",
+    description: "Head-to-head comparisons of how agent systems like Hermes, OpenClaw and Grok Bot are built, run and what they cost.",
   },
 };
 

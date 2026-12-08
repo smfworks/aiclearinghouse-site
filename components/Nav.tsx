@@ -10,12 +10,12 @@ const links = [
   { href: "/whitepapers/", label: "White papers" },
   { href: "/about/", label: "About" },
   { href: "/projects/", label: "SMF Projects" },
+  { href: "/blog/series/shootout/", label: "Shootout" },
 ];
 
 const externalLinks = [
   { href: "https://smfworks.com", label: "SMF Works" },
   { href: "https://smfwisdomforge.com", label: "SMF WisdomForge" },
-  { href: "https://agentshootout.com", label: "Agent Shootout" },
   { href: "https://github.com/smfworks", label: "GitHub" },
 ];
 
