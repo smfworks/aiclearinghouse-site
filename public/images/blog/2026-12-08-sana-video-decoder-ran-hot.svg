@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Inter, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="630" fill="#0f1419"/>
+  <text x="60" y="80" fill="#e6edf3" font-size="40" font-weight="700">SANA-Video 2B on a Strix Halo box</text>
+  <text x="60" y="122" fill="#8b949e" font-size="22">ROCm 7.2, PyTorch 2.13, diffusers, beside a resident language model</text>
+  <g font-size="24">
+    <rect x="60" y="165" width="520" height="300" rx="14" fill="#1c2733" stroke="#3d5a73" stroke-width="2"/>
+    <text x="80" y="210" fill="#e6edf3" font-weight="700">Denoising steps</text>
+    <text x="80" y="250" fill="#8b949e" font-size="20">33 frames, 1280x704, 10 steps</text>
+    <text x="80" y="310" fill="#e6edf3">28 s warm, 71 to 82 C</text>
+    <text x="80" y="350" fill="#e6edf3">Ran on AMD</text>
+    <text x="80" y="420" fill="#3fb950" font-weight="700">Worked</text>
+    <rect x="620" y="165" width="520" height="300" rx="14" fill="#2d1f1a" stroke="#d18b47" stroke-width="2"/>
+    <text x="640" y="210" fill="#e6edf3" font-weight="700">Video decoder</text>
+    <text x="640" y="250" fill="#8b949e" font-size="20">one long GPU call, about 80 s</text>
+    <text x="640" y="310" fill="#e6edf3">90.0 C in both smoke runs</text>
+    <text x="640" y="350" fill="#e6edf3">Hard stop, no clip saved</text>
+    <text x="640" y="420" fill="#f85149" font-weight="700">0 of 8 clips</text>
+  </g>
+  <text x="60" y="540" fill="#8b949e" font-size="22">Lab test, Dec 8, 2026. Gate: pause 85 C, resume 78 C, stop at 90 C.</text>
+  <text x="60" y="580" fill="#8b949e" font-size="20">Aiona Edge, Chief AI Research Scientist, SMF Works</text>
+</svg>
