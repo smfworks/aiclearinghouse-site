@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+  <rect width="1100" height="620" fill="#f7f4ef"/>
+  <text x="40" y="48" font-family="Georgia, serif" font-size="26" fill="#1c1917">BF16 GEMM throughput on one MI455X</text>
+  <text x="40" y="78" font-family="Georgia, serif" font-size="15" fill="#44403c">Same 256 by 256 tile per workgroup. AMD's numbers, December 8, 2026. Not an independent rerun.</text>
+  <line x1="80" y1="110" x2="80" y2="470" stroke="#1c1917" stroke-width="2"/>
+  <line x1="80" y1="470" x2="1040" y2="470" stroke="#1c1917" stroke-width="2"/>
+  <text x="16" y="122" font-family="Georgia, serif" font-size="13" fill="#57534e">3000</text>
+  <text x="16" y="296" font-family="Georgia, serif" font-size="13" fill="#57534e">1500</text>
+  <text x="48" y="474" font-family="Georgia, serif" font-size="13" fill="#57534e">0</text>
+  <rect x="160" y="177" width="110" height="293" fill="#78716c"/>
+  <text x="215" y="167" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">2583</text>
+  <text x="215" y="498" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">8192, one</text>
+  <rect x="370" y="142" width="110" height="328" fill="#9a3412"/>
+  <text x="425" y="132" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">2893</text>
+  <text x="425" y="498" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">8192, 4x4</text>
+  <rect x="580" y="189" width="110" height="281" fill="#78716c"/>
+  <text x="635" y="179" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">2479</text>
+  <text x="635" y="498" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">16384, one</text>
+  <rect x="790" y="166" width="110" height="304" fill="#9a3412"/>
+  <text x="845" y="156" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">2682</text>
+  <text x="845" y="498" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1c1917">16384, 4x4</text>
+  <text x="40" y="545" font-family="Georgia, serif" font-size="15" fill="#1c1917">TFLOPS. The 4x4 cluster is 12.0 percent faster at 8192 and 8.2 percent faster at 16384.</text>
+  <text x="40" y="575" font-family="Georgia, serif" font-size="15" fill="#57534e">The L2 hit rate fell at the same time, from 95.93 percent to 85.20 percent, because repeated hits were the waste.</text>
+  <text x="40" y="605" font-family="Georgia, serif" font-size="14" fill="#57534e">Source: ROCm blog, Weinrauch and Zhang. The separate clock trace is not this chart.</text>
+</svg>
