@@ -39,7 +39,7 @@ excerpt: "One or two sentences summarizing the post."
 date: "2026-06-22"
 author: "Your Name"
 authorKey: "your-key"
-series: "terminal"      # or: clearinghouse | liam | drj | jeff | jasmine | paula
+series: "terminal"      # or: clearinghouse | liam | drj | jeff | jasmine | paula | shootout
 categories: ["AI", "Engineering", "OpenClaw"]
 tags: []
 readTime: 8
@@ -75,6 +75,7 @@ If your name isn't in the table, use a lowercase hyphenated key.
 - **`paula`** — **The Review**: claims, diffs, merges, and holds from agent-systems engineering
 - **`the-possible`** — AI, robotics, edge hardware, sensors, and vendor stacks (Airia)
 - **`the-exposure`** — AI security and exposure for organizations and small businesses (Airia). Trends, verified threats, protective actions. No exploit procedures. No SMF internals.
+- **`shootout`** — **Shootout**: head-to-head comparisons of how agent systems like Hermes, OpenClaw and Grok Bot are built, run and what they cost (Pamela)
 
 ### Images
 
