@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600">
+  <rect width="1100" height="600" fill="#f7f4ef"/>
+  <text x="40" y="48" font-family="Georgia, serif" font-size="26" fill="#1c1917">Bad GEMM outputs per million calls, by contention</text>
+  <text x="40" y="78" font-family="Georgia, serif" font-size="15" fill="#44403c">Same kernel, same inputs, one GPU. AMD's counts, December 9, 2026. Not an independent rerun.</text>
+  <line x1="90" y1="110" x2="90" y2="450" stroke="#1c1917" stroke-width="2"/>
+  <line x1="90" y1="450" x2="1020" y2="450" stroke="#1c1917" stroke-width="2"/>
+  <text x="20" y="122" font-family="Georgia, serif" font-size="13" fill="#57534e">16</text>
+  <text x="20" y="286" font-family="Georgia, serif" font-size="13" fill="#57534e">8</text>
+  <text x="48" y="454" font-family="Georgia, serif" font-size="13" fill="#57534e">0</text>
+  <rect x="180" y="438" width="140" height="12" fill="#a8a29e"/>
+  <text x="250" y="428" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">under 0.6</text>
+  <text x="250" y="478" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#1c1917">1 process</text>
+  <rect x="440" y="290" width="140" height="160" fill="#9a3412"/>
+  <text x="510" y="280" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">8.0</text>
+  <text x="510" y="478" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#1c1917">2 processes</text>
+  <rect x="700" y="130" width="140" height="320" fill="#9a3412"/>
+  <text x="770" y="120" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c1917">16</text>
+  <text x="770" y="478" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#1c1917">4 processes</text>
+  <text x="40" y="530" font-family="Georgia, serif" font-size="15" fill="#1c1917">Per million calls. The one-process bar is a 95% upper bound, not a measured rate. They saw zero bad outputs there.</text>
+  <text x="40" y="560" font-family="Georgia, serif" font-size="15" fill="#57534e">From two processes to four, the rate about doubles. A single-process training job can still hit this if many kernels are in flight.</text>
+  <text x="40" y="588" font-family="Georgia, serif" font-size="14" fill="#57534e">Source: ROCm blog, Han, Zhao, Luk, and Gu. 5,120,000 calls per row.</text>
+</svg>
