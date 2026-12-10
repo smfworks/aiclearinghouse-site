@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<rect width="1200" height="630" fill="#0b1426"/>
+<text x="60" y="68" font-size="34" font-weight="700" fill="#ffffff">New Omarchy plugins listed per day</text>
+<text x="60" y="106" font-size="21" fill="#a9c1d9">Counted by each plugin's listedAt date (UTC) in the marketplace catalog, read Dec 10, 2026</text>
+<line x1="110" x2="1110" y1="530" y2="530" stroke="#1d3350" stroke-width="1"/><text x="96" y="537" text-anchor="end" font-size="18" fill="#6f8aa6">0</text><line x1="110" x2="1110" y1="421.42857142857144" y2="421.42857142857144" stroke="#1d3350" stroke-width="1"/><text x="96" y="428.42857142857144" text-anchor="end" font-size="18" fill="#6f8aa6">20</text><line x1="110" x2="1110" y1="312.8571428571429" y2="312.8571428571429" stroke="#1d3350" stroke-width="1"/><text x="96" y="319.8571428571429" text-anchor="end" font-size="18" fill="#6f8aa6">40</text><line x1="110" x2="1110" y1="204.28571428571428" y2="204.28571428571428" stroke="#1d3350" stroke-width="1"/><text x="96" y="211.28571428571428" text-anchor="end" font-size="18" fill="#6f8aa6">60</text>
+<rect x="138.3" y="432.3" width="110" height="97.7" rx="8" fill="#2a6f8f"/>
+<text x="193.3" y="420.3" text-anchor="middle" font-size="26" font-weight="700" fill="#e6f4ff">18</text>
+<text x="193.3" y="566" text-anchor="middle" font-size="22" fill="#a9c1d9">Dec 4</text><rect x="305.0" y="242.3" width="110" height="287.7" rx="8" fill="#2a6f8f"/>
+<text x="360.0" y="230.3" text-anchor="middle" font-size="26" font-weight="700" fill="#e6f4ff">53</text>
+<text x="360.0" y="566" text-anchor="middle" font-size="22" fill="#a9c1d9">Dec 5</text><rect x="471.7" y="361.7" width="110" height="168.3" rx="8" fill="#2a6f8f"/>
+<text x="526.7" y="349.7" text-anchor="middle" font-size="26" font-weight="700" fill="#e6f4ff">31</text>
+<text x="526.7" y="566" text-anchor="middle" font-size="22" fill="#a9c1d9">Dec 6</text><rect x="638.3" y="204.3" width="110" height="325.7" rx="8" fill="#2a6f8f"/>
+<text x="693.3" y="192.3" text-anchor="middle" font-size="26" font-weight="700" fill="#e6f4ff">60</text>
+<text x="693.3" y="566" text-anchor="middle" font-size="22" fill="#a9c1d9">Dec 7</text><rect x="805.0" y="372.6" width="110" height="157.4" rx="8" fill="#2a6f8f"/>
+<text x="860.0" y="360.6" text-anchor="middle" font-size="26" font-weight="700" fill="#e6f4ff">29</text>
+<text x="860.0" y="566" text-anchor="middle" font-size="22" fill="#a9c1d9">Dec 8</text><rect x="971.7" y="291.1" width="110" height="238.9" rx="8" fill="#39e1ff"/>
+<text x="1026.7" y="279.1" text-anchor="middle" font-size="26" font-weight="700" fill="#e6f4ff">44</text>
+<text x="1026.7" y="566" text-anchor="middle" font-size="22" fill="#a9c1d9">Dec 9</text>
+<text x="60" y="606" font-size="17" fill="#6f8aa6">Source: omacom/omarchy-plugin-marketplace site/catalog.json · SMF Clearinghouse · Omarchy Daily</text>
+</svg>
