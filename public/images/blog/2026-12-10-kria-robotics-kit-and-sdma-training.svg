@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <rect width="1100" height="560" fill="#f7f4ef"/>
+  <text x="40" y="48" font-family="Georgia, serif" font-size="26" fill="#1c1917">Where an MI355X spends its 256 compute units</text>
+  <text x="40" y="78" font-family="Georgia, serif" font-size="15" fill="#44403c">AMD's description of RCCL, December 10, 2026. Not a measured training speedup.</text>
+  <text x="160" y="140" font-family="Georgia, serif" font-size="16" fill="#1c1917">Ordinary RCCL</text>
+  <rect x="340" y="116" width="560" height="36" fill="#9a3412"/>
+  <rect x="760" y="116" width="140" height="36" fill="#a8a29e"/>
+  <text x="550" y="140" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#f7f4ef">192 for math</text>
+  <text x="830" y="140" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#1c1917">64 copy</text>
+  <text x="160" y="230" font-family="Georgia, serif" font-size="16" fill="#1c1917">SDMA path</text>
+  <rect x="340" y="206" width="560" height="36" fill="#9a3412"/>
+  <text x="620" y="230" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#f7f4ef">256 available for math</text>
+  <text x="340" y="300" font-family="Georgia, serif" font-size="15" fill="#57534e">The copy does not disappear. It moves to the SDMA engines, and across nodes to the NIC.</text>
+  <text x="340" y="328" font-family="Georgia, serif" font-size="15" fill="#57534e">Their overlap measurement is 1.16× on average. That is not this bar.</text>
+  <text x="40" y="420" font-family="Georgia, serif" font-size="15" fill="#1c1917">64 of 256 is 25 percent. The post's phrase is that one percent of waste can strand millions at a hyperscaler.</text>
+  <text x="40" y="450" font-family="Georgia, serif" font-size="15" fill="#57534e">They do not show that dollar arithmetic. The 64-unit figure is the one they do state, for MI355X.</text>
+  <text x="40" y="510" font-family="Georgia, serif" font-size="14" fill="#57534e">Source: ROCm blog, Rao and coauthors. PyTorch hook requires 2.12 or later.</text>
+</svg>
