@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#03060b">
+<title>SOULFORGE — The Living Blade</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --gold: #dfbb83;
+    --muted: #82909f;
+    --heat: #ffac5a;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #03060b;
+    color: #e7e9ed;
+    font-family: "Segoe UI", Arial, sans-serif;
+    user-select: none;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    outline: none;
+    cursor: grab;
+  }
+  canvas:active { cursor: grabbing; }
+  .interface {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .top {
+    position: absolute;
+    top: 36px;
+    left: 42px;
+    right: 42px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+  }
+  .sigil {
+    width: 34px;
+    height: 50px;
+    color: var(--gold);
+    filter: drop-shadow(0 0 9px #e9ac5140);
+  }
+  .title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 8px;
+    line-height: 1.3;
+    color: #f0e9db;
+  }
+  .subtitle {
+    margin-top: 8px;
+    font-size: 9px;
+    color: #8a98a9;
+    letter-spacing: 3.7px;
+    text-transform: uppercase;
+  }
+  .stats {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-top: 7px;
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    color: #8e9dac;
+  }
+  .stats strong {
+    font-size: 13px;
+    font-weight: normal;
+    color: #dce5e9;
+  }
+  .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #89e3c2;
+    box-shadow: 0 0 9px #7de8bc99;
+  }
+  .divider {
+    height: 13px;
+    width: 1px;
+    background: #ffffff20;
+  }
+  .bottom {
+    position: absolute;
+    left: 42px;
+    right: 42px;
+    bottom: 37px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+  }
+  .process { width: 255px; }
+  .eyebrow {
+    text-transform: uppercase;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #84909f;
+    margin-bottom: 13px;
+  }
+  .phase-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 15px;
+  }
+  #phase {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    letter-spacing: 1.5px;
+    color: #e7e1d7;
+    transition: color .6s;
+  }
+  #percent {
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    color: var(--heat);
+    letter-spacing: 1px;
+  }
+  .progress {
+    height: 1px;
+    background: #a2b6c12e;
+    position: relative;
+  }
+  #fill {
+    width: 100%;
+    height: 1px;
+    transform-origin: left;
+    transform: scaleX(0);
+    background: var(--heat);
+    box-shadow: 0 0 8px var(--heat);
+  }
+  .ticks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+  }
+  .ticks i {
+    width: 1px;
+    height: 4px;
+    background: #ffffff30;
+  }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .hint {
+    font-size: 9px;
+    letter-spacing: 1.7px;
+    color: #81909e;
+    text-transform: uppercase;
+  }
+  button {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 22px;
+    background: #0c1018a0;
+    border: 1px solid #ceae7850;
+    color: #e1c69b;
+    font: 10px "Segoe UI", Arial, sans-serif;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .25s, border-color .25s, box-shadow .25s;
+    backdrop-filter: blur(8px);
+  }
+  button:hover, button:focus-visible {
+    background: #c59b4817;
+    border-color: #dfbb83ba;
+    box-shadow: 0 0 30px #d9a66712;
+    outline: none;
+  }
+  button:active { transform: translateY(1px); }
+  button svg { width: 15px; height: 15px; }
+  .corner {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: #b3c0cb26;
+    border-style: solid;
+    border-width: 0;
+  }
+  .tl { left: 19px; top: 19px; border-top-width: 1px; border-left-width: 1px; }
+  .tr { right: 19px; top: 19px; border-top-width: 1px; border-right-width: 1px; }
+  .bl { left: 19px; bottom: 19px; border-bottom-width: 1px; border-left-width: 1px; }
+  .br { right: 19px; bottom: 19px; border-bottom-width: 1px; border-right-width: 1px; }
+  #loading {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #03060b;
+    color: #c1ac89;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    z-index: 5;
+    transition: opacity .8s;
+    pointer-events: none;
+  }
+  #loading.ready { opacity: 0; }
+  @media (max-width: 650px) {
+    .top { top: 25px; left: 23px; right: 23px; }
+    .bottom { bottom: 25px; left: 23px; right: 23px; gap: 20px; }
+    .title { font-size: 15px; letter-spacing: 5px; }
+    .subtitle { font-size: 8px; letter-spacing: 2.2px; }
+    .sigil { width: 24px; height: 40px; }
+    .identity { gap: 10px; }
+    .particle-count, .divider, .hint { display: none; }
+    .stats { gap: 7px; font-size: 9px; }
+    .process { width: 47%; max-width: 220px; }
+    #phase { font-size: 16px; letter-spacing: .4px; }
+    #percent { font-size: 10px; }
+    .eyebrow { font-size: 8px; letter-spacing: 2px; }
+    button { font-size: 9px; letter-spacing: 1.3px; padding: 13px 12px; gap: 7px; }
+    .corner { display: none; }
+  }
+  @media (max-height: 500px) {
+    .top { top: 16px; }
+    .bottom { bottom: 16px; }
+    .hint, .subtitle, .eyebrow { display: none; }
+    .sigil { height: 30px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0s !important; }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="loading">Awakening the forge</div>
+<div class="interface">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <header class="top">
+    <div class="identity">
+      <svg class="sigil" viewBox="0 0 36 56" fill="none" stroke="currentColor" stroke-width="1.1">
+        <path d="M18 1 23 29 18 37 13 29Z"/>
+        <path d="M18 8V33M3 30 12 33 18 41 24 33 33 30 27 38 18 42 9 38Z"/>
+        <path d="M18 41V50M18 49 21 52 18 55 15 52Z"/>
+        <path d="M8 14 3 24M28 14 33 24" opacity=".45"/>
+        <circle cx="18" cy="36" r="1.7" fill="currentColor"/>
+      </svg>
+      <div>
+        <div class="title">SOULFORGE</div>
+        <div class="subtitle">The living blade</div>
+      </div>
+    </div>
+    <div class="stats">
+      <span class="particle-count">72,000 MOTES</span>
+      <span class="divider"></span>
+      <span class="dot"></span>
+      <span><strong id="fps">--</strong> FPS</span>
+    </div>
+  </header>
+
+  <footer class="bottom">
+    <div class="process">
+      <div class="eyebrow">Transmutation</div>
+      <div class="phase-row">
+        <span id="phase">Ignition</span>
+        <span id="percent">00%</span>
+      </div>
+      <div class="progress"><div id="fill"></div></div>
+      <div class="ticks">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+    <div class="actions">
+      <div class="hint">Drag to orbit &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Hover to stoke</div>
+      <button id="restart" type="button" aria-label="Restart the forging sequence">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 11a9 9 0 1 1 2.5 7"/>
+          <path d="M3 4v7h7"/>
+        </svg>
+        Forge again
+      </button>
+    </div>
+  </footer>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { AfterimagePass } from 'three/addons/postprocessing/AfterimagePass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+// ---------------------------------------------------------------------------
+// Renderer and camera. The scene is entirely procedural: no texture fetches,
+// geometry files or image-based materials are used.
+// ---------------------------------------------------------------------------
+const renderer = new THREE.WebGLRenderer({
+  antialias: false,
+  alpha: false,
+  powerPreference: 'high-performance',
+  stencil: false
+});
+document.body.prepend(renderer.domElement);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.setClearColor(0x03060b);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(43, 1, 0.1, 100);
+const focus = new THREE.Vector3(0, 0.18, 0);
+
+camera.position.set(1.4, 0.65, 13.6);
+camera.lookAt(focus);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(focus);
+controls.enableDamping = true;
+controls.dampingFactor = 0.055;
+controls.enablePan = false;
+controls.rotateSpeed = 0.52;
+controls.zoomSpeed = 0.75;
+controls.minDistance = 4.5;
+controls.maxDistance = 30;
+controls.minPolarAngle = 0.35;
+controls.maxPolarAngle = Math.PI - 0.35;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.24;
+controls.update();
+
+let dragging = false;
+let lastInteraction = -100;
+controls.addEventListener('start', () => {
+  dragging = true;
+  lastInteraction = performance.now() / 1000;
+});
+controls.addEventListener('end', () => {
+  dragging = false;
+  lastInteraction = performance.now() / 1000;
+});
+
+const bladeGroup = new THREE.Group();
+scene.add(bladeGroup);
+
+// Use a fixed-seed PRNG so the same intricate object can be forged again.
+function mulberry32(seed) {
+  return function () {
+    let t = seed += 0x6D2B79F5;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const random = mulberry32(0x51A7F012);
+const TAU = Math.PI * 2;
+const rand = (a, b) => a + (b - a) * random();
+const side = () => random() < 0.5 ? -1 : 1;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const smooth = (a, b, x) => {
+  const t = clamp((x - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
+
+const FORGE_TIME = 10.8;
+const CORE_COUNT = 66900;
+const SOUL_COUNT = 3000;
+const SPARK_COUNT = 1200;
+const DUST_COUNT = 900;
+
+const shared = {
+  uTime:       { value: 0 },
+  uAge:        { value: 0 },
+  uProgress:   { value: 0 },
+  uCool:       { value: 0 },
+  uPixelRatio: { value: 1 },
+  uScale:      { value: 1 },
+  uMouse:      { value: new THREE.Vector3(50, 50, 50) },
+  uStoke:      { value: 0 },
+  uSeed:       { value: 0 }
+};
+
+// ---------------------------------------------------------------------------
+// A full-screen analytic atmosphere. Several soft shafts, attenuated cones,
+// a faint moving haze and vignette simulate light scattered through the void.
+// ---------------------------------------------------------------------------
+const atmosphere = new THREE.Mesh(
+  new THREE.PlaneGeometry(2, 2),
+  new THREE.ShaderMaterial({
+    uniforms: {
+      ...shared,
+      uAspect: { value: 1 }
+    },
+    depthTest: false,
+    depthWrite: false,
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = vec4(position.xy, 0.9999, 1.0);
+      }
+    `,
+    fragmentShader: `
+      varying vec2 vUv;
+      uniform float uTime, uCool, uAspect, uStoke;
+
+      float hash(vec2 p) {
+        return fract(sin(dot(p,vec2(127.1,311.7))) * 43758.5453123);
+      }
+
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        f = f*f*(3.0-2.0*f);
+        return mix(
+          mix(hash(i),hash(i+vec2(1,0)),f.x),
+          mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y
+        );
+      }
+
+      void main() {
+        vec2 p = vUv - 0.5;
+        p.x *= uAspect;
+
+        float t = uTime * 0.037;
+        float mist = noise(p*4.2 + vec2(t,-t));
+        mist += 0.48*noise(p*9.3 - vec2(t*1.5,t));
+        mist += 0.22*noise(p*18.2 + t);
+
+        vec2 source = vec2(-0.32,0.72);
+        vec2 q = p-source;
+        float down = max(0.0,-q.y);
+        float axis = q.x-0.44*down;
+        float spread = 0.06+down*0.32;
+        float ray = exp(-axis*axis/(spread*spread));
+        ray *= exp(-1.95*down);
+        ray *= 0.58+0.42*mist;
+
+        float beam1 = exp(-pow(abs(axis+0.095*down)/(0.018+down*0.048),2.0));
+        float beam2 = exp(-pow(abs(axis-0.19*down)/(0.014+down*0.045),2.0));
+        ray += (beam1*0.22+beam2*0.13)*exp(-down*2.5);
+
+        float halo = exp(-3.4*length(p*vec2(1.5,0.84)));
+        float core = exp(-7.0*length(p*vec2(1.8,0.64)));
+
+        vec3 cold = vec3(0.019,0.041,0.078);
+        vec3 hot = vec3(0.075,0.022,0.005);
+        vec3 color = vec3(0.0011,0.0021,0.0048);
+        color += ray*vec3(0.034,0.060,0.099);
+        color += mix(hot,cold,uCool)*halo*(0.32+mist*0.22);
+        color += mix(vec3(0.07,0.018,0.002),vec3(0.005,0.018,0.034),uCool)*core;
+        color += vec3(0.030,0.007,0.001)*uStoke*core;
+
+        float vignette = 1.0-smoothstep(0.28,1.15,length(p*vec2(0.88,1.12)));
+        color *= 0.36+0.64*vignette;
+        color += (hash(gl_FragCoord.xy)-0.5)*0.0007;
+        gl_FragColor=vec4(max(color,vec3(0.0)),1.0);
+      }
+    `
+  })
+);
+atmosphere.frustumCulled = false;
+atmosphere.renderOrder = -100;
+scene.add(atmosphere);
+
+// ---------------------------------------------------------------------------
+// Geometry generation.
+// Each point stores its final resting coordinate, a local surface coordinate,
+// material class, detail mask and independent random parameters.
+//
+// Material classes:
+// 0 blade, 1 cutting edge, 2 fuller/ridge inlay, 3 guard,
+// 4 filigree and collars, 5 grip, 6 braided wrap, 7 pommel, 8 soul crystal.
+// ---------------------------------------------------------------------------
+const targets = new Float32Array(CORE_COUNT * 3);
+const data = new Float32Array(CORE_COUNT * 4);
+const seeds = new Float32Array(CORE_COUNT * 4);
+let cursor = 0;
+
+function mote(x, y, z, kind, local, longitudinal, accent = 0) {
+  const i = cursor++;
+  targets[i*3] = x;
+  targets[i*3+1] = y;
+  targets[i*3+2] = z;
+  data[i*4] = kind;
+  data[i*4+1] = local;
+  data[i*4+2] = longitudinal;
+  data[i*4+3] = accent;
+  seeds[i*4] = random();
+  seeds[i*4+1] = random();
+  seeds[i*4+2] = random();
+  seeds[i*4+3] = random();
+}
+
+const BASE = -1.52;
+const TIP = 4.48;
+const LENGTH = TIP - BASE;
+
+function bladeWidth(t) {
+  // A swept shoulder, narrow waist, long taper and clean acute point.
+  const shoulder = 0.064 * Math.exp(-Math.pow((t-0.035)/0.048, 2));
+  const base = 0.355 - 0.105*t + shoulder;
+  const point = t < 0.815 ? 1 : Math.pow((1-t)/0.185, 0.79);
+  return Math.max(0.00001, base * point);
+}
+
+function bladeDepth(t, u) {
+  // Diamond-section faces, two shallow fullers and a slightly raised spine.
+  const a = Math.abs(u);
+  const depth = 0.026 + 0.106*(1-Math.pow(a,1.15))
+    - 0.030*Math.exp(-Math.pow((a-0.34)/0.117,2))
+    + 0.014*Math.exp(-Math.pow(a/0.07,2));
+  return depth * (1 - 0.36*t) * (1-smooth(0.86,1,t));
+}
+
+function foldField(u,t) {
+  // Layered, distorted contour bands emulate folded metal. Sampling more
+  // points on selected contours makes these patterns physical density bands.
+  const warp = 3.8*Math.sin(t*19+u*2.5)
+    + 1.3*Math.sin(t*47-u*5.6)
+    + 0.75*Math.sin(t*79+u*7);
+  return u*30 + warp + 6*Math.sin(t*6.5+u*2)
+    + 1.4*Math.sin(u*13+t*23);
+}
+
+// Broad blade faces, sampled in proportion to their width.
+while (cursor < 41000) {
+  const t = random();
+  if (random()*0.42 > bladeWidth(t)) continue;
+
+  const u = rand(-1,1);
+  const f = foldField(u,t);
+  const band = Math.pow(0.5+0.5*Math.cos(f),5);
+  const fold = 0.5+0.5*Math.cos(f*1.92+Math.sin(t*28));
+  if (random() > 0.47+0.39*band+0.14*fold) continue;
+
+  const x = u*bladeWidth(t);
+  const y = BASE+t*LENGTH;
+  const z = side()*(bladeDepth(t,u)+rand(-0.004,0.004));
+  mote(x,y,z,0,u,t,band);
+}
+
+// A denser, brighter bevel makes the outline sharp at any zoom level.
+while (cursor < 46800) {
+  const t = random();
+  const u = side()*(1-0.105*Math.pow(random(),2.2));
+  const x = bladeWidth(t)*u;
+  const z = side()*bladeDepth(t,u);
+  mote(x,BASE+t*LENGTH,z,1,u,t,random());
+}
+
+// A narrow central spine and twin engraved wave channels.
+while (cursor < 49800) {
+  const t = rand(0.02,0.965);
+  const channel = random();
+  let u;
+  if (channel < 0.44) {
+    u = rand(-0.021,0.021);
+  } else {
+    u = side()*(0.31+0.025*Math.sin(t*34)+rand(-0.011,0.011));
+  }
+  const z = side()*(bladeDepth(t,u)+0.003);
+  mote(u*bladeWidth(t),BASE+t*LENGTH,z,2,u,t,channel);
+}
+
+// Sculpted crossguard, swept down toward the grip with upturned terminals.
+function guardCenter(t) {
+  return -1.615 - 0.34*Math.sin(t*2.00) + 0.22*Math.pow(t,5);
+}
+function guardRadius(t) {
+  return 0.054+0.123*Math.pow(1-t,1.6)
+    +0.044*Math.exp(-Math.pow((t-0.92)/0.12,2));
+}
+while (cursor < 54700) {
+  const t = random();
+  const s = side();
+  const a = rand(0,TAU);
+  const r = guardRadius(t);
+  const x = s*(0.08+1.43*t);
+  const y = guardCenter(t)+Math.cos(a)*r;
+  const z = Math.sin(a)*r*0.91;
+  mote(x,y,z,3,s*t,t,Math.cos(a));
+}
+
+// Delicate gold chasing along each arm and terminal gems.
+while (cursor < 57300) {
+  const s = side();
+  if (random() < 0.78) {
+    const t = random();
+    const edge = side();
+    const r = guardRadius(t);
+    const x = s*(0.08+1.43*t);
+    const y = guardCenter(t)+edge*r*0.79+0.007*Math.sin(t*34);
+    const z = side()*r*0.64;
+    mote(x,y,z,4,s*t,t,0.5+0.5*Math.sin(t*34));
+  } else {
+    const a = rand(0,TAU);
+    const b = Math.acos(rand(-1,1));
+    const r = 0.075;
+    mote(
+      s*(1.51+r*Math.cos(a)*Math.sin(b)),
+      guardCenter(1)+r*1.35*Math.cos(b),
+      r*Math.sin(a)*Math.sin(b),
+      4,s,1,1
+    );
+  }
+}
+
+// Octagonal grip with an understated waist.
+while (cursor < 60500) {
+  const t = random();
+  const a = rand(0,TAU);
+  const radius = (0.148-0.028*Math.sin(t*Math.PI))
+    *0.924/Math.cos((a+Math.PI/8)%(Math.PI/4)-Math.PI/8);
+  mote(
+    radius*Math.cos(a),
+    -1.83-1.53*t,
+    radius*Math.sin(a),
+    5,Math.cos(a),t,Math.sin(a)
+  );
+}
+
+// Two crossing helical wires create a real, three-dimensional wrapped grip.
+while (cursor < 62400) {
+  const t = random();
+  const strand = side();
+  const a = strand*t*TAU*7.2 + (random()<0.5?0:Math.PI) + rand(-0.06,0.06);
+  const r = 0.153-0.028*Math.sin(t*Math.PI);
+  mote(
+    r*Math.cos(a),-1.83-1.53*t,
+    r*Math.sin(a),6,Math.cos(a),t,strand
+  );
+}
+
+// Guard junction, stepped collars and pommel ferrules.
+const collars = [
+  [-1.505,0.285,0.040],
+  [-1.735,0.245,0.048],
+  [-1.815,0.182,0.037],
+  [-1.895,0.165,0.023],
+  [-3.285,0.158,0.026],
+  [-3.370,0.193,0.045],
+  [-3.450,0.220,0.034]
+];
+while (cursor < 64200) {
+  const ring = collars[Math.floor(random()*collars.length)];
+  const a = rand(0,TAU);
+  const b = rand(0,TAU);
+  const r = ring[1]+ring[2]*0.42*Math.cos(b);
+  mote(
+    r*Math.cos(a),ring[0]+ring[2]*Math.sin(b),
+    r*Math.sin(a),4,Math.cos(a),0.3,Math.sin(b)
+  );
+}
+
+// A faceted, teardrop-shaped counterweight.
+while (cursor < 65800) {
+  const t = random();
+  const a = rand(0,TAU);
+  const radius = 0.254*Math.pow(Math.sin(Math.PI*t),0.68)
+    *(1.13-0.35*t);
+  const facet = 0.924/Math.cos((a+Math.PI/8)%(Math.PI/4)-Math.PI/8);
+  const r = radius*facet;
+  mote(
+    r*Math.cos(a),-3.40-0.59*t,
+    r*Math.sin(a),7,Math.cos(a),t,Math.cos(a*8)
+  );
+}
+
+// Raised diamond-shaped soul stone mounted in the center of the crossguard.
+while (cursor < CORE_COUNT) {
+  const a = rand(0,TAU);
+  const t = rand(-1,1);
+  const r = 0.245*(1-Math.abs(t));
+  const x = r*Math.cos(a);
+  const y = -1.615+0.31*t;
+  const z = side()*(0.13+0.135*(1-Math.abs(t))*Math.abs(Math.sin(a)));
+  mote(x,y,z,8,Math.cos(a),t,Math.sin(a));
+}
+
+const coreGeometry = new THREE.BufferGeometry();
+coreGeometry.setAttribute('position',new THREE.BufferAttribute(targets,3));
+coreGeometry.setAttribute('aData',new THREE.BufferAttribute(data,4));
+coreGeometry.setAttribute('aSeed',new THREE.BufferAttribute(seeds,4));
+
+// Shared soft point sprite. Every spark, surface mote and soul-line particle
+// is rasterized as a small analytic disc, not as a texture.
+const pointFragment = `
+  varying vec3 vColor;
+  varying float vAlpha;
+  void main() {
+    vec2 p = gl_PointCoord-0.5;
+    float r2 = dot(p,p)*4.0;
+    if (r2>1.0) discard;
+    float core = exp(-r2*4.1);
+    float halo = 0.21*exp(-r2*1.7);
+    gl_FragColor = vec4(vColor,(core+halo)*vAlpha);
+  }
+`;
+
+const pointOptions = {
+  transparent: true,
+  depthTest: false,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  toneMapped: false
+};
+
+// ---------------------------------------------------------------------------
+// Main GPU particle system.
+//
+// The force field is evaluated analytically in the vertex shader. This avoids
+// CPU simulation and buffer transfers for tens of thousands of particles.
+// Each mote follows a differently phased, rotating vortex. A moving attractor
+// front starts at the hilt and progresses toward the tip. Smooth contraction,
+// orbital overshoot and damped oscillations guide particles onto their own
+// sampled surface points without a discontinuous snap at the end.
+// ---------------------------------------------------------------------------
+const coreMaterial = new THREE.ShaderMaterial({
+  ...pointOptions,
+  uniforms: shared,
+  vertexShader: `
+    attribute vec4 aData;
+    attribute vec4 aSeed;
+
+    uniform float uTime, uAge, uProgress, uCool;
+    uniform float uPixelRatio, uScale, uSeed;
+    uniform vec3 uMouse;
+    uniform float uStoke;
+
+    varying vec3 vColor;
+    varying float vAlpha;
+
+    const float TAU = 6.28318530718;
+
+    mat2 rotate2(float a) {
+      float c=cos(a),s=sin(a);
+      return mat2(c,-s,s,c);
+    }
+
+    float foldedMetal(float u,float t) {
+      float warp=3.8*sin(t*19.0+u*2.5)
+        +1.3*sin(t*47.0-u*5.6)
+        +0.75*sin(t*79.0+u*7.0);
+      return u*30.0+warp+6.0*sin(t*6.5+u*2.0)
+        +1.4*sin(u*13.0+t*23.0);
+    }
+
+    void main() {
+      vec4 s=aSeed;
+      float kind=aData.x;
+      float u=aData.y;
+      float t=aData.z;
+      float detail=aData.w;
+      float time=uTime;
+      float phase=TAU*s.x+uSeed;
+      float height=clamp((position.y+4.0)/8.48,0.0,1.0);
+
+      // The ignition wave ripples upward, with a little individual latency.
+      float arrival=0.21*height+0.125*s.z;
+      float lock=smoothstep(arrival,0.69+arrival*0.90,uProgress);
+      float loose=1.0-lock;
+      float gather=smoothstep(0.02,0.82,uProgress);
+
+      // A turbulent toroidal swarm, threaded by several curling vortex arms.
+      float arm=floor(s.w*5.0);
+      float omega=0.43+1.14*s.y;
+      float theta=phase+time*omega
+        +1.1*sin(phase*2.0+time*0.64+s.z*5.0);
+      float radius=0.62+3.45*sqrt(s.y);
+      radius*=0.82+0.21*sin(time*0.91+phase*3.0);
+      float lift=(s.z-0.5)*7.2
+        +0.64*sin(theta*2.0+arm)+0.36*cos(time+s.w*15.0);
+
+      vec3 swarm=vec3(
+        cos(theta)*radius,
+        lift,
+        sin(theta)*radius*0.88
+      );
+
+      swarm.xy+=0.72*vec2(
+        sin(swarm.y*1.55+time+phase),
+        cos(swarm.z*1.67-time*0.8+phase)
+      );
+
+      // The attractor contracts into a double helix before settling.
+      float helixAngle=theta*1.4+position.y*1.65
+        +time*1.3+arm*1.256637;
+      float orbitR=(0.45+2.16*s.y)*(1.0-0.65*gather);
+      vec3 field=vec3(
+        cos(helixAngle)*orbitR,
+        position.y+sin(helixAngle*1.7+phase)*1.38,
+        sin(helixAngle)*orbitR
+      );
+      field.xz+=0.21*vec2(
+        sin(time*2.0+position.y*3.0),
+        cos(time*1.7+position.y*2.7)
+      );
+
+      vec3 freePos=mix(swarm,field,gather);
+      vec3 pos=mix(freePos,position,lock);
+
+      // Damped transverse motion creates a magnetic, intentional final lock.
+      float resonance=sin(lock*3.14159265)*loose;
+      pos.xz+=resonance*0.53*vec2(
+        cos(phase+time*3.9+position.y),
+        sin(phase+time*3.9+position.y)
+      );
+      pos.y+=resonance*0.42*sin(time*4.2+phase);
+
+      // Even the finished blade has a fine living vibration.
+      float breath=sin(position.y*3.4-time*1.25+phase);
+      pos+=lock*vec3(
+        0.0027*breath,
+        0.0033*sin(phase*2.0+time*1.4),
+        0.0037*cos(position.y*3.2-time+phase)
+      );
+
+      // Pointer proximity stokes a localized swirl and injects temporary heat.
+      vec3 delta=pos-uMouse;
+      float d2=dot(delta,delta);
+      float stoke=uStoke*exp(-d2*2.6);
+      vec3 tangent=vec3(-delta.y,delta.x,delta.z*0.33);
+      pos+=stoke*(0.105*tangent
+        +0.025*vec3(sin(phase+time*8.0),cos(phase+time*7.0),sin(phase)));
+
+      // Temperature propagates from the guard up the blade.
+      float cool=smoothstep(0.03+0.18*height,0.83+0.17*height,uCool);
+      cool*=0.90+0.10*lock;
+      cool*=1.0-stoke*0.87;
+
+      float flicker=0.5+0.5*sin(phase*4.0+time*(2.0+s.w*3.0));
+      float heatNoise=0.55*s.w+0.25*flicker+0.20*s.y;
+
+      vec3 molten=mix(vec3(1.40,0.105,0.006),vec3(2.25,0.72,0.055),heatNoise);
+      molten=mix(molten,vec3(2.65,1.65,0.48),smoothstep(0.78,1.0,heatNoise));
+      molten*=0.70+0.47*flicker;
+
+      // Procedural Damascus contours use exactly the same warped field as
+      // the CPU density sampler, with traveling highlights across the folds.
+      float f=foldedMetal(u,t);
+      float folded=0.5+0.5*cos(f+0.32*sin(time*0.38+t*15.0));
+      float striation=pow(folded,5.0);
+      float micro=0.5+0.5*sin(f*2.25+t*18.0-time*0.36);
+      float flow=0.5+0.5*sin(t*23.0-time*1.37+u*2.0);
+      float lightWave=pow(flow,5.0);
+
+      vec3 steel=mix(
+        vec3(0.053,0.13,0.235),
+        vec3(0.39,0.64,0.91),
+        0.15+0.42*folded+0.25*detail+0.15*micro
+      );
+
+      float facet=0.55+0.45*cos(u*3.75-0.3*sin(time*0.43));
+      steel*=0.72+0.32*facet;
+      steel+=vec3(0.28,0.47,0.63)*striation;
+      steel+=vec3(0.07,0.16,0.24)*lightWave;
+      steel+=vec3(0.12,0.19,0.28)*pow(1.0-abs(u),4.0);
+
+      vec3 silver=vec3(0.63,0.86,1.09);
+      vec3 gold=vec3(1.16,0.55,0.145);
+
+      if(kind<0.5) {
+        steel+=vec3(0.14,0.065,0.018)*pow(abs(u),9.0);
+      } else if(kind<1.5) {
+        float rim=smoothstep(0.91,1.0,abs(u));
+        steel=mix(silver*0.83,vec3(1.48,0.91,0.39),rim*0.74);
+        steel*=0.78+0.30*flow;
+      } else if(kind<2.5) {
+        if(abs(u)<0.08) {
+          steel=vec3(0.35,0.87,1.22)*(0.65+0.6*lightWave);
+        } else {
+          steel=vec3(0.20,0.44,0.66)*(0.7+0.5*flow);
+        }
+      } else if(kind<3.5) {
+        steel=mix(vec3(0.075,0.12,0.20),vec3(0.38,0.47,0.58),
+          0.35+0.34*detail+0.2*flow);
+        steel+=gold*0.095;
+      } else if(kind<4.5) {
+        steel=gold*(0.55+0.30*s.y+0.25*flow);
+        steel+=vec3(0.12,0.13,0.13)*s.z;
+      } else if(kind<5.5) {
+        steel=vec3(0.047,0.064,0.083)*(0.68+0.4*s.z);
+        steel+=vec3(0.025,0.013,0.006)*flow;
+      } else if(kind<6.5) {
+        steel=mix(vec3(0.19,0.24,0.29),gold*0.67,0.45+0.35*detail);
+      } else if(kind<7.5) {
+        steel=mix(vec3(0.13,0.21,0.31),silver*0.67,
+          0.45+0.4*detail);
+        steel+=gold*0.27*pow(abs(u),5.0);
+      } else {
+        float pulse=0.5+0.5*sin(time*2.4);
+        steel=vec3(0.055,0.68,1.42)*(0.8+0.55*pulse);
+        steel+=vec3(0.36,0.62,0.72)*pow(1.0-abs(t),3.0);
+      }
+
+      // A hot traveling front briefly glints at the point of consolidation.
+      float front=exp(-pow((lock-0.86)*8.0,2.0));
+      vec3 color=mix(molten,steel,cool);
+      color+=vec3(0.72,0.24,0.04)*front;
+      color+=vec3(1.3,0.34,0.035)*stoke*(0.55+0.55*flicker);
+
+      float energy=mix(0.72,0.46,lock);
+      energy*=0.69+0.43*s.z;
+      if(kind>4.5 && kind<5.5) energy*=0.78;
+      if(kind>7.5) energy*=0.78;
+
+      vColor=color*energy;
+      vAlpha=mix(0.88,0.76,lock);
+
+      vec4 mv=modelViewMatrix*vec4(pos,1.0);
+      gl_Position=projectionMatrix*mv;
+
+      float size=mix(2.02+1.25*s.w,1.31+0.86*s.w,lock);
+      size+=0.48*stoke+0.42*front;
+      gl_PointSize=clamp(
+        size*uPixelRatio*uScale*13.4/max(1.0,-mv.z),
+        1.05,7.5*uPixelRatio
+      );
+    }
+  `,
+  fragmentShader: pointFragment
+});
+
+const core = new THREE.Points(coreGeometry, coreMaterial);
+core.frustumCulled = false;
+core.renderOrder = 1;
+bladeGroup.add(core);
+
+// ---------------------------------------------------------------------------
+// Soul filaments. Multiple continuous streams of particles wind along the
+// surface, leave the blade near its shoulders, and converge near the tip.
+// Their moving pulse envelopes make the lines read as flowing energy.
+// ---------------------------------------------------------------------------
+function seedGeometry(count) {
+  const geo = new THREE.BufferGeometry();
+  const positions = new Float32Array(count*3);
+  const values = new Float32Array(count*4);
+  for (let i=0;i<count;i++) {
+    values[i*4] = random();
+    values[i*4+1] = random();
+    values[i*4+2] = random();
+    values[i*4+3] = random();
+  }
+  geo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+  geo.setAttribute('aSeed',new THREE.BufferAttribute(values,4));
+  return geo;
+}
+
+const soulGeometry = seedGeometry(SOUL_COUNT);
+const soulParam = new Float32Array(SOUL_COUNT*2);
+const STREAMS = 12;
+for (let i=0;i<SOUL_COUNT;i++) {
+  soulParam[i*2] = (i%250)/250;
+  soulParam[i*2+1] = Math.floor(i/250);
+}
+soulGeometry.setAttribute('aStream',new THREE.BufferAttribute(soulParam,2));
+
+const soulMaterial = new THREE.ShaderMaterial({
+  ...pointOptions,
+  uniforms: shared,
+  vertexShader: `
+    attribute vec4 aSeed;
+    attribute vec2 aStream;
+    uniform float uTime,uProgress,uCool,uPixelRatio,uScale;
+    uniform vec3 uMouse;
+    uniform float uStoke;
+    varying vec3 vColor;
+    varying float vAlpha;
+
+    const float TAU=6.28318530718;
+
+    float widthAt(float t) {
+      float base=0.355-0.105*t
+        +0.064*exp(-pow((t-0.035)/0.048,2.0));
+      return base*pow(clamp((1.0-t)/0.185,0.0,1.0),0.79);
+    }
+
+    void main() {
+      float id=aStream.y;
+      float speed=0.047+0.010*mod(id,4.0);
+      float t=fract(aStream.x+uTime*speed+id*0.183);
+      float angle=id*2.39996+t*8.1+uTime*0.54;
+      float envelope=pow(max(0.0,sin(t*3.14159265)),0.64);
+      float outside=step(7.5,id);
+
+      float w=widthAt(t);
+      float winding=sin(angle+0.74*sin(t*12.0-uTime*0.44));
+      float x=w*winding*(0.66+outside*0.5);
+      float z=cos(angle)*(0.125+0.035*sin(t*9.0));
+      float y=-1.50+5.97*t;
+
+      x+=outside*envelope*(0.15+0.18*sin(t*6.28+id))*sin(angle);
+      z+=outside*envelope*0.21*cos(angle);
+      x+=0.006*(aSeed.x-0.5);
+      z+=0.006*(aSeed.y-0.5);
+      y+=0.007*(aSeed.z-0.5);
+
+      vec3 pos=vec3(x,y,z);
+      vec3 delta=pos-uMouse;
+      float stoke=uStoke*exp(-dot(delta,delta)*2.4);
+      pos+=vec3(-delta.y,delta.x,0.0)*stoke*0.12;
+
+      float pulse=pow(0.5+0.5*cos(t*13.5-uTime*2.3+id*0.9),5.0);
+      float head=pow(0.5+0.5*cos(t*6.283185-uTime*1.75+id),18.0);
+      float reveal=smoothstep(0.44+0.24*t,0.76+0.22*t,uProgress);
+      float fade=smoothstep(0.0,0.08,t)*(1.0-smoothstep(0.90,1.0,t));
+
+      vec3 hot=vec3(1.5,0.49,0.055);
+      vec3 cold=mix(vec3(0.09,0.46,0.91),vec3(0.34,1.0,1.52),pulse);
+      if(mod(id,5.0)<1.0) cold=vec3(1.15,0.56,0.18);
+
+      vColor=mix(hot,cold,uCool)*(0.40+0.62*pulse+1.22*head);
+      vColor+=vec3(1.0,0.34,0.04)*stoke;
+      vAlpha=reveal*fade*(0.40+0.25*pulse+0.15*head);
+      vAlpha*=mix(0.8,0.62,outside);
+
+      vec4 mv=modelViewMatrix*vec4(pos,1.0);
+      gl_Position=projectionMatrix*mv;
+      gl_PointSize=clamp((1.55+1.0*head+0.5*pulse)
+        *uPixelRatio*uScale*13.4/max(1.0,-mv.z),1.0,6.0*uPixelRatio);
+    }
+  `,
+  fragmentShader: pointFragment
+});
+const souls = new THREE.Points(soulGeometry,soulMaterial);
+souls.frustumCulled = false;
+souls.renderOrder = 2;
+bladeGroup.add(souls);
+
+// ---------------------------------------------------------------------------
+// Forging sparks. Each spark has an independent repeating ballistic lifetime.
+// Tiny chains of points with delayed ages form luminous, tapered streaks.
+// ---------------------------------------------------------------------------
+const sparkGeometry = seedGeometry(SPARK_COUNT);
+const sparkSeed = sparkGeometry.getAttribute('aSeed');
+const sparkTrail = new Float32Array(SPARK_COUNT);
+const TRAIL_STEPS = 5;
+for (let i=0;i<SPARK_COUNT;i++) {
+  const head = Math.floor(i/TRAIL_STEPS)*TRAIL_STEPS;
+  if (i !== head) {
+    for (let c=0;c<4;c++) {
+      sparkSeed.array[i*4+c] = sparkSeed.array[head*4+c];
+    }
+  }
+  sparkTrail[i] = (i%TRAIL_STEPS)/(TRAIL_STEPS-1);
+}
+sparkGeometry.setAttribute('aTrail',new THREE.BufferAttribute(sparkTrail,1));
+
+const sparkMaterial = new THREE.ShaderMaterial({
+  ...pointOptions,
+  uniforms: shared,
+  vertexShader: `
+    attribute vec4 aSeed;
+    attribute float aTrail;
+    uniform float uTime,uAge,uProgress,uCool,uPixelRatio,uScale,uStoke;
+    uniform vec3 uMouse;
+    varying vec3 vColor;
+    varying float vAlpha;
+
+    float hash(float n) { return fract(sin(n)*43758.5453123); }
+
+    void main() {
+      vec4 s=aSeed;
+      float period=2.3+5.8*s.z;
+      float clock=uAge+s.x*period;
+      float cycle=floor(clock/period);
+      float age=mod(clock,period)-aTrail*0.018;
+      float life=0.38+0.85*s.y;
+      float k=clamp(age/life,0.0,1.0);
+      float h=hash(cycle*13.7+s.x*89.3);
+      float signX=h<0.5?-1.0:1.0;
+      float t=hash(cycle*7.4+s.y*43.1);
+      float w=(0.355-0.105*t)*pow(clamp((1.0-t)/0.185,0.0,1.0),0.79);
+
+      vec3 origin=vec3(signX*w,-1.5+5.93*t,(s.z-0.5)*0.1);
+      if(s.w<0.16) origin=vec3(signX*h*1.38,-1.72,0.0);
+
+      // Early embers originate in the molten vortex rather than empty space.
+      float formed=smoothstep(0.20,0.80,uProgress);
+      origin=mix(vec3(
+        1.55*cos(s.x*31.0+cycle),
+        (s.y-0.5)*4.3,
+        1.3*sin(s.x*31.0+cycle)
+      ),origin,formed);
+
+      float stoke=uStoke*exp(-dot(origin-uMouse,origin-uMouse)*1.7);
+      vec3 velocity=vec3(
+        signX*(0.53+2.45*h),
+        0.48+2.30*s.z,
+        (hash(cycle+s.x*29.0)-0.5)*3.0
+      );
+      velocity*=1.0+stoke*0.65;
+      vec3 pos=origin+velocity*age;
+      pos.y-=age*age*(1.45+1.45*s.w);
+      pos.x+=0.11*sin(age*7.0+s.w*18.0)*age;
+
+      float chance=mix(0.84,0.17,uCool)+0.75*stoke;
+      float enabled=step(hash(cycle*17.0+s.z*112.3),chance);
+      float alive=step(0.0,age)*(1.0-step(life,age));
+      float fade=pow(1.0-k,1.7)*(1.0-0.86*aTrail);
+
+      vColor=mix(vec3(2.7,1.45,0.34),vec3(1.32,0.125,0.012),k);
+      vAlpha=alive*enabled*fade*0.93;
+
+      vec4 mv=modelViewMatrix*vec4(pos,1.0);
+      gl_Position=projectionMatrix*mv;
+      gl_PointSize=clamp((2.4+1.6*s.w)*(1.0-0.5*aTrail)
+        *uPixelRatio*uScale*13.4/max(1.0,-mv.z),1.0,7.0*uPixelRatio);
+    }
+  `,
+  fragmentShader: pointFragment
+});
+const sparks = new THREE.Points(sparkGeometry,sparkMaterial);
+sparks.frustumCulled = false;
+sparks.renderOrder = 3;
+bladeGroup.add(sparks);
+
+// Sparse drifting dust catches the imaginary overhead light.
+const dustGeometry = seedGeometry(DUST_COUNT);
+const dustMaterial = new THREE.ShaderMaterial({
+  ...pointOptions,
+  uniforms: shared,
+  vertexShader: `
+    attribute vec4 aSeed;
+    uniform float uTime,uCool,uPixelRatio,uScale;
+    varying vec3 vColor;
+    varying float vAlpha;
+
+    void main() {
+      vec4 s=aSeed;
+      float y=mod(s.y*17.0+uTime*(0.035+0.12*s.z),17.0)-8.5;
+      vec3 pos=vec3(
+        (s.x-0.5)*25.0+0.34*sin(y+uTime*0.13+s.w*7.0),
+        y,
+        (s.z-0.5)*17.0-2.0
+      );
+
+      float shaft=exp(-pow((pos.x+1.1+pos.y*0.35)/3.0,2.0));
+      float twinkle=0.5+0.5*sin(uTime*(0.42+s.z)+s.w*50.0);
+      vColor=mix(vec3(0.65,0.23,0.055),vec3(0.24,0.44,0.69),uCool);
+      vAlpha=(0.06+0.15*twinkle+0.13*shaft)*s.w;
+      vAlpha*=1.0-smoothstep(6.4,8.5,abs(y));
+
+      vec4 mv=modelViewMatrix*vec4(pos,1.0);
+      gl_Position=projectionMatrix*mv;
+      gl_PointSize=clamp((1.05+1.55*s.w)*uPixelRatio*uScale
+        *13.4/max(1.0,-mv.z),1.0,4.2*uPixelRatio);
+    }
+  `,
+  fragmentShader: pointFragment
+});
+const dust = new THREE.Points(dustGeometry,dustMaterial);
+dust.frustumCulled = false;
+dust.renderOrder = 0;
+scene.add(dust);
+
+// ---------------------------------------------------------------------------
+// HDR post-processing. AfterimagePass retains part of bright moving fragments;
+// UnrealBloomPass then spreads their light across several mip levels.
+// ---------------------------------------------------------------------------
+const composer = new EffectComposer(renderer);
+const renderPass = new RenderPass(scene,camera);
+const afterimage = new AfterimagePass(0.82);
+const bloom = new UnrealBloomPass(
+  new THREE.Vector2(window.innerWidth,window.innerHeight),
+  1.46, 0.59, 0.31
+);
+const output = new OutputPass();
+
+composer.addPass(renderPass);
+composer.addPass(afterimage);
+composer.addPass(bloom);
+composer.addPass(output);
+
+// Keep rendering resolution bounded even on very high-DPI displays.
+// Point sizes compensate for dynamic resolution so the blade retains its
+// apparent density as performance changes.
+let quality = 1;
+let currentDPR = 1;
+let lastAspect = 1;
+let initialized = false;
+let baseDistance = 13.6;
+
+function resize(reframe = true) {
+  const w = Math.max(1,window.innerWidth);
+  const h = Math.max(1,window.innerHeight);
+  const aspect = w/h;
+  const native = Math.min(window.devicePixelRatio || 1,1.65);
+  const budget = Math.sqrt(2450000/(w*h));
+
+  currentDPR = Math.max(0.58,Math.min(native,budget)*quality);
+
+  renderer.setPixelRatio(currentDPR);
+  renderer.setSize(w,h,false);
+  composer.setPixelRatio(currentDPR);
+  composer.setSize(w,h);
+
+  camera.aspect = aspect;
+  camera.updateProjectionMatrix();
+  atmosphere.material.uniforms.uAspect.value = aspect;
+  shared.uPixelRatio.value = currentDPR;
+  shared.uScale.value = clamp(h/850,0.76,1.50);
+
+  if (reframe) {
+    const distance = 13.6*Math.max(1,0.54/aspect);
+    if (!initialized || Math.abs(lastAspect-aspect)>0.10) {
+      const dir = camera.position.clone().sub(controls.target).normalize();
+      const zoom = initialized
+        ? camera.position.distanceTo(controls.target)/baseDistance : 1;
+      camera.position.copy(controls.target).addScaledVector(dir,distance*zoom);
+      baseDistance = distance;
+      controls.maxDistance = Math.max(30,distance*2.1);
+      controls.update();
+    }
+    initialized = true;
+    lastAspect = aspect;
+  }
+}
+
+resize();
+window.addEventListener('resize',() => resize(true));
+
+// ---------------------------------------------------------------------------
+// Interaction: raycast against a camera-facing plane passing through the
+// blade. The hit point is converted into local particle coordinates. No
+// individual particle raycasting is necessary.
+// ---------------------------------------------------------------------------
+const pointer = new THREE.Vector2(5,5);
+const raycaster = new THREE.Raycaster();
+const plane = new THREE.Plane();
+const planeNormal = new THREE.Vector3();
+const planePoint = new THREE.Vector3();
+const hit = new THREE.Vector3();
+const localHit = new THREE.Vector3(50,50,50);
+
+let lastPointer = -100;
+let pointerActive = false;
+
+renderer.domElement.addEventListener('pointermove',event => {
+  const rect = renderer.domElement.getBoundingClientRect();
+  pointer.x = ((event.clientX-rect.left)/rect.width)*2-1;
+  pointer.y = -((event.clientY-rect.top)/rect.height)*2+1;
+  lastPointer = performance.now()/1000;
+  pointerActive = true;
+}, { passive: true });
+
+renderer.domElement.addEventListener('pointerleave',() => {
+  pointerActive = false;
+});
+
+function updateStoke(now,dt) {
+  let target = 0;
+  if (pointerActive && !dragging && now-lastPointer < 2.7) {
+    camera.getWorldDirection(planeNormal);
+    bladeGroup.getWorldPosition(planePoint);
+    plane.setFromNormalAndCoplanarPoint(planeNormal,planePoint);
+    raycaster.setFromCamera(pointer,camera);
+
+    if (raycaster.ray.intersectPlane(plane,hit)) {
+      localHit.copy(hit);
+      bladeGroup.worldToLocal(localHit);
+
+      const dx = Math.max(0,Math.abs(localHit.x)-0.35);
+      const dy = Math.max(0,localHit.y-4.5,-4-localHit.y);
+      const proximity = Math.exp(-(dx*dx+dy*dy)*0.60);
+      target = proximity*(1-smooth(0.4,2.7,now-lastPointer));
+
+      if (shared.uStoke.value < 0.012) {
+        shared.uMouse.value.copy(localHit);
+      } else {
+        shared.uMouse.value.lerp(localHit,1-Math.exp(-dt*13));
+      }
+    }
+  }
+  shared.uStoke.value += (target-shared.uStoke.value)
+    *(1-Math.exp(-dt*(target>shared.uStoke.value?8.5:3.1)));
+}
+
+// ---------------------------------------------------------------------------
+// UI, restart and animation.
+// ---------------------------------------------------------------------------
+const fpsNode = document.getElementById('fps');
+const phaseNode = document.getElementById('phase');
+const percentNode = document.getElementById('percent');
+const fillNode = document.getElementById('fill');
+const loading = document.getElementById('loading');
+const restart = document.getElementById('restart');
+
+let age = 0;
+let elapsed = 0;
+let lastTime = performance.now();
+let frameCount = 0;
+let fpsElapsed = 0;
+let averageFPS = 60;
+let qualityTimer = 0;
+let clearHistory = 2;
+let lastPhase = '';
+let lastPercent = -1;
+let sequence = 0;
+let firstFrame = true;
+
+function restartForge() {
+  age = 0;
+  sequence++;
+  shared.uSeed.value = sequence*2.399963;
+  shared.uStoke.value = 0;
+  shared.uMouse.value.set(50,50,50);
+  pointerActive = false;
+  clearHistory = 2;
+  lastPercent = -1;
+  lastPhase = '';
+}
+restart.addEventListener('click',restartForge);
+
+window.addEventListener('keydown',event => {
+  if (event.code === 'KeyR' && !event.repeat) restartForge();
+});
+
+document.addEventListener('visibilitychange',() => {
+  lastTime = performance.now();
+  clearHistory = 2;
+  fpsElapsed = 0;
+  frameCount = 0;
+});
+
+const heatColor = new THREE.Color();
+const amberColor = new THREE.Color('#ffab57');
+const silverColor = new THREE.Color('#91cbe9');
+
+function updateInterface(progress,cool) {
+  const percent = Math.min(100,Math.floor(progress*100));
+  if (percent !== lastPercent) {
+    percentNode.textContent = String(percent).padStart(2,'0')+'%';
+    lastPercent = percent;
+  }
+
+  const phase = progress < 0.13 ? 'Ignition'
+    : progress < 0.36 ? 'Convergence'
+    : progress < 0.67 ? 'Shaping'
+    : progress < 0.88 ? 'Tempering'
+    : progress < 1 ? 'Awakening'
+    : 'Soulbound';
+
+  if (phase !== lastPhase) {
+    phaseNode.textContent = phase;
+    lastPhase = phase;
+  }
+
+  fillNode.style.transform = `scaleX(${progress})`;
+
+  if (progress < 1 || age < FORGE_TIME+0.12) {
+    heatColor.copy(amberColor).lerp(silverColor,cool);
+    document.documentElement.style.setProperty('--heat','#'+heatColor.getHexString());
+  }
+}
+
+function updatePerformance(dt) {
+  frameCount++;
+  fpsElapsed += dt;
+  qualityTimer += dt;
+
+  if (fpsElapsed >= 0.6) {
+    const fps = frameCount/fpsElapsed;
+    averageFPS = averageFPS*0.65+fps*0.35;
+    fpsNode.textContent = Math.round(fps);
+    frameCount = 0;
+    fpsElapsed = 0;
+  }
+
+  // Conservative adaptive scaling avoids large swings in image quality.
+  if (qualityTimer>4.0 && elapsed>4) {
+    qualityTimer = 0;
+    let next = quality;
+    if (averageFPS<43) next = Math.max(0.66,quality-0.12);
+    else if (averageFPS<53) next = Math.max(0.70,quality-0.06);
+    else if (averageFPS>59 && quality<1) next = Math.min(1,quality+0.04);
+
+    if (Math.abs(next-quality)>0.001) {
+      quality = next;
+      resize(false);
+      clearHistory = 2;
+    }
+  }
+}
+
+function animate(timestamp) {
+  requestAnimationFrame(animate);
+  if (document.hidden) return;
+
+  const realDt = Math.max(0.0001,(timestamp-lastTime)/1000);
+  const dt = Math.min(0.065,realDt);
+  lastTime = timestamp;
+  elapsed += dt;
+  age += dt;
+
+  const progress = clamp(age/FORGE_TIME);
+  // Cooling overlaps the latter half of convergence rather than beginning
+  // abruptly when the last particle arrives.
+  const cooling = smooth(0.34,1.0,progress);
+
+  shared.uTime.value = elapsed;
+  shared.uAge.value = age;
+  shared.uProgress.value = progress;
+  shared.uCool.value = cooling;
+
+  // The automatic orbit moves gently between favorable viewing angles.
+  // User orbit orientation is retained, and automation pauses after input.
+  const now = timestamp/1000;
+  const orbitFade = smooth(1.8,5.0,now-lastInteraction);
+  controls.autoRotate = !dragging;
+  controls.autoRotateSpeed =
+    (0.37*Math.cos(elapsed*0.083)+0.055)*orbitFade;
+  controls.update(dt);
+
+  bladeGroup.position.y = 0.045*Math.sin(elapsed*0.73);
+  bladeGroup.rotation.z = -0.066+0.012*Math.sin(elapsed*0.34);
+  bladeGroup.rotation.y = 0.07*Math.sin(elapsed*0.39);
+  bladeGroup.rotation.x = 0.018*Math.cos(elapsed*0.51);
+  bladeGroup.updateMatrixWorld(true);
+
+  updateStoke(now,dt);
+
+  // Frame-rate-independent persistence keeps the molten trails subtle.
+  const persistence = 0.80+0.048*(1-progress);
+  afterimage.uniforms.damp.value =
+    clearHistory>0 ? 0 : Math.pow(persistence,dt*60);
+  if (clearHistory>0) clearHistory--;
+
+  bloom.strength = 1.52-0.33*cooling
+    +0.085*Math.sin(elapsed*1.55)
+    +0.12*shared.uStoke.value;
+  bloom.radius = 0.64-0.12*cooling;
+  bloom.threshold = 0.28+0.045*cooling;
+
+  updateInterface(progress,cooling);
+  updatePerformance(realDt);
+  composer.render(dt);
+
+  if (firstFrame) {
+    firstFrame = false;
+    loading.classList.add('ready');
+    setTimeout(() => loading.remove(),1000);
+    lastTime = performance.now();
+  }
+}
+
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
