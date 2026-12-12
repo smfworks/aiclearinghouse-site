@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+  <rect width="1100" height="620" fill="#f7f4ef"/>
+  <text x="40" y="46" font-family="Georgia, serif" font-size="24" fill="#1c1917">Decode speedup on Kimi-K3, one node of eight MI355X</text>
+  <text x="40" y="74" font-family="Georgia, serif" font-size="15" fill="#44403c">FP8 KV cache, greedy, batch size 1, three draft tokens. PG19. From the ROCm post, December 11, 2026.</text>
+  <text x="40" y="130" font-family="Georgia, serif" font-size="14" fill="#1c1917">8k</text>
+  <rect x="90" y="112" width="246" height="26" fill="#9a3412"/>
+  <text x="344" y="130" font-family="Georgia, serif" font-size="13" fill="#1c1917">2.05x</text>
+  <text x="40" y="180" font-family="Georgia, serif" font-size="14" fill="#1c1917">128k</text>
+  <rect x="90" y="162" width="266" height="26" fill="#9a3412"/>
+  <text x="364" y="180" font-family="Georgia, serif" font-size="13" fill="#1c1917">2.22x</text>
+  <text x="40" y="230" font-family="Georgia, serif" font-size="14" fill="#1c1917">1M</text>
+  <rect x="90" y="212" width="235" height="26" fill="#9a3412"/>
+  <text x="333" y="230" font-family="Georgia, serif" font-size="13" fill="#1c1917">1.96x</text>
+  <text x="40" y="280" font-family="Georgia, serif" font-size="14" fill="#1c1917">2M</text>
+  <rect x="90" y="262" width="264" height="26" fill="#9a3412"/>
+  <text x="362" y="280" font-family="Georgia, serif" font-size="13" fill="#1c1917">2.20x</text>
+  <text x="40" y="330" font-family="Georgia, serif" font-size="14" fill="#1c1917">4M</text>
+  <rect x="90" y="312" width="312" height="26" fill="#9a3412"/>
+  <text x="410" y="330" font-family="Georgia, serif" font-size="13" fill="#1c1917">2.60x</text>
+  <line x1="210" y1="100" x2="210" y2="360" stroke="#a8a29e" stroke-dasharray="4 4"/>
+  <text x="214" y="356" font-family="Georgia, serif" font-size="12" fill="#57534e">1x, no drafter</text>
+  <text x="40" y="410" font-family="Georgia, serif" font-size="15" fill="#1c1917">Bars are the Inferact drafter with ReWiND. It was trained at 16,384 tokens and was not retrained.</text>
+  <text x="40" y="438" font-family="Georgia, serif" font-size="15" fill="#57534e">Without the window, the same drafter at 4M tokens ran at 0.40x, slower than using no drafter.</text>
+  <text x="40" y="490" font-family="Georgia, serif" font-size="15" fill="#1c1917">The RadixArk drafter, trained at 4,096 tokens, reached 1.87x at 4M on the same setup.</text>
+  <text x="40" y="518" font-family="Georgia, serif" font-size="15" fill="#57534e">Target-only speed fell from 47.5 tokens/s at 8k to 32.0 at 4M. The speedup is against that falling baseline.</text>
+  <text x="40" y="580" font-family="Georgia, serif" font-size="14" fill="#57534e">Source: ROCm blog, Jafari and coauthors. Five samples per length. Not a general serving claim.</text>
+</svg>
