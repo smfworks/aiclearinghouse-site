@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#03040c">
+  <title>AURELIA — Sacred Flower of Life</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --gold: #e9cd99;
+      --white: #e2e3ef;
+      --muted: #83899f;
+      --line: rgba(193, 199, 244, 0.13);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #03040c;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      outline: none;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #scene:active {
+      cursor: grabbing;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .header {
+      position: absolute;
+      top: max(30px, env(safe-area-inset-top));
+      left: 36px;
+      right: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .emblem {
+      width: 43px;
+      height: 43px;
+      color: var(--gold);
+      opacity: 0.96;
+      filter: drop-shadow(0 0 9px rgba(237, 188, 110, 0.2));
+    }
+
+    .wordmark {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.36em;
+      color: #eee4cf;
+    }
+
+    .subtitle {
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: #8b8da2;
+      text-transform: uppercase;
+    }
+
+    .telemetry {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.13em;
+      color: var(--muted);
+    }
+
+    .live {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #8adad9;
+      box-shadow: 0 0 10px #65dddf;
+    }
+
+    .separator {
+      width: 1px;
+      height: 12px;
+      background: var(--line);
+    }
+
+    #fps {
+      color: #d5d9e7;
+      display: inline-block;
+      min-width: 19px;
+      text-align: right;
+    }
+
+    .icon-button {
+      display: grid;
+      place-items: center;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(12, 15, 30, 0.48);
+      color: #a4a9bf;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: color 0.25s, background 0.25s, border-color 0.25s;
+    }
+
+    .icon-button:hover {
+      color: #f2e3c7;
+      background: rgba(40, 41, 63, 0.7);
+      border-color: rgba(232, 208, 167, 0.4);
+    }
+
+    .icon-button:focus-visible,
+    input:focus-visible {
+      outline: 1px solid var(--gold);
+      outline-offset: 5px;
+    }
+
+    .icon-button svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .bottom {
+      position: absolute;
+      left: 50%;
+      bottom: max(28px, env(safe-area-inset-bottom));
+      width: min(790px, calc(100% - 64px));
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 17px;
+      transition: opacity 0.4s, transform 0.4s;
+    }
+
+    .bottom.hidden {
+      opacity: 0;
+      transform: translate(-50%, 16px);
+      pointer-events: none;
+    }
+
+    .bottom.hidden * {
+      pointer-events: none !important;
+    }
+
+    .phase {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      color: #b7b0a4;
+      text-transform: uppercase;
+      text-shadow: 0 1px 10px #000;
+    }
+
+    .phase::before,
+    .phase::after {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(213, 184, 136, 0.45));
+    }
+
+    .phase::after {
+      transform: rotate(180deg);
+    }
+
+    .phase-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .phase-dots i {
+      display: block;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #e8ca92;
+      opacity: 0.22;
+      transition: opacity 0.15s;
+    }
+
+    #phaseName {
+      min-width: 125px;
+      text-align: center;
+    }
+
+    .controls {
+      pointer-events: auto;
+      width: 100%;
+      padding: 21px 25px 19px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(15, 17, 34, 0.79), rgba(8, 10, 22, 0.75));
+      box-shadow: 0 15px 60px rgba(0, 0, 0, 0.18), inset 0 1px rgba(255, 255, 255, 0.025);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 30px;
+    }
+
+    .control {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .control label {
+      color: #a9aec1;
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      white-space: nowrap;
+    }
+
+    .control output {
+      color: var(--gold);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    input[type="range"] {
+      --fill: 50%;
+      appearance: none;
+      -webkit-appearance: none;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 14px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(
+        90deg,
+        rgba(225, 190, 133, 0.82) 0%,
+        rgba(225, 190, 133, 0.82) var(--fill),
+        rgba(154, 164, 206, 0.19) var(--fill),
+        rgba(154, 164, 206, 0.19) 100%
+      );
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 2px;
+      border-radius: 2px;
+      background: rgba(154, 164, 206, 0.19);
+    }
+
+    input[type="range"]::-moz-range-progress {
+      height: 2px;
+      background: rgba(225, 190, 133, 0.82);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 9px;
+      height: 9px;
+      border: 1px solid #f6e6c5;
+      margin-top: -3.5px;
+      border-radius: 50%;
+      background: #e4c58d;
+      box-shadow: 0 0 9px rgba(232, 194, 125, 0.37);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 8px;
+      height: 8px;
+      border: 1px solid #f6e6c5;
+      border-radius: 50%;
+      background: #e4c58d;
+      box-shadow: 0 0 9px rgba(232, 194, 125, 0.37);
+    }
+
+    .hint {
+      font-size: 9px;
+      color: #686c81;
+      letter-spacing: 0.12em;
+      text-align: center;
+      transition: opacity 1.5s;
+    }
+
+    .hint.faded {
+      opacity: 0.28;
+    }
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: #03040c;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 1.2s ease;
+      pointer-events: none;
+    }
+
+    .loader.finished {
+      opacity: 0;
+    }
+
+    .loader .emblem {
+      width: 70px;
+      height: 70px;
+      animation: awaken 3s ease-in-out infinite;
+    }
+
+    .loader span {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      color: #a6967c;
+    }
+
+    @keyframes awaken {
+      0%, 100% { opacity: 0.25; transform: scale(0.9) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1) rotate(30deg); }
+    }
+
+    @media (max-width: 700px) {
+      .header {
+        top: max(20px, env(safe-area-inset-top));
+        left: 19px;
+        right: 19px;
+      }
+
+      .brand {
+        gap: 10px;
+      }
+
+      .emblem {
+        width: 35px;
+        height: 35px;
+      }
+
+      .wordmark {
+        font-size: 13px;
+        letter-spacing: 0.28em;
+      }
+
+      .subtitle {
+        font-size: 8px;
+        letter-spacing: 0.12em;
+      }
+
+      .telemetry {
+        gap: 12px;
+        font-size: 9px;
+      }
+
+      .live, .separator {
+        display: none;
+      }
+
+      .bottom {
+        width: calc(100% - 32px);
+        bottom: max(16px, env(safe-area-inset-bottom));
+        gap: 13px;
+      }
+
+      .controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 16px 19px;
+        gap: 15px 26px;
+      }
+
+      .control {
+        gap: 6px;
+      }
+
+      .hint {
+        font-size: 8px;
+        letter-spacing: 0.06em;
+      }
+    }
+
+    @media (max-height: 530px) {
+      .header {
+        top: 13px;
+      }
+
+      .bottom {
+        bottom: 12px;
+        gap: 9px;
+      }
+
+      .controls {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        padding: 12px 17px;
+        gap: 18px;
+      }
+
+      .control {
+        gap: 5px;
+      }
+
+      .hint, .phase {
+        display: none;
+      }
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="Interactive three-dimensional Flower of Life particle mandala"></canvas>
+
+  <!-- The emblem is also procedural: seven overlapping circles form a Seed of Life. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="seed-emblem" viewBox="-25 -25 50 50">
+        <g fill="none" stroke="currentColor" stroke-width="0.72">
+          <circle r="10"/>
+          <circle cx="10" cy="0" r="10"/>
+          <circle cx="5" cy="8.66025" r="10"/>
+          <circle cx="-5" cy="8.66025" r="10"/>
+          <circle cx="-10" cy="0" r="10"/>
+          <circle cx="-5" cy="-8.66025" r="10"/>
+          <circle cx="5" cy="-8.66025" r="10"/>
+          <circle r="21.3" opacity="0.65"/>
+          <circle r="23.5" stroke-width="0.35" opacity="0.36"/>
+        </g>
+        <circle r="1.15" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="overlay">
+    <header class="header">
+      <div class="brand">
+        <svg class="emblem" aria-hidden="true"><use href="#seed-emblem"/></svg>
+        <div>
+          <h1 class="wordmark">AURELIA</h1>
+          <div class="subtitle">Flower of Life</div>
+        </div>
+      </div>
+
+      <div class="telemetry">
+        <div class="live">
+          <span class="live-dot"></span>
+          <span id="particleCount">88,000</span>
+          <span>PARTICLES</span>
+        </div>
+        <div class="separator"></div>
+        <div><span id="fps">—</span> FPS</div>
+        <button class="icon-button" id="toggleUI" aria-label="Toggle controls" title="Toggle controls (H)" aria-expanded="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 5h16M4 12h16M4 19h16"/>
+            <circle cx="9" cy="5" r="2.3" fill="#101323"/>
+            <circle cx="15" cy="12" r="2.3" fill="#101323"/>
+            <circle cx="9" cy="19" r="2.3" fill="#101323"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="bottom" id="bottomUI">
+      <div class="phase">
+        <div class="phase-dots" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </div>
+        <span id="phaseName">Flower of Life</span>
+      </div>
+
+      <section class="controls" aria-label="Mandala controls">
+        <div class="control">
+          <div class="control-header">
+            <label for="morph">Morph speed</label>
+            <output id="morphValue" for="morph">1.00×</output>
+          </div>
+          <input id="morph" type="range" min="0" max="2.5" step="0.05" value="1">
+        </div>
+
+        <div class="control">
+          <div class="control-header">
+            <label for="breath">Breathing</label>
+            <output id="breathValue" for="breath">0.80×</output>
+          </div>
+          <input id="breath" type="range" min="0" max="2" step="0.05" value="0.8">
+        </div>
+
+        <div class="control">
+          <div class="control-header">
+            <label for="bloom">Bloom</label>
+            <output id="bloomValue" for="bloom">1.65</output>
+          </div>
+          <input id="bloom" type="range" min="0" max="3.5" step="0.05" value="1.65">
+        </div>
+
+        <div class="control">
+          <div class="control-header">
+            <label for="rotation">Rotation</label>
+            <output id="rotationValue" for="rotation">0.65×</output>
+          </div>
+          <input id="rotation" type="range" min="0" max="2.5" step="0.05" value="0.65">
+        </div>
+      </section>
+
+      <div class="hint" id="hint">
+        DRAG TO ORBIT &nbsp; · &nbsp; SCROLL TO ZOOM &nbsp; · &nbsp; HOVER TO DISTURB &nbsp; · &nbsp; H TO HIDE
+      </div>
+    </div>
+  </div>
+
+  <div class="loader" id="loader">
+    <svg class="emblem" aria-hidden="true"><use href="#seed-emblem"/></svg>
+    <span id="loadingText">AWAKENING GEOMETRY</span>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { AfterimagePass } from 'three/addons/postprocessing/AfterimagePass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+    const canvas = document.getElementById('scene');
+    const loader = document.getElementById('loader');
+    const fpsLabel = document.getElementById('fps');
+    const phaseName = document.getElementById('phaseName');
+    const phaseDots = [...document.querySelectorAll('.phase-dots i')];
+
+    const PI = Math.PI;
+    const TAU = PI * 2;
+    const ROOT3 = Math.sqrt(3);
+
+    const params = {
+      morph: 1,
+      breath: 0.8,
+      bloom: 1.65,
+      rotation: 0.65
+    };
+
+    // A deterministic random stream keeps the geometry identical on reload.
+    let randomState = 0x8a72c4f1;
+
+    function random() {
+      randomState = (Math.imul(randomState, 1664525) + 1013904223) >>> 0;
+      return randomState / 4294967296;
+    }
+
+    function gaussian() {
+      return Math.sqrt(-2 * Math.log(Math.max(random(), 0.00001)))
+        * Math.cos(TAU * random());
+    }
+
+    function clamp(x, a, b) {
+      return Math.max(a, Math.min(b, x));
+    }
+
+    function smoothstep(a, b, x) {
+      const t = clamp((x - a) / (b - a), 0, 1);
+      return t * t * (3 - 2 * t);
+    }
+
+    // ---------------------------------------------------------------------
+    // Renderer and camera
+    // ---------------------------------------------------------------------
+
+    let renderer;
+
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: false,
+        antialias: false,
+        powerPreference: 'high-performance',
+        preserveDrawingBuffer: false
+      });
+    } catch (error) {
+      document.getElementById('loadingText').textContent =
+        'WEBGL 2 IS REQUIRED TO VIEW THIS EXPERIENCE';
+      throw error;
+    }
+
+    renderer.setClearColor(0x03040c, 1);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.02;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(44, 1, 0.08, 100);
+    camera.position.set(0.25, 0.42, 13);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.055;
+    controls.enablePan = false;
+    controls.rotateSpeed = 0.43;
+    controls.zoomSpeed = 0.65;
+    controls.minDistance = 3.5;
+    controls.maxDistance = 32;
+    controls.target.set(0, 0, 0);
+    controls.update();
+
+    let dragging = false;
+    let lastInteraction = -100;
+    let autoOrbitInfluence = 1;
+
+    controls.addEventListener('start', () => {
+      dragging = true;
+      lastInteraction = performance.now() * 0.001;
+    });
+
+    controls.addEventListener('end', () => {
+      dragging = false;
+      lastInteraction = performance.now() * 0.001;
+    });
+
+    const mandala = new THREE.Group();
+    scene.add(mandala);
+
+    // ---------------------------------------------------------------------
+    // Procedural deep-space background
+    //
+    // A fullscreen shader creates a dark indigo atmospheric scattering field.
+    // Nothing is sampled from an image or external texture.
+    // ---------------------------------------------------------------------
+
+    const backgroundMaterial = new THREE.ShaderMaterial({
+      depthTest: false,
+      depthWrite: false,
+      toneMapped: false,
+      uniforms: {
+        uAspect: { value: 1 },
+        uTime: { value: 0 }
+      },
+      vertexShader: /* glsl */`
+        varying vec2 vUv;
+
+        void main() {
+          vUv = uv;
+          gl_Position = vec4(position.xy, 0.9999, 1.0);
+        }
+      `,
+      fragmentShader: /* glsl */`
+        varying vec2 vUv;
+        uniform float uAspect;
+        uniform float uTime;
+
+        float hash(vec2 p) {
+          vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+          p3 += dot(p3, p3.yzx + 33.33);
+          return fract((p3.x + p3.y) * p3.z);
+        }
+
+        void main() {
+          vec2 p = vUv - 0.5;
+          p.x *= uAspect;
+
+          float r = length(p);
+          float halo = exp(-r * r * 7.2);
+          float heart = exp(-r * r * 27.0);
+
+          vec3 color = vec3(0.00075, 0.00105, 0.00325);
+          color += vec3(0.0026, 0.0038, 0.0145) * halo;
+          color += vec3(0.0045, 0.0020, 0.0080) * heart;
+
+          float a = atan(p.y, p.x);
+          float mist = 0.5 + 0.5 * sin(a * 6.0 + uTime * 0.022);
+          color += vec3(0.0004, 0.0002, 0.0016)
+                 * mist * halo * smoothstep(0.0, 0.22, r);
+
+          // Fine, static dithering softens the almost-black gradient.
+          color += (hash(gl_FragCoord.xy) - 0.5) * 0.00032;
+
+          gl_FragColor = vec4(max(color, vec3(0.0)), 1.0);
+        }
+      `
+    });
+
+    const background = new THREE.Mesh(
+      new THREE.PlaneGeometry(2, 2),
+      backgroundMaterial
+    );
+
+    background.renderOrder = -100;
+    background.frustumCulled = false;
+    scene.add(background);
+
+    // ---------------------------------------------------------------------
+    // SACRED GEOMETRY GENERATION
+    //
+    // The Flower of Life is a triangular lattice of equal-radius circles.
+    // Axial hex coordinates (q,r) generate exact sixfold symmetry:
+    //
+    //   x = q + r/2
+    //   y = sqrt(3)/2 * r
+    //
+    // Shell 0 + 1 = 7 circle centers (Seed of Life).
+    // Shell 0 + 1 + 2 = 19 centers (classical Flower of Life).
+    // Shell 0 + 1 + 2 + 3 = 37 centers (expanded Flower).
+    //
+    // Each particle receives three corresponding rest poses. These are
+    // generated once; every animated position is evaluated on the GPU.
+    // ---------------------------------------------------------------------
+
+    function generateLattice(radius) {
+      const sites = [];
+
+      for (let q = -radius; q <= radius; q++) {
+        for (let r = -radius; r <= radius; r++) {
+          const shell = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r));
+
+          if (shell > radius) continue;
+
+          const x = q + r * 0.5;
+          const y = r * ROOT3 * 0.5;
+
+          sites.push({
+            q, r, x, y, shell,
+            angle: (Math.atan2(y, x) + TAU) % TAU
+          });
+        }
+      }
+
+      sites.sort((a, b) => a.shell - b.shell || a.angle - b.angle);
+      return sites;
+    }
+
+    const lattice = generateLattice(3);
+    const seedSites = lattice.filter(s => s.shell <= 1);
+    const flowerSites = lattice.filter(s => s.shell <= 2);
+
+    // Fold outer sites inward along their nearest radial lattice direction.
+    // Overlapping folded circles become offset inner/outer spherical shells
+    // instead of collapsing large amounts of light onto a single pixel.
+    function foldedSite(site, allowed) {
+      if (site.shell <= allowed) return site;
+
+      const candidates = allowed === 1 ? seedSites : flowerSites;
+      const tx = site.x * allowed / site.shell;
+      const ty = site.y * allowed / site.shell;
+
+      let best = candidates[0];
+      let distance = Infinity;
+
+      for (const s of candidates) {
+        if (s.shell !== allowed) continue;
+
+        const d = (s.x - tx) ** 2 + (s.y - ty) ** 2;
+
+        if (d < distance) {
+          distance = d;
+          best = s;
+        }
+      }
+
+      return best;
+    }
+
+    // 64,380 principal circle particles
+    // 10,140 geometric chord particles
+    // 10,800 enclosing halo particles
+    //  2,680 fine suspended particles
+    // --------------------------------
+    // 88,000 total particles, drawn in one GPU point-cloud call.
+
+    const CIRCLE_SAMPLES = 1740;
+    const CHORD_SAMPLES = 130;
+    const HALO_SAMPLES = 1800;
+    const DUST_SAMPLES = 2680;
+    const COUNT = 88000;
+
+    const poseSeed = new Float32Array(COUNT * 3);
+    const poseFlower = new Float32Array(COUNT * 3);
+    const poseExpanded = new Float32Array(COUNT * 3);
+    const particleInfo = new Float32Array(COUNT * 4);
+    const opticalInfo = new Float32Array(COUNT * 3);
+
+    let cursor = 0;
+
+    function addParticle(p0, p1, p2, layer, kind, brightness, size, seedGain, flowerGain, expandedGain) {
+      const i = cursor++;
+      const i3 = i * 3;
+      const i4 = i * 4;
+
+      poseSeed[i3] = p0[0];
+      poseSeed[i3 + 1] = p0[1];
+      poseSeed[i3 + 2] = p0[2];
+
+      poseFlower[i3] = p1[0];
+      poseFlower[i3 + 1] = p1[1];
+      poseFlower[i3 + 2] = p1[2];
+
+      poseExpanded[i3] = p2[0];
+      poseExpanded[i3 + 1] = p2[1];
+      poseExpanded[i3 + 2] = p2[2];
+
+      particleInfo[i4] = layer;
+      particleInfo[i4 + 1] = kind;
+      particleInfo[i4 + 2] = brightness;
+      particleInfo[i4 + 3] = random();
+
+      opticalInfo[i3] = size;
+      opticalInfo[i3 + 1] = seedGain;
+      opticalInfo[i3 + 2] = flowerGain;
+
+      expandedGains[i] = expandedGain;
+    }
+
+    const expandedGains = new Float32Array(COUNT);
+
+    // A local circle can tilt about its radial axis. Combining several
+    // meridians, slightly separated latitude bands and a bright equator
+    // produces transparent spherical volumes while preserving the legible
+    // overlapping-circle silhouette from the initial viewing direction.
+    function circlePose(site, original, angle, radius, tilt, latitude, state, strand, jitterX, jitterY, jitterZ) {
+      const shell = original.shell;
+      const folded = shell - site.shell;
+
+      let scale;
+      let centerScale;
+      let depthScale;
+      let foldDepth = 0;
+
+      if (state === 0) {
+        scale = 1.21;
+        centerScale = 1.21;
+        depthScale = 0.89;
+
+        if (folded > 0) {
+          scale *= folded === 1 ? 0.79 : 1.11;
+          centerScale *= folded === 1 ? 0.89 : 1.055;
+          foldDepth = (folded === 1 ? 0.34 : -0.33)
+            * Math.cos(original.angle * 3);
+        }
+      } else if (state === 1) {
+        scale = 1.055;
+        centerScale = 1.055;
+        depthScale = 1.0;
+
+        if (folded > 0) {
+          scale *= 0.86;
+          centerScale *= 1.04;
+          foldDepth = 0.29 * Math.cos(original.angle * 3);
+        }
+      } else {
+        scale = 0.957;
+        centerScale = 0.957;
+        depthScale = 1.16;
+      }
+
+      const axisAngle = original.angle + (original.shell === 0 ? strand * PI / 3 : 0);
+      const ca = Math.cos(axisAngle);
+      const sa = Math.sin(axisAngle);
+
+      const localAngle = angle - axisAngle;
+      const localRadius = scale * radius * Math.cos(latitude);
+
+      const x = Math.cos(localAngle) * localRadius;
+      const y = Math.sin(localAngle) * localRadius;
+      const z = Math.sin(latitude) * scale;
+
+      const inclination = tilt * depthScale + folded * 0.10 * Math.sin(original.angle * 3);
+      const ct = Math.cos(inclination);
+      const st = Math.sin(inclination);
+
+      const rotatedY = y * ct - z * st;
+      const rotatedZ = y * st + z * ct;
+
+      const wave = 0.055 * Math.sin(3 * original.angle + shell * 0.65)
+        * Math.min(shell, 1) * depthScale;
+
+      return [
+        site.x * centerScale + x * ca - rotatedY * sa + jitterX,
+        site.y * centerScale + x * sa + rotatedY * ca + jitterY,
+        rotatedZ + foldDepth + wave + jitterZ
+      ];
+    }
+
+    for (let index = 0; index < lattice.length; index++) {
+      const site = lattice[index];
+      const seedSite = foldedSite(site, 1);
+      const flowerSite = foldedSite(site, 2);
+      const shell = site.shell;
+
+      for (let j = 0; j < CIRCLE_SAMPLES; j++) {
+        const selection = random();
+        const strand = Math.floor(random() * 6);
+        const angle = TAU * (j + random() * 0.85) / CIRCLE_SAMPLES;
+        const sign = random() > 0.5 ? 1 : -1;
+
+        let tilt;
+        let latitude;
+        let thickness;
+        let brightness;
+        let pointSize;
+
+        if (selection < 0.58) {
+          // Main equatorial filament: crisp, continuous sacred linework.
+          tilt = 0.018 * gaussian();
+          latitude = 0.010 * gaussian();
+          thickness = 0.006;
+          brightness = 0.57 + random() * 0.58;
+          pointSize = 0.92 + random() * 0.53;
+        } else if (selection < 0.79) {
+          // Paired latitude ribbons wrap around the bright core filament.
+          tilt = sign * (0.16 + 0.035 * Math.sin(site.angle * 3));
+          latitude = sign * 0.045 + gaussian() * 0.015;
+          thickness = 0.009;
+          brightness = 0.28 + random() * 0.42;
+          pointSize = 0.87 + random() * 0.5;
+        } else if (selection < 0.935) {
+          // Discrete great circles create a transparent spherical cage.
+          tilt = sign * (0.47 + (strand % 3) * 0.26);
+          latitude = gaussian() * 0.015;
+          thickness = 0.008;
+          brightness = 0.26 + random() * 0.39;
+          pointSize = 0.9 + random() * 0.54;
+        } else {
+          // A sparse volumetric veil completes the spherical impression.
+          tilt = sign * (0.25 + random() * 1.2);
+          latitude = (random() - 0.5) * 1.38;
+          thickness = 0.015;
+          brightness = 0.17 + random() * 0.34;
+          pointSize = 0.8 + random() * 0.68;
+        }
+
+        // A small number of bright, individually resolved points serve
+        // as luminous beads along the otherwise smooth geometric threads.
+        if (random() < 0.038) {
+          brightness *= 2.8;
+          pointSize *= 1.37;
+        }
+
+        const radius = 1 + gaussian() * thickness;
+        const jx = gaussian() * thickness;
+        const jy = gaussian() * thickness;
+        const jz = gaussian() * thickness;
+
+        const p0 = circlePose(
+          seedSite, site, angle, radius, tilt, latitude,
+          0, strand, jx, jy, jz
+        );
+
+        const p1 = circlePose(
+          flowerSite, site, angle, radius, tilt, latitude,
+          1, strand, jx, jy, jz
+        );
+
+        const p2 = circlePose(
+          site, site, angle, radius, tilt, latitude,
+          2, strand, jx, jy, jz
+        );
+
+        const seedGain = shell <= 1 ? 0.94 : shell === 2 ? 0.29 : 0.20;
+        const flowerGain = shell <= 2 ? 1.0 : 0.38;
+
+        addParticle(
+          p0, p1, p2,
+          shell / 3, 0, brightness, pointSize,
+          seedGain, flowerGain, 1.02
+        );
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // METATRON-INSPIRED CHORDS
+    //
+    // Thirteen Fruit-of-Life vertices: a center, six inner vertices and
+    // six outer vertices. Their complete graph has exactly 78 connections.
+    //
+    // The chord particles start on curved, circular paths and progressively
+    // straighten into precise connections as the expanded pose emerges.
+    // ---------------------------------------------------------------------
+
+    const vertices = [{ x: 0, y: 0, z: 0 }];
+
+    for (let ring = 1; ring <= 2; ring++) {
+      for (let k = 0; k < 6; k++) {
+        const a = k * PI / 3;
+        const radius = ring === 1 ? 1.914 : 3.828;
+
+        vertices.push({
+          x: Math.cos(a) * radius,
+          y: Math.sin(a) * radius,
+          z: (ring === 1 ? 0.15 : 0.28) * Math.cos(a * 3)
+        });
+      }
+    }
+
+    let edgeIndex = 0;
+
+    for (let a = 0; a < vertices.length; a++) {
+      for (let b = a + 1; b < vertices.length; b++) {
+        const A = vertices[a];
+        const B = vertices[b];
+
+        const edgeAngle = Math.atan2(B.y - A.y, B.x - A.x);
+        const orientation = edgeIndex % 2 === 0 ? 1 : -1;
+        const anchor = (edgeIndex % 6) * PI / 3;
+
+        for (let j = 0; j < CHORD_SAMPLES; j++) {
+          const t = (j + random()) / CHORD_SAMPLES;
+          const jx = gaussian() * 0.006;
+          const jy = gaussian() * 0.006;
+          const jz = gaussian() * 0.009;
+
+          const theta = anchor + orientation * t * TAU;
+          const r0 = 1.18 + (edgeIndex % 3) * 0.19;
+          const r1 = 1.65 + (edgeIndex % 4) * 0.24;
+
+          const p0 = [
+            Math.cos(theta) * r0 + jx,
+            Math.sin(theta) * r0 + jy,
+            0.24 * Math.sin(theta * 3 + anchor) + jz
+          ];
+
+          const p1 = [
+            Math.cos(theta) * r1 + jx,
+            Math.sin(theta) * r1 + jy,
+            0.30 * Math.sin(theta * 2 + anchor) + jz
+          ];
+
+          const p2 = [
+            A.x + (B.x - A.x) * t + jx,
+            A.y + (B.y - A.y) * t + jy,
+            A.z + (B.z - A.z) * t + jz
+              + 0.014 * Math.sin(edgeAngle * 3) * Math.sin(t * PI)
+          ];
+
+          addParticle(
+            p0, p1, p2,
+            0.7, 1,
+            0.36 + random() * 0.47,
+            0.87 + random() * 0.40,
+            0.23, 0.19, 1.13
+          );
+        }
+
+        edgeIndex++;
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // Six enclosing celestial rings, with different inclinations.
+    // These establish a visual boundary and remain readable while morphing.
+    // ---------------------------------------------------------------------
+
+    const halos = [
+      { radius: 1.000, tilt: 0.008, axis: 0.00, gain: 1.0 },
+      { radius: 1.018, tilt: 0.028, axis: 0.65, gain: 0.67 },
+      { radius: 1.058, tilt: 0.055, axis: 2.10, gain: 0.61 },
+      { radius: 1.035, tilt: 0.39, axis: 0.00, gain: 0.46 },
+      { radius: 1.035, tilt: -0.39, axis: PI / 3, gain: 0.46 },
+      { radius: 1.035, tilt: 0.39, axis: 2 * PI / 3, gain: 0.46 }
+    ];
+
+    function haloPose(angle, radius, halo, jitter, depth) {
+      const a = angle - halo.axis;
+      const x = Math.cos(a) * (radius * halo.radius + jitter);
+      const y = Math.sin(a) * (radius * halo.radius + jitter);
+      const yy = y * Math.cos(halo.tilt);
+      const z = y * Math.sin(halo.tilt);
+      const c = Math.cos(halo.axis);
+      const s = Math.sin(halo.axis);
+
+      return [
+        x * c - yy * s,
+        x * s + yy * c,
+        z + depth
+      ];
+    }
+
+    halos.forEach((halo, h) => {
+      for (let j = 0; j < HALO_SAMPLES; j++) {
+        const angle = TAU * (j + random() * 0.88) / HALO_SAMPLES;
+        const jitter = gaussian() * (h < 3 ? 0.005 : 0.012);
+        const depth = gaussian() * 0.012;
+
+        const p0 = haloPose(angle, 2.65, halo, jitter, depth);
+        const p1 = haloPose(angle, 3.29, halo, jitter, depth);
+        const p2 = haloPose(angle, 4.01, halo, jitter, depth);
+
+        // Brighter sixfold nodes punctuate the enclosing circles.
+        const node = Math.pow(Math.max(0, Math.cos(angle * 6)), 64);
+        const light = (0.38 + random() * 0.62 + node * 0.72) * halo.gain;
+
+        addParticle(
+          p0, p1, p2,
+          0.9 + h * 0.018, 2,
+          light, 0.86 + random() * 0.58,
+          0.87, 1.0, 1.11
+        );
+      }
+    });
+
+    // Sparse particles occupy the negative space between the filaments.
+    // Their positions are also bound to the three geometric rest poses.
+    for (let j = 0; j < DUST_SAMPLES; j++) {
+      const theta = random() * TAU;
+      const r = Math.pow(random(), 0.58);
+      const z = gaussian() * 0.47;
+      const x = Math.cos(theta) * r;
+      const y = Math.sin(theta) * r;
+
+      const p0 = [x * 2.85, y * 2.85, z * 0.8];
+      const p1 = [x * 3.55, y * 3.55, z];
+      const p2 = [x * 4.48, y * 4.48, z * 1.2];
+
+      const sparkle = random() < 0.072;
+
+      addParticle(
+        p0, p1, p2,
+        r, 3,
+        sparkle ? 1.15 + random() : 0.12 + random() * 0.26,
+        sparkle ? 1.5 + random() : 0.72 + random() * 0.6,
+        0.8, 0.94, 1.0
+      );
+    }
+
+    if (cursor !== COUNT) {
+      throw new Error(`Particle allocation mismatch: ${cursor} / ${COUNT}`);
+    }
+
+    document.getElementById('particleCount').textContent = cursor.toLocaleString('en-US');
+
+    const geometry = new THREE.BufferGeometry();
+
+    geometry.setAttribute('position', new THREE.BufferAttribute(poseSeed, 3));
+    geometry.setAttribute('aFlower', new THREE.BufferAttribute(poseFlower, 3));
+    geometry.setAttribute('aExpanded', new THREE.BufferAttribute(poseExpanded, 3));
+    geometry.setAttribute('aInfo', new THREE.BufferAttribute(particleInfo, 4));
+    geometry.setAttribute('aOptical', new THREE.BufferAttribute(opticalInfo, 3));
+    geometry.setAttribute('aExpandedGain', new THREE.BufferAttribute(expandedGains, 1));
+
+    geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 6);
+
+    // ---------------------------------------------------------------------
+    // GPU MORPHING, BREATHING, COLOR AND INTERACTION
+    //
+    // Each vertex mixes its three rest positions using eased weights.
+    // Low-frequency, coherent vector waves provide a continuously evolving
+    // force field without per-particle JavaScript updates or texture reads.
+    //
+    // Breathing combines:
+    //   1. A slow global expansion/contraction.
+    //   2. A phase-delayed radial wave passing through the circle layers.
+    //   3. A smaller depth pulse, keeping the volume organically alive.
+    //
+    // Pointer interaction is evaluated in view space. A Gaussian falloff
+    // pushes only nearby particles away from the pointer. Smoothed CPU-side
+    // pointer strength and location allow the artifact to gracefully heal.
+    // ---------------------------------------------------------------------
+
+    const uniforms = {
+      uTime: { value: 0 },
+      uWeights: { value: new THREE.Vector3(0, 1, 0) },
+      uBreath: { value: params.breath },
+      uPixelScale: { value: 1 },
+      uPointer: { value: new THREE.Vector2(0, 0) },
+      uPointerStrength: { value: 0 },
+      uPointerVelocity: { value: new THREE.Vector2(0, 0) },
+      uAspect: { value: 1 },
+      uResolution: { value: new THREE.Vector2(1, 1) },
+      uMorphEnergy: { value: 0 }
+    };
+
+    const particleMaterial = new THREE.ShaderMaterial({
+      uniforms,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      toneMapped: false,
+
+      vertexShader: /* glsl */`
+        precision highp float;
+
+        attribute vec3 aFlower;
+        attribute vec3 aExpanded;
+        attribute vec4 aInfo;
+        attribute vec3 aOptical;
+        attribute float aExpandedGain;
+
+        uniform float uTime;
+        uniform vec3 uWeights;
+        uniform float uBreath;
+        uniform float uPixelScale;
+        uniform vec2 uPointer;
+        uniform vec2 uPointerVelocity;
+        uniform float uPointerStrength;
+        uniform float uAspect;
+        uniform float uMorphEnergy;
+
+        varying vec3 vColor;
+        varying float vIntensity;
+        varying float vStar;
+
+        const float TAU = 6.28318530718;
+
+        // Deliberately authored linear HDR colors. Bright intersections
+        // exceed the bloom threshold; isolated points retain their color.
+        vec3 sacredPalette(float x, float layer, float phase) {
+          vec3 amber   = vec3(1.65, 0.39, 0.052);
+          vec3 gold    = vec3(1.72, 0.92, 0.285);
+          vec3 ivory   = vec3(1.32, 1.13, 0.79);
+          vec3 silver  = vec3(0.80, 0.91, 1.23);
+          vec3 indigo  = vec3(0.155, 0.135, 0.91);
+          vec3 violet  = vec3(0.51, 0.15, 1.26);
+          vec3 azure   = vec3(0.075, 0.42, 1.45);
+          vec3 cyan    = vec3(0.095, 1.15, 1.58);
+
+          float t = x + 0.017 * sin(phase + layer * 4.7);
+
+          vec3 col = mix(amber, gold, smoothstep(0.025, 0.23, t));
+          col = mix(col, ivory, smoothstep(0.20, 0.38, t));
+          col = mix(col, silver, smoothstep(0.35, 0.51, t));
+          col = mix(col, indigo, smoothstep(0.46, 0.655, t));
+          col = mix(col, violet, smoothstep(0.62, 0.785, t));
+          col = mix(col, azure, smoothstep(0.755, 0.91, t));
+          col = mix(col, cyan, smoothstep(0.875, 1.045, t));
+
+          return col;
+        }
+
+        void main() {
+          float layer = aInfo.x;
+          float kind = aInfo.y;
+          float seed = aInfo.w;
+
+          // CPU supplies smoothly interpolated barycentric pose weights.
+          vec3 p = position * uWeights.x
+                 + aFlower * uWeights.y
+                 + aExpanded * uWeights.z;
+
+          float radius = length(p);
+          float planarRadius = length(p.xy);
+          float theta = atan(p.y, p.x);
+          float phase = seed * TAU;
+
+          float referenceRadius = dot(
+            uWeights,
+            vec3(2.63, 3.29, 4.00)
+          );
+
+          float normalizedRadius = radius / referenceRadius;
+
+          // A slow, asymmetric breathing cycle is subtly modulated by a
+          // second harmonic, avoiding a purely mechanical sine-wave pulse.
+          float respiration = uTime * 0.655;
+          float inhale = sin(respiration)
+                       + 0.18 * sin(respiration * 2.0 - 0.65);
+
+          float travelingWave = sin(
+            respiration - normalizedRadius * 2.25 + layer * 0.42
+          );
+
+          float radialPulse = uBreath * (
+            0.021 * inhale + 0.012 * travelingWave
+          );
+
+          p *= 1.0 + radialPulse;
+
+          p.z += uBreath * 0.044
+               * sin(respiration + normalizedRadius * 3.4)
+               * (0.25 + abs(p.z));
+
+          // A coherent six-lobed force field follows the geometry.
+          // It is intentionally much weaker than the sacred rest shape.
+          float flowerWave = sin(
+            theta * 6.0 + uTime * 0.29 - planarRadius * 1.5
+          );
+
+          float flowA = sin(p.y * 2.15 + p.z * 1.65 + uTime * 0.32);
+          float flowB = cos(p.x * 2.0 - p.z * 1.15 - uTime * 0.27);
+          float flowC = sin((p.x + p.y) * 1.55 + uTime * 0.31);
+
+          vec3 field = vec3(
+            flowA - 0.42 * flowC,
+            flowB + 0.42 * flowC,
+            0.72 * flowerWave + 0.40 * flowA
+          );
+
+          float fieldAmount = 0.013
+                            + uMorphEnergy * 0.026
+                            + 0.009 * layer;
+
+          if (kind > 2.5) {
+            fieldAmount += 0.068;
+            p.z += 0.065 * sin(uTime * 0.42 + phase);
+          }
+
+          p += field * fieldAmount;
+
+          // Small traveling tangential currents preserve the ring contour.
+          vec2 tangent = vec2(-p.y, p.x) / max(planarRadius, 0.15);
+
+          p.xy += tangent
+                * sin(uTime * 0.36 + planarRadius * 2.1 + layer)
+                * (0.004 + 0.008 * uMorphEnergy);
+
+          vec4 viewPosition = modelViewMatrix * vec4(p, 1.0);
+
+          // Project the pointer into the same view-space depth as this
+          // particle, allowing interaction at any camera angle and zoom.
+          float viewDepth = max(0.1, -viewPosition.z);
+
+          vec2 projected = vec2(
+            viewPosition.x * projectionMatrix[0][0],
+            viewPosition.y * projectionMatrix[1][1]
+          ) / viewDepth;
+
+          vec2 delta = projected - uPointer;
+          delta.x *= uAspect;
+
+          float distanceSquared = dot(delta, delta);
+          float influence = exp(-distanceSquared * 49.0)
+                          * uPointerStrength;
+
+          vec2 direction = delta * inversesqrt(distanceSquared + 0.00042);
+
+          float pointerRadius = viewDepth / projectionMatrix[1][1];
+
+          viewPosition.xy += direction * influence * pointerRadius * 0.064;
+
+          // A smaller curl and velocity response gives moving pointers
+          // the impression of sweeping through luminous suspended matter.
+          viewPosition.xy += vec2(-direction.y, direction.x)
+                           * influence * pointerRadius * 0.020
+                           * sin(phase + uTime * 0.9);
+
+          viewPosition.xy += uPointerVelocity
+                           * influence * pointerRadius * 0.012;
+
+          viewPosition.z += influence * 0.14
+                          * sin(phase + uTime * 0.64);
+
+          // The palette is evaluated from the undeformed structure so that
+          // disturbed particles retain their original layer's identity.
+          float colorRadius = normalizedRadius * 0.91 + layer * 0.078;
+
+          if (kind > 1.5 && kind < 2.5) {
+            colorRadius = 0.89 + layer * 0.12
+                        + 0.035 * sin(theta * 3.0 + uTime * 0.11);
+          }
+
+          vec3 color = sacredPalette(
+            colorRadius,
+            layer,
+            uTime * 0.18 + normalizedRadius * 4.5
+          );
+
+          float pulse = 0.93
+                      + 0.075 * sin(uTime * 0.73 - radius * 2.7)
+                      + 0.055 * sin(uTime * 0.39 + layer * 7.0);
+
+          float twinkle = 0.86
+                        + 0.14 * sin(uTime * (0.53 + seed * 0.8) + phase * 9.0);
+
+          float beacon = pow(
+            max(0.0, cos(theta * 6.0 - uTime * 0.13 + radius * 2.5)),
+            14.0
+          );
+
+          float gain = dot(
+            uWeights,
+            vec3(aOptical.y, aOptical.z, aExpandedGain)
+          );
+
+          // Slightly attenuate the center's densely overlapping filaments.
+          float coreCompensation = mix(
+            0.55, 1.0, smoothstep(0.025, 0.47, normalizedRadius)
+          );
+
+          vIntensity = aInfo.z * gain * pulse * twinkle
+                     * (1.0 + beacon * 0.30)
+                     * coreCompensation;
+
+          vIntensity *= 1.0 + influence * 0.56;
+
+          vColor = mix(
+            color,
+            vec3(0.62, 1.02, 1.38),
+            influence * 0.23
+          );
+
+          vStar = smoothstep(1.1, 2.6, aInfo.z);
+
+          gl_Position = projectionMatrix * viewPosition;
+
+          // Screen-resolved point sprites, with bounded perspective growth.
+          float pointPerspective = clamp(12.5 / viewDepth, 0.55, 2.8);
+
+          gl_PointSize = clamp(
+            aOptical.x * uPixelScale * 2.02 * pointPerspective,
+            1.0,
+            10.0 * uPixelScale
+          );
+        }
+      `,
+
+      fragmentShader: /* glsl */`
+        precision highp float;
+
+        varying vec3 vColor;
+        varying float vIntensity;
+        varying float vStar;
+
+        void main() {
+          vec2 uv = gl_PointCoord * 2.0 - 1.0;
+          float d2 = dot(uv, uv);
+
+          if (d2 > 1.0) discard;
+
+          // Two Gaussian lobes provide a crisp photon-like core and soft
+          // shoulder. Bloom is computed from the accumulated HDR emission.
+          float core = exp(-d2 * 5.7);
+          float shoulder = exp(-d2 * 2.25) * 0.26;
+          float profile = (core + shoulder) * (1.0 - smoothstep(0.68, 1.0, d2));
+
+          float brightness = profile * vIntensity * 1.24;
+
+          vec3 emission = vColor * brightness;
+          emission += vec3(0.22, 0.19, 0.15)
+                    * vStar * core * core * vIntensity;
+
+          gl_FragColor = vec4(emission, 1.0);
+        }
+      `
+    });
+
+    const particles = new THREE.Points(geometry, particleMaterial);
+    particles.frustumCulled = false;
+    particles.renderOrder = 2;
+    mandala.add(particles);
+
+    // ---------------------------------------------------------------------
+    // HDR POSTPROCESSING
+    //
+    // Half-float buffers preserve values beyond display white. A restrained
+    // afterimage is applied BEFORE bloom so the glow never accumulates into
+    // an increasingly bright haze. The final pass performs ACES tone mapping
+    // and the linear-to-sRGB display conversion.
+    // ---------------------------------------------------------------------
+
+    const hdrTarget = new THREE.WebGLRenderTarget(1, 1, {
+      type: THREE.HalfFloatType,
+      format: THREE.RGBAFormat,
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+      depthBuffer: false,
+      stencilBuffer: false
+    });
+
+    const composer = new EffectComposer(renderer, hdrTarget);
+    const renderPass = new RenderPass(scene, camera);
+    const afterimagePass = new AfterimagePass(0.78);
+
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(1, 1),
+      params.bloom,
+      0.57,
+      0.88
+    );
+
+    bloomPass.threshold = 0.88;
+    bloomPass.strength = params.bloom;
+    bloomPass.radius = 0.57;
+
+    const outputPass = new OutputPass();
+
+    composer.addPass(renderPass);
+    composer.addPass(afterimagePass);
+    composer.addPass(bloomPass);
+    composer.addPass(outputPass);
+
+    // ---------------------------------------------------------------------
+    // Responsive framing and dynamic rendering resolution
+    //
+    // Particle count stays fixed at 88,000. The expensive fullscreen passes
+    // receive a bounded rendering budget instead of unbounded retina pixels.
+    // A conservative adaptive scale compensates for slower integrated GPUs.
+    // ---------------------------------------------------------------------
+
+    let qualityScale = 1;
+    let pixelRatio = 1;
+    let previousFitDistance = 0;
+    let firstResize = true;
+    let width = 1;
+    let height = 1;
+
+    function updateResolution() {
+      const pixelBudget = 1850000;
+
+      const maxRatio = Math.min(
+        window.devicePixelRatio || 1,
+        1.65,
+        Math.sqrt(pixelBudget / (width * height))
+      );
+
+      pixelRatio = Math.max(0.55, maxRatio * qualityScale);
+
+      renderer.setPixelRatio(pixelRatio);
+      renderer.setSize(width, height, false);
+
+      composer.setPixelRatio(pixelRatio);
+      composer.setSize(width, height);
+
+      uniforms.uPixelScale.value = pixelRatio;
+      uniforms.uResolution.value.set(width * pixelRatio, height * pixelRatio);
+    }
+
+    function resize() {
+      width = Math.max(1, window.innerWidth);
+      height = Math.max(1, window.innerHeight);
+
+      const aspect = width / height;
+
+      camera.aspect = aspect;
+
+      // Reserve enough negative space for the instrument panel below.
+      const verticalFov = THREE.MathUtils.degToRad(camera.fov);
+      const fitDistance = 4.39 / (
+        Math.tan(verticalFov * 0.5) * Math.min(1, aspect)
+      ) * (aspect < 0.82 ? 1.12 : 1.17);
+
+      if (firstResize) {
+        camera.position.normalize().multiplyScalar(fitDistance);
+        firstResize = false;
+      } else {
+        const ratio = fitDistance / previousFitDistance;
+        camera.position.multiplyScalar(ratio);
+      }
+
+      previousFitDistance = fitDistance;
+      controls.maxDistance = Math.max(32, fitDistance * 2.4);
+
+      camera.updateProjectionMatrix();
+      controls.update();
+
+      uniforms.uAspect.value = aspect;
+      backgroundMaterial.uniforms.uAspect.value = aspect;
+
+      updateResolution();
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+
+    // ---------------------------------------------------------------------
+    // Pointer interaction
+    // ---------------------------------------------------------------------
+
+    const targetPointer = new THREE.Vector2(3, 3);
+    const currentPointer = new THREE.Vector2(3, 3);
+    const previousPointer = new THREE.Vector2(3, 3);
+    const pointerVelocity = new THREE.Vector2();
+    const velocityTarget = new THREE.Vector2();
+
+    let pointerActive = false;
+    let pointerStrength = 0;
+    let pointerLastMoved = -100;
+    let pointerInitialized = false;
+    let pointerIsTouch = false;
+
+    function onPointerMove(event) {
+      if (!event.isPrimary) return;
+
+      const rect = canvas.getBoundingClientRect();
+
+      targetPointer.set(
+        (event.clientX - rect.left) / rect.width * 2 - 1,
+        -(event.clientY - rect.top) / rect.height * 2 + 1
+      );
+
+      if (!pointerInitialized) {
+        currentPointer.copy(targetPointer);
+        previousPointer.copy(targetPointer);
+        pointerInitialized = true;
+      }
+
+      pointerIsTouch = event.pointerType === 'touch';
+      pointerActive = true;
+      pointerLastMoved = performance.now() * 0.001;
+    }
+
+    canvas.addEventListener('pointermove', onPointerMove, { passive: true });
+    canvas.addEventListener('pointerdown', onPointerMove, { passive: true });
+
+    canvas.addEventListener('pointerleave', () => {
+      pointerActive = false;
+    });
+
+    canvas.addEventListener('pointerup', event => {
+      if (event.pointerType === 'touch') pointerActive = false;
+    });
+
+    canvas.addEventListener('pointercancel', () => {
+      pointerActive = false;
+    });
+
+    // ---------------------------------------------------------------------
+    // Interface
+    // ---------------------------------------------------------------------
+
+    for (const name of Object.keys(params)) {
+      const input = document.getElementById(name);
+      const output = document.getElementById(`${name}Value`);
+
+      const update = () => {
+        const value = Number(input.value);
+        params[name] = value;
+
+        const fill = 100 * (value - Number(input.min))
+          / (Number(input.max) - Number(input.min));
+
+        input.style.setProperty('--fill', `${fill}%`);
+        output.value = value.toFixed(2) + (name === 'bloom' ? '' : '×');
+        output.textContent = output.value;
+      };
+
+      input.addEventListener('input', update);
+      update();
+    }
+
+    const bottomUI = document.getElementById('bottomUI');
+    const toggleButton = document.getElementById('toggleUI');
+
+    function toggleUI() {
+      const hidden = bottomUI.classList.toggle('hidden');
+      bottomUI.inert = hidden;
+      toggleButton.setAttribute('aria-expanded', String(!hidden));
+    }
+
+    toggleButton.addEventListener('click', toggleUI);
+
+    window.addEventListener('keydown', event => {
+      if (event.key.toLowerCase() === 'h' && !event.repeat) {
+        toggleUI();
+      }
+    });
+
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      document.getElementById('hint').textContent =
+        'DRAG TO ORBIT  ·  PINCH TO ZOOM  ·  TOUCH TO DISTURB';
+    }
+
+    setTimeout(() => {
+      document.getElementById('hint').classList.add('faded');
+    }, 9500);
+
+    // ---------------------------------------------------------------------
+    // Continuous morph controller
+    //
+    // One complete cycle at 1× lasts 66 seconds:
+    // Seed -> Flower -> Expanded -> Seed.
+    //
+    // Each pose has a short contemplative dwell. A quintic interpolation
+    // curve has zero velocity AND acceleration at both endpoints, avoiding
+    // abrupt changes even as the next morph begins.
+    //
+    // The cyclic weights are reused for color intensity, radial breathing
+    // scale, cord visibility and geometry, keeping the whole system coherent.
+    // ---------------------------------------------------------------------
+
+    let morphClock = 1.10;
+    let rotationClock = 0;
+    let elapsed = 0;
+
+    const poseNames = [
+      'Seed of Life',
+      'Flower of Life',
+      'Metatron Bloom'
+    ];
+
+    const weightArray = [0, 1, 0];
+
+    function smootherstep(x) {
+      x = clamp(x, 0, 1);
+      return x * x * x * (x * (x * 6 - 15) + 10);
+    }
+
+    function updateMorph(dt) {
+      morphClock = (morphClock + dt * params.morph / 22) % 3;
+
+      const source = Math.floor(morphClock);
+      const target = (source + 1) % 3;
+      const local = morphClock - source;
+
+      const transition = smootherstep((local - 0.12) / 0.76);
+
+      weightArray[0] = 0;
+      weightArray[1] = 0;
+      weightArray[2] = 0;
+
+      weightArray[source] = 1 - transition;
+      weightArray[target] = transition;
+
+      uniforms.uWeights.value.fromArray(weightArray);
+      uniforms.uMorphEnergy.value = Math.sin(transition * PI);
+
+      const dominant = transition < 0.5 ? source : target;
+      const label = poseNames[dominant];
+
+      if (phaseName.textContent !== label) {
+        phaseName.textContent = label;
+      }
+
+      for (let i = 0; i < 3; i++) {
+        phaseDots[i].style.opacity = (0.18 + weightArray[i] * 0.82).toFixed(3);
+        phaseDots[i].style.boxShadow = weightArray[i] > 0.45
+          ? '0 0 7px rgba(229,197,144,0.7)'
+          : 'none';
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // Real-time animation and performance balancing
+    // ---------------------------------------------------------------------
+
+    const yAxis = new THREE.Vector3(0, 1, 0);
+
+    let lastTime = performance.now() * 0.001;
+    let frameCounter = 0;
+    let fpsTime = lastTime;
+    let qualityFrames = 0;
+    let qualityTime = lastTime;
+    let slowWindows = 0;
+    let fastWindows = 0;
+    let firstFrame = true;
+    let lastQualityChange = lastTime;
+
+    const smoothedParams = {
+      rotation: params.rotation,
+      breath: params.breath,
+      bloom: params.bloom
+    };
+
+    function animate(nowMs) {
+      const now = nowMs * 0.001;
+      const rawDt = Math.max(0.0001, now - lastTime);
+      const dt = Math.min(rawDt, 0.05);
+      lastTime = now;
+
+      elapsed += dt;
+
+      // Exponential smoothing makes every control feel continuous.
+      const controlEase = 1 - Math.exp(-dt * 5);
+
+      smoothedParams.rotation +=
+        (params.rotation - smoothedParams.rotation) * controlEase;
+
+      smoothedParams.breath +=
+        (params.breath - smoothedParams.breath) * controlEase;
+
+      smoothedParams.bloom +=
+        (params.bloom - smoothedParams.bloom) * controlEase;
+
+      updateMorph(dt);
+
+      rotationClock += dt * smoothedParams.rotation;
+
+      // Slow axial rotation retains the front-facing sacred silhouette.
+      // Contrasting periods prevent the three-dimensional movement from
+      // looking like a repetitive, mechanically synchronized turntable.
+      mandala.rotation.order = 'YXZ';
+      mandala.rotation.x =
+        0.105 + 0.185 * Math.sin(rotationClock * 0.151)
+        + 0.040 * Math.sin(rotationClock * 0.43);
+
+      mandala.rotation.y =
+        0.205 * Math.sin(rotationClock * 0.113 + 0.54);
+
+      mandala.rotation.z =
+        rotationClock * 0.043
+        + 0.045 * Math.sin(rotationClock * 0.19);
+
+      // A gentle bounded automatic camera orbit. Manual navigation always
+      // wins, then the automatic movement gradually resumes after resting.
+      const desiredAuto = (dragging || now - lastInteraction < 3.2) ? 0 : 1;
+      autoOrbitInfluence +=
+        (desiredAuto - autoOrbitInfluence) * (1 - Math.exp(-dt * 1.1));
+
+      const orbitDelta =
+        Math.cos(rotationClock * 0.079)
+        * 0.013
+        * smoothedParams.rotation
+        * dt
+        * autoOrbitInfluence;
+
+      camera.position.sub(controls.target);
+      camera.position.applyAxisAngle(yAxis, orbitDelta);
+      camera.position.add(controls.target);
+
+      controls.update();
+
+      // A moving pointer creates a soft disturbance; a resting pointer
+      // gradually relinquishes the particles back to their rest positions.
+      const pointerAge = now - pointerLastMoved;
+      const pointerEnvelope = 1 - smoothstep(0.35, 2.4, pointerAge);
+
+      const targetStrength = pointerActive
+        ? pointerEnvelope * (dragging ? 0.52 : 1.0)
+        : 0;
+
+      const attackRate = targetStrength > pointerStrength ? 8.0 : 3.5;
+
+      pointerStrength +=
+        (targetStrength - pointerStrength)
+        * (1 - Math.exp(-dt * attackRate));
+
+      currentPointer.lerp(targetPointer, 1 - Math.exp(-dt * 9.2));
+
+      velocityTarget.copy(currentPointer)
+        .sub(previousPointer)
+        .multiplyScalar(1 / Math.max(dt, 0.008));
+
+      velocityTarget.clampLength(0, 1.8);
+      pointerVelocity.lerp(velocityTarget, 1 - Math.exp(-dt * 6.5));
+      previousPointer.copy(currentPointer);
+
+      uniforms.uPointer.value.copy(currentPointer);
+      uniforms.uPointerVelocity.value.copy(pointerVelocity);
+      uniforms.uPointerStrength.value = pointerStrength;
+      uniforms.uTime.value = elapsed;
+      uniforms.uBreath.value = smoothedParams.breath;
+
+      backgroundMaterial.uniforms.uTime.value = elapsed;
+      bloomPass.strength = smoothedParams.bloom;
+
+      // Frame-rate-independent trail decay. During manual orbiting the
+      // shorter afterimage prevents long smears across the screen.
+      const trailPersistence = dragging ? 0.48 : 0.785;
+
+      afterimagePass.uniforms.damp.value =
+        Math.pow(trailPersistence, dt * 60);
+
+      composer.render(dt);
+
+      if (firstFrame) {
+        firstFrame = false;
+        loader.classList.add('finished');
+        setTimeout(() => loader.remove(), 1400);
+      }
+
+      frameCounter++;
+      qualityFrames++;
+
+      if (now - fpsTime >= 0.55) {
+        const observedFPS = frameCounter / (now - fpsTime);
+        fpsLabel.textContent = String(Math.round(observedFPS));
+        frameCounter = 0;
+        fpsTime = now;
+      }
+
+      // Use multiple measurement windows and a cooldown so rendering
+      // quality does not oscillate in response to individual slow frames.
+      if (now - qualityTime >= 2.5) {
+        const averageFPS = qualityFrames / (now - qualityTime);
+
+        qualityFrames = 0;
+        qualityTime = now;
+
+        if (elapsed > 4 && !document.hidden) {
+          slowWindows = averageFPS < 48 ? slowWindows + 1 : 0;
+          fastWindows = averageFPS > 57 ? fastWindows + 1 : 0;
+
+          if (now - lastQualityChange > 6) {
+            if (slowWindows >= 2 && qualityScale > 0.66) {
+              qualityScale = Math.max(0.66, qualityScale - 0.11);
+              updateResolution();
+              slowWindows = 0;
+              fastWindows = 0;
+              lastQualityChange = now;
+            } else if (fastWindows >= 5 && qualityScale < 1) {
+              qualityScale = Math.min(1, qualityScale + 0.055);
+              updateResolution();
+              fastWindows = 0;
+              lastQualityChange = now;
+            }
+          }
+        }
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      const now = performance.now() * 0.001;
+      lastTime = now;
+      fpsTime = now;
+      qualityTime = now;
+      frameCounter = 0;
+      qualityFrames = 0;
+      pointerActive = false;
+    });
+
+    renderer.setAnimationLoop(animate);
+  </script>
+</body>
+</html>

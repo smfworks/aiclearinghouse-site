@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#03050c">
+  <title>CHAOS — An Attractor Observatory</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --accent: #72dfff;
+      --secondary: #8397ff;
+      --text: #edf3ff;
+      --muted: #8792a9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #03050c;
+      color: var(--text);
+      font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    #stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    #stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+      outline: none;
+    }
+
+    #stage canvas:active {
+      cursor: grabbing;
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 47%, transparent 43%, rgba(1, 3, 10, 0.25) 78%, rgba(1, 3, 10, 0.69) 100%),
+        linear-gradient(to top, rgba(2, 4, 11, 0.60), transparent 25%),
+        linear-gradient(to bottom, rgba(2, 4, 11, 0.34), transparent 20%);
+    }
+
+    .ui {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .mono {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    header {
+      position: absolute;
+      top: 35px;
+      left: 42px;
+      right: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .mark {
+      width: 40px;
+      height: 40px;
+      color: var(--accent);
+      filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 35%, transparent));
+    }
+
+    .brand-title {
+      font-size: 15px;
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: 0.33em;
+    }
+
+    .brand-subtitle {
+      margin-top: 6px;
+      font-size: 9px;
+      letter-spacing: 0.20em;
+      color: var(--muted);
+    }
+
+    .telemetry {
+      display: flex;
+      align-items: center;
+      gap: 19px;
+      font-size: 10px;
+      color: #9aa7bf;
+      letter-spacing: 0.10em;
+    }
+
+    .live {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 10px currentColor;
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    .divider {
+      height: 13px;
+      width: 1px;
+      background: rgba(180, 198, 232, 0.18);
+    }
+
+    .metadata {
+      position: absolute;
+      left: 44px;
+      bottom: 43px;
+      max-width: 42vw;
+    }
+
+    .eyebrow {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      color: var(--accent);
+      font-size: 10px;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .name-wrap {
+      position: relative;
+      height: clamp(69px, 7vw, 105px);
+      margin-top: 8px;
+      min-width: 340px;
+    }
+
+    .attractor-name {
+      position: absolute;
+      top: 0;
+      left: -3px;
+      margin: 0;
+      font-weight: 300;
+      font-size: clamp(54px, 6.1vw, 89px);
+      line-height: 1.12;
+      letter-spacing: -0.065em;
+      white-space: nowrap;
+      color: #eef3ff;
+      will-change: transform, opacity;
+    }
+
+    .description {
+      color: #8a97af;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      line-height: 1.6;
+      margin-top: 2px;
+    }
+
+    .sequence {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 22px;
+      width: 245px;
+    }
+
+    .segment {
+      position: relative;
+      flex: 1;
+      height: 2px;
+      background: rgba(179, 197, 230, 0.18);
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .segment-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      will-change: transform;
+    }
+
+    .controls-area {
+      position: absolute;
+      right: 42px;
+      bottom: 42px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 13px;
+    }
+
+    .controls {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 19px;
+      padding: 13px 17px 13px 13px;
+      background: rgba(12, 17, 30, 0.63);
+      border: 1px solid rgba(160, 189, 242, 0.15);
+      border-radius: 19px;
+      box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25),
+                  inset 0 1px rgba(255, 255, 255, 0.025);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      color: inherit;
+      font: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    #pause {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(156, 187, 244, 0.09);
+      color: var(--accent);
+      border: 1px solid rgba(157, 187, 240, 0.13);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    #pause:hover {
+      background: rgba(167, 200, 255, 0.17);
+      transform: scale(1.04);
+    }
+
+    #pause:active {
+      transform: scale(0.95);
+    }
+
+    #pause svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .control-divider {
+      height: 31px;
+      width: 1px;
+      background: rgba(166, 187, 225, 0.13);
+    }
+
+    .speed-control {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 111px;
+    }
+
+    .control-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .control-label {
+      font-size: 9px;
+      color: #91a0b9;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    #speed-value {
+      font-size: 10px;
+      color: #d7e2f6;
+    }
+
+    input[type="range"] {
+      --fill: 42.857%;
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      height: 3px;
+      margin: 3px 0;
+      border-radius: 4px;
+      background: linear-gradient(
+        to right,
+        var(--accent) 0%,
+        var(--accent) var(--fill),
+        rgba(164, 184, 221, 0.19) var(--fill),
+        rgba(164, 184, 221, 0.19) 100%
+      );
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e4efff;
+      box-shadow: 0 0 9px var(--accent);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 10px;
+      height: 10px;
+      border: none;
+      border-radius: 50%;
+      background: #e4efff;
+      box-shadow: 0 0 9px var(--accent);
+    }
+
+    #bloom {
+      background: transparent;
+      padding: 2px 1px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 53px;
+    }
+
+    .bloom-bottom {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--accent);
+      font-size: 10px;
+    }
+
+    .bloom-bars {
+      height: 12px;
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .bloom-bars i {
+      width: 3px;
+      display: block;
+      background: currentColor;
+      border-radius: 1px;
+      transition: opacity 0.2s;
+    }
+
+    .bloom-bars i:nth-child(1) { height: 4px; }
+    .bloom-bars i:nth-child(2) { height: 8px; }
+    .bloom-bars i:nth-child(3) { height: 12px; }
+
+    .hint {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #748099;
+      font-size: 10px;
+      letter-spacing: 0.035em;
+      transition: opacity 1.5s;
+    }
+
+    .hint svg {
+      width: 13px;
+      height: 16px;
+      opacity: 0.8;
+    }
+
+    .hint-sep {
+      color: #3d4961;
+      padding: 0 2px;
+    }
+
+    #loader {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 23px;
+      background: #03050c;
+      color: #9fb8d7;
+      transition: opacity 0.9s ease;
+      pointer-events: none;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+    }
+
+    .loader-orbit {
+      width: 50px;
+      height: 50px;
+      position: relative;
+    }
+
+    .loader-orbit::before,
+    .loader-orbit::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid #75dfff;
+      border-radius: 50%;
+      animation: orbit 2s ease-in-out infinite;
+    }
+
+    .loader-orbit::after {
+      animation-delay: -1s;
+      border-color: #9276ff;
+    }
+
+    @keyframes orbit {
+      0%, 100% { transform: rotate(0deg) scaleY(0.35); }
+      50% { transform: rotate(180deg) scaleY(0.75); }
+    }
+
+    #loader-message {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-align: center;
+      line-height: 1.8;
+      max-width: 80vw;
+    }
+
+    @media (max-width: 760px) {
+      header {
+        top: 23px;
+        left: 22px;
+        right: 22px;
+      }
+
+      .mark {
+        width: 33px;
+        height: 33px;
+      }
+
+      .brand {
+        gap: 10px;
+      }
+
+      .brand-title {
+        font-size: 13px;
+      }
+
+      .brand-subtitle {
+        font-size: 8px;
+      }
+
+      .telemetry {
+        font-size: 9px;
+        gap: 11px;
+      }
+
+      .telemetry .divider,
+      .particle-count {
+        display: none;
+      }
+
+      .metadata {
+        left: 24px;
+        bottom: 127px;
+        max-width: 90vw;
+      }
+
+      .name-wrap {
+        min-width: 0;
+        width: 85vw;
+        height: 65px;
+      }
+
+      .attractor-name {
+        font-size: 55px;
+      }
+
+      .description {
+        font-size: 10px;
+      }
+
+      .sequence {
+        width: 190px;
+        margin-top: 17px;
+      }
+
+      .controls-area {
+        bottom: max(25px, env(safe-area-inset-bottom));
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        align-items: center;
+      }
+
+      .controls {
+        gap: 17px;
+        border-radius: 17px;
+      }
+
+      .speed-control {
+        width: 105px;
+      }
+
+      .hint {
+        display: none;
+      }
+    }
+
+    @media (max-height: 540px) {
+      header {
+        top: 18px;
+      }
+
+      .metadata {
+        bottom: 21px;
+      }
+
+      .controls-area {
+        bottom: 20px;
+        right: 20px;
+        left: auto;
+        transform: none;
+      }
+
+      .name-wrap {
+        height: 52px;
+      }
+
+      .attractor-name {
+        font-size: 45px;
+      }
+
+      .description, .hint {
+        display: none;
+      }
+
+      .sequence {
+        margin-top: 12px;
+      }
+    }
+  </style>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <div id="stage"></div>
+  <div class="vignette"></div>
+
+  <div class="ui">
+    <header>
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <ellipse cx="24" cy="24" rx="21" ry="9" stroke="currentColor" stroke-width="1.1" transform="rotate(36 24 24)"/>
+          <ellipse cx="24" cy="24" rx="21" ry="9" stroke="currentColor" stroke-width="1.1" transform="rotate(-36 24 24)"/>
+          <ellipse cx="24" cy="24" rx="21" ry="9" stroke="currentColor" stroke-width="0.8" opacity="0.5" transform="rotate(90 24 24)"/>
+          <circle cx="24" cy="24" r="2.2" fill="currentColor"/>
+          <circle cx="40.5" cy="13" r="2" fill="currentColor"/>
+        </svg>
+        <div>
+          <div class="brand-title">CHAOS</div>
+          <div class="brand-subtitle mono">ATTRACTOR OBSERVATORY</div>
+        </div>
+      </div>
+
+      <div class="telemetry mono">
+        <span class="particle-count">98,304 PARTICLES</span>
+        <div class="divider"></div>
+        <span class="live">
+          <span class="live-dot"></span>
+          <span id="live-label">LIVE</span>
+        </span>
+      </div>
+    </header>
+
+    <section class="metadata">
+      <div class="eyebrow mono" id="index-label">01 / 05 — STRANGE ATTRACTOR</div>
+      <div class="name-wrap">
+        <h1 class="attractor-name" id="name-a">Lorenz</h1>
+        <div class="attractor-name" id="name-b" style="opacity:0">Aizawa</div>
+      </div>
+      <div class="description mono" id="description">1963 · THE BUTTERFLY EFFECT</div>
+      <div class="sequence" id="sequence" aria-hidden="true"></div>
+    </section>
+
+    <div class="controls-area">
+      <div class="hint" id="hint">
+        <svg viewBox="0 0 16 20" fill="none" aria-hidden="true">
+          <rect x="2" y="1" width="12" height="18" rx="6" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M8 4V8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        Move to attract
+        <span class="hint-sep">·</span>
+        Hold to repel
+        <span class="hint-sep">·</span>
+        Drag to orbit
+        <span class="hint-sep">·</span>
+        Scroll to zoom
+      </div>
+
+      <div class="controls">
+        <button id="pause" aria-label="Pause morphing" title="Pause morphing (Space)">
+          <svg id="pause-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <rect x="4" y="3" width="4" height="14" rx="1"/>
+            <rect x="12" y="3" width="4" height="14" rx="1"/>
+          </svg>
+        </button>
+
+        <div class="control-divider"></div>
+
+        <div class="speed-control">
+          <div class="control-head">
+            <label class="control-label mono" for="speed">Speed</label>
+            <output class="mono" id="speed-value" for="speed">1.00×</output>
+          </div>
+          <input id="speed" type="range" min="0.25" max="2" value="1" step="0.05" aria-label="Simulation speed">
+        </div>
+
+        <div class="control-divider"></div>
+
+        <button id="bloom" title="Cycle bloom intensity (B)" aria-label="Bloom intensity: High">
+          <span class="control-label mono">Bloom</span>
+          <span class="bloom-bottom mono">
+            <span class="bloom-bars" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span id="bloom-value">High</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loader">
+    <div class="loader-orbit"></div>
+    <div id="loader-message" class="mono">INTEGRATING CHAOTIC ORBITS</div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { AfterimagePass } from 'three/addons/postprocessing/AfterimagePass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+    // ------------------------------------------------------------
+    // Configuration
+    // ------------------------------------------------------------
+
+    const COUNT = 98304;
+    const TEX_WIDTH = 1024;
+    const ROWS = COUNT / TEX_WIDTH;
+
+    // Each system owns a continuous 18-second chapter.
+    // The first portion explores the attractor; the final portion
+    // smoothly transports every particle into the next system.
+    const CHAPTER_DURATION = 18;
+    const MORPH_START = 9;
+    const MORPH_DURATION = CHAPTER_DURATION - MORPH_START;
+
+    const $ = id => document.getElementById(id);
+
+    const stage = $('stage');
+    const loader = $('loader');
+    const loaderMessage = $('loader-message');
+
+    const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
+
+    // Quintic smootherstep: zero velocity and acceleration at both
+    // endpoints, preventing visible jolts when a morph starts or ends.
+    function smootherstep(x) {
+      x = clamp(x, 0, 1);
+      return x * x * x * (x * (x * 6 - 15) + 10);
+    }
+
+    // Deterministic procedural random number generator.
+    let randomState = 917263;
+    function random() {
+      randomState = (Math.imul(1664525, randomState) + 1013904223) >>> 0;
+      return randomState / 4294967296;
+    }
+
+    // ------------------------------------------------------------
+    // Five classic continuous-time strange attractors.
+    //
+    // State derivatives are evaluated using fourth-order Runge-Kutta.
+    // Each trajectory is computed once, normalized and packed into a
+    // floating-point texture. The GPU subsequently performs all
+    // particle animation, interpolation, coloring and interaction.
+    // ------------------------------------------------------------
+
+    const systems = [
+      {
+        name: 'Lorenz',
+        description: '1963 · THE BUTTERFLY EFFECT',
+        accent: '#72dfff',
+        palette: ['#103ca9', '#168dff', '#70f7ff'],
+        initial: [0.1, 0, 0],
+        dt: 0.0035,
+        settle: 10000,
+        radius: 2.43,
+        flowRate: 78,
+        derivative(x, y, z, out) {
+          out[0] = 10 * (y - x);
+          out[1] = x * (28 - z) - y;
+          out[2] = x * y - (8 / 3) * z;
+        },
+        orient(x, y, z, out) {
+          out[0] = x;
+          out[1] = z;
+          out[2] = -y * 0.8;
+        }
+      },
+      {
+        name: 'Aizawa',
+        description: 'TOROIDAL FLOW · BROKEN SYMMETRY',
+        accent: '#ffb172',
+        palette: ['#a02548', '#ff6525', '#ffe698'],
+        initial: [0.1, 0, 0],
+        dt: 0.013,
+        settle: 6000,
+        radius: 2.36,
+        flowRate: 44,
+        derivative(x, y, z, out) {
+          const a = 0.95;
+          const b = 0.7;
+          const c = 0.6;
+          const d = 3.5;
+          const e = 0.25;
+          const f = 0.1;
+
+          out[0] = (z - b) * x - d * y;
+          out[1] = d * x + (z - b) * y;
+          out[2] = c + a * z - z * z * z / 3
+                 - (x * x + y * y) * (1 + e * z)
+                 + f * z * x * x * x;
+        },
+        orient(x, y, z, out) {
+          out[0] = x;
+          out[1] = z * 0.96;
+          out[2] = -y;
+        }
+      },
+      {
+        name: 'Thomas',
+        description: 'CYCLIC SYMMETRY · SINUSOIDAL FLOW',
+        accent: '#c39aff',
+        palette: ['#3a16b6', '#9b3aff', '#f4a8ff'],
+        initial: [0.1, 0, -0.1],
+        dt: 0.034,
+        settle: 8500,
+        radius: 2.39,
+        flowRate: 43,
+        derivative(x, y, z, out) {
+          const b = 0.19;
+          out[0] = Math.sin(y) - b * x;
+          out[1] = Math.sin(z) - b * y;
+          out[2] = Math.sin(x) - b * z;
+        },
+        orient(x, y, z, out) {
+          // A diagonal view reveals the system's cyclic symmetry.
+          out[0] = (x - z) * 0.70710678;
+          out[1] = (x + 2 * y + z) * 0.40824829;
+          out[2] = (x - y + z) * 0.57735027;
+        }
+      },
+      {
+        name: 'Halvorsen',
+        description: 'CYCLIC CHAOS · THREE FOLDED WINGS',
+        accent: '#ff83be',
+        palette: ['#751781', '#f32b91', '#ffd2a0'],
+        initial: [-5, 0, 0],
+        dt: 0.0035,
+        settle: 12000,
+        radius: 2.48,
+        flowRate: 58,
+        derivative(x, y, z, out) {
+          const a = 1.4;
+          out[0] = -a * x - 4 * y - 4 * z - y * y;
+          out[1] = -a * y - 4 * z - 4 * x - z * z;
+          out[2] = -a * z - 4 * x - 4 * y - x * x;
+        },
+        orient(x, y, z, out) {
+          out[0] = (x - y) * 0.70710678;
+          out[1] = (x + y - 2 * z) * 0.40824829;
+          out[2] = (x + y + z) * 0.57735027;
+        }
+      },
+      {
+        name: 'Rössler',
+        description: '1976 · THE SPIRAL OF CHAOS',
+        accent: '#67f4df',
+        palette: ['#0c4caa', '#12ccda', '#aaffde'],
+        initial: [0.1, 0, 0],
+        dt: 0.012,
+        settle: 11000,
+        radius: 2.37,
+        flowRate: 55,
+        derivative(x, y, z, out) {
+          out[0] = -y - z;
+          out[1] = x + 0.2 * y;
+          out[2] = 0.2 + z * (x - 5.7);
+        },
+        orient(x, y, z, out) {
+          out[0] = x;
+          out[1] = y * 0.86 + z * 0.32;
+          out[2] = z * 0.69 - y * 0.42;
+        }
+      }
+    ];
+
+    for (const system of systems) {
+      system.colors = system.palette.map(hex => new THREE.Color(hex));
+      system.uiColor = new THREE.Color(system.accent);
+    }
+
+    // ------------------------------------------------------------
+    // Numerical integration.
+    // No per-step allocations are required in this inner loop.
+    // ------------------------------------------------------------
+
+    function generateTrajectory(system, destination, systemIndex) {
+      const k1 = new Float64Array(3);
+      const k2 = new Float64Array(3);
+      const k3 = new Float64Array(3);
+      const k4 = new Float64Array(3);
+      const oriented = new Float64Array(3);
+
+      let [x, y, z] = system.initial;
+
+      const dt = system.dt;
+      const half = dt * 0.5;
+      const sixth = dt / 6;
+      const f = system.derivative;
+
+      function step() {
+        f(x, y, z, k1);
+
+        f(
+          x + half * k1[0],
+          y + half * k1[1],
+          z + half * k1[2],
+          k2
+        );
+
+        f(
+          x + half * k2[0],
+          y + half * k2[1],
+          z + half * k2[2],
+          k3
+        );
+
+        f(
+          x + dt * k3[0],
+          y + dt * k3[1],
+          z + dt * k3[2],
+          k4
+        );
+
+        x += sixth * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
+        y += sixth * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+        z += sixth * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);
+      }
+
+      // Discard transient behavior before recording the attractor.
+      for (let i = 0; i < system.settle; i++) step();
+
+      const base = systemIndex * COUNT * 4;
+
+      let cx = 0;
+      let cy = 0;
+      let cz = 0;
+      let speedSum = 0;
+
+      for (let i = 0; i < COUNT; i++) {
+        step();
+
+        if (!Number.isFinite(x + y + z)) {
+          throw new Error(`Numerical integration failed: ${system.name}`);
+        }
+
+        system.orient(x, y, z, oriented);
+
+        const offset = base + i * 4;
+        const px = oriented[0];
+        const py = oriented[1];
+        const pz = oriented[2];
+
+        const speed = Math.sqrt(
+          k1[0] * k1[0] +
+          k1[1] * k1[1] +
+          k1[2] * k1[2]
+        );
+
+        destination[offset]     = px;
+        destination[offset + 1] = py;
+        destination[offset + 2] = pz;
+        destination[offset + 3] = speed;
+
+        cx += px;
+        cy += py;
+        cz += pz;
+        speedSum += speed;
+      }
+
+      cx /= COUNT;
+      cy /= COUNT;
+      cz /= COUNT;
+
+      let radiusSquared = 0;
+
+      for (let i = 0; i < COUNT; i++) {
+        const offset = base + i * 4;
+        const dx = destination[offset] - cx;
+        const dy = destination[offset + 1] - cy;
+        const dz = destination[offset + 2] - cz;
+
+        radiusSquared += dx * dx + dy * dy + dz * dz;
+      }
+
+      const scale = system.radius / Math.sqrt(radiusSquared / COUNT);
+      const averageSpeed = speedSum / COUNT;
+
+      // Normalize the systems to comparable RMS radii. This keeps
+      // morphs centered while preserving each attractor's geometry.
+      for (let i = 0; i < COUNT; i++) {
+        const offset = base + i * 4;
+
+        destination[offset] =
+          (destination[offset] - cx) * scale;
+
+        destination[offset + 1] =
+          (destination[offset + 1] - cy) * scale;
+
+        destination[offset + 2] =
+          (destination[offset + 2] - cz) * scale;
+
+        // Velocity magnitude is stored in the texture's alpha channel.
+        const relativeSpeed = destination[offset + 3] / averageSpeed;
+        destination[offset + 3] =
+          relativeSpeed / (relativeSpeed + 0.87);
+      }
+    }
+
+    // ------------------------------------------------------------
+    // Renderer and postprocessing
+    // ------------------------------------------------------------
+
+    async function initialize() {
+      const renderer = new THREE.WebGLRenderer({
+        antialias: false,
+        alpha: false,
+        powerPreference: 'high-performance',
+        stencil: false,
+        preserveDrawingBuffer: false
+      });
+
+      renderer.setClearColor(0x02040a, 1);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.13;
+
+      stage.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x02040a);
+
+      const camera = new THREE.PerspectiveCamera(
+        47,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        150
+      );
+
+      function preferredCameraDistance() {
+        const aspect = window.innerWidth / window.innerHeight;
+        return 10.9 * Math.max(1, 0.87 / aspect);
+      }
+
+      const initialDistance = preferredCameraDistance();
+
+      camera.position.set(
+        0.18 * initialDistance,
+        0.105 * initialDistance,
+        initialDistance
+      );
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.055;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 0.31;
+      controls.rotateSpeed = 0.55;
+      controls.zoomSpeed = 0.8;
+      controls.panSpeed = 0.55;
+      controls.enablePan = true;
+      controls.minDistance = 3.1;
+      controls.maxDistance = 36;
+      controls.target.set(0, 0, 0);
+      controls.update();
+
+      const composer = new EffectComposer(renderer);
+
+      const renderPass = new RenderPass(scene, camera);
+
+      // AfterimagePass retains fading fragments from previous frames.
+      // It runs before bloom so the trails themselves glow naturally.
+      const afterimagePass = new AfterimagePass(0.91);
+
+      const bloomPass = new UnrealBloomPass(
+        new THREE.Vector2(window.innerWidth, window.innerHeight),
+        1.55,  // strength
+        0.72,  // radius
+        0.17   // luminance threshold
+      );
+
+      const outputPass = new OutputPass();
+
+      composer.addPass(renderPass);
+      composer.addPass(afterimagePass);
+      composer.addPass(bloomPass);
+      composer.addPass(outputPass);
+
+      // ----------------------------------------------------------
+      // Generate and upload the five attractor trajectories.
+      // ----------------------------------------------------------
+
+      const trajectoryData = new Float32Array(
+        COUNT * systems.length * 4
+      );
+
+      for (let i = 0; i < systems.length; i++) {
+        loaderMessage.textContent =
+          `INTEGRATING ${systems[i].name.toUpperCase()} · ${i + 1} / ${systems.length}`;
+
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        generateTrajectory(systems[i], trajectoryData, i);
+      }
+
+      loaderMessage.textContent = 'INITIALIZING PARTICLE FIELD';
+
+      await new Promise(resolve => requestAnimationFrame(resolve));
+
+      const trajectoryTexture = new THREE.DataTexture(
+        trajectoryData,
+        TEX_WIDTH,
+        ROWS * systems.length,
+        THREE.RGBAFormat,
+        THREE.FloatType
+      );
+
+      trajectoryTexture.minFilter = THREE.NearestFilter;
+      trajectoryTexture.magFilter = THREE.NearestFilter;
+      trajectoryTexture.generateMipmaps = false;
+      trajectoryTexture.needsUpdate = true;
+
+      // ----------------------------------------------------------
+      // GPU particle system
+      //
+      // A persistent particle index selects a position along each
+      // trajectory. Time advances that index continuously.
+      //
+      // During a transition, two trajectories are sampled and mixed
+      // using a quintic easing curve. The destination becomes the
+      // source of the next chapter without changing its sample phase.
+      //
+      // Particle positions are never reset or randomly respawned.
+      // Only a handful of uniforms change per rendered frame.
+      // ----------------------------------------------------------
+
+      const geometry = new THREE.BufferGeometry();
+
+      // Static attributes. Geometry positions are generated in GLSL.
+      const positions = new Float32Array(COUNT * 3);
+      const seeds = new Float32Array(COUNT * 3);
+
+      for (let i = 0; i < COUNT; i++) {
+        seeds[i * 3]     = random();
+        seeds[i * 3 + 1] = random();
+        seeds[i * 3 + 2] = random();
+      }
+
+      geometry.setAttribute(
+        'position',
+        new THREE.BufferAttribute(positions, 3)
+      );
+
+      geometry.setAttribute(
+        'aSeed',
+        new THREE.BufferAttribute(seeds, 3)
+      );
+
+      const uniforms = {
+        uData:       { value: trajectoryTexture },
+        uSource:     { value: 0 },
+        uTarget:     { value: 1 },
+        uFlowA:      { value: 0 },
+        uFlowB:      { value: 0 },
+        uMorph:      { value: 0 },
+        uTime:       { value: 0 },
+        uPixelRatio: { value: 1 },
+        uHeight:     { value: window.innerHeight },
+
+        uLow:        { value: systems[0].colors[0].clone() },
+        uMid:        { value: systems[0].colors[1].clone() },
+        uHigh:       { value: systems[0].colors[2].clone() },
+
+        uPointer:    { value: new THREE.Vector2(0, 0) },
+        uPointerStrength: { value: 0 },
+        uPointerMode:     { value: 1 },
+        uAspect:     { value: camera.aspect },
+        uParameter:  { value: new THREE.Vector2(0, 0) }
+      };
+
+      const particleMaterial = new THREE.ShaderMaterial({
+        uniforms,
+        glslVersion: THREE.GLSL3,
+        transparent: true,
+        depthWrite: false,
+        depthTest: false,
+        blending: THREE.AdditiveBlending,
+
+        vertexShader: `
+          precision highp float;
+          precision highp int;
+
+          in vec3 aSeed;
+
+          uniform highp sampler2D uData;
+          uniform int uSource;
+          uniform int uTarget;
+
+          uniform float uFlowA;
+          uniform float uFlowB;
+          uniform float uMorph;
+          uniform float uTime;
+          uniform float uPixelRatio;
+          uniform float uHeight;
+
+          uniform vec3 uLow;
+          uniform vec3 uMid;
+          uniform vec3 uHigh;
+
+          uniform vec2 uPointer;
+          uniform float uPointerStrength;
+          uniform float uPointerMode;
+          uniform float uAspect;
+          uniform vec2 uParameter;
+
+          out vec3 vColor;
+          out float vAlpha;
+
+          const int COUNT = ${COUNT};
+          const int WIDTH = ${TEX_WIDTH};
+          const int ROWS = ${ROWS};
+
+          // Integer texel fetches avoid precision loss and do not
+          // require floating-point linear texture filtering.
+          vec4 readOrbit(int systemId, int index) {
+            int wrapped = index % COUNT;
+
+            int x = wrapped % WIDTH;
+            int y = wrapped / WIDTH + systemId * ROWS;
+
+            return texelFetch(uData, ivec2(x, y), 0);
+          }
+
+          vec4 sampleOrbit(int systemId, float sampleIndex) {
+            int index = int(floor(sampleIndex));
+            float f = fract(sampleIndex);
+
+            vec4 a = readOrbit(systemId, index);
+            vec4 b = readOrbit(systemId, index + 1);
+
+            // A chaotic trajectory is not generally periodic.
+            // Avoid drawing a long line across its wrap boundary.
+            if ((index % COUNT) == COUNT - 1) {
+              return f < 0.5 ? a : b;
+            }
+
+            return mix(a, b, f);
+          }
+
+          // A short, bounded perturbation of each attractor's
+          // parameter-dependent vector field. Pointer interaction
+          // changes the local flow without destabilizing integration.
+          vec3 parameterResponse(
+            int systemId,
+            vec3 p,
+            vec2 delta
+          ) {
+            float a = delta.x;
+            float b = delta.y;
+
+            if (systemId == 0) {
+              // Lorenz: perturb rho and sigma.
+              return vec3(
+                (p.z - p.x) * b * 0.13,
+                p.x * a * 0.19,
+                -p.x * a * 0.14
+              );
+            }
+
+            if (systemId == 1) {
+              // Aizawa: perturb rotation and vertical growth.
+              return vec3(
+                p.z * a * 0.21,
+                p.y * b * 0.19,
+                -p.x * a * 0.21
+              );
+            }
+
+            if (systemId == 2) {
+              // Thomas: vary damping and cyclic sine coupling.
+              return
+                -p * a * 0.13 +
+                sin(p.yzx * 1.4) * b * 0.22;
+            }
+
+            if (systemId == 3) {
+              // Halvorsen: damping and cyclic interaction.
+              return
+                -p * a * 0.14 -
+                p.yzx * b * 0.14;
+            }
+
+            // Rössler: vary spiral expansion and z feedback.
+            return vec3(
+              -p.z * b * 0.13,
+              p.y * a * 0.17,
+              -p.z * a * 0.20
+            );
+          }
+
+          void main() {
+            float id = float(gl_VertexID);
+
+            // Fractional per-particle phase offsets preserve the
+            // density of the sampled orbit while breaking uniformity.
+            float phase = id + aSeed.x * 0.94;
+
+            vec4 stateA = sampleOrbit(
+              uSource,
+              phase + uFlowA
+            );
+
+            vec4 stateB = sampleOrbit(
+              uTarget,
+              phase + uFlowB
+            );
+
+            float m = uMorph;
+
+            vec3 p = mix(stateA.xyz, stateB.xyz, m);
+            float velocity = mix(stateA.w, stateB.w, m);
+
+            // Linear interpolation between unrelated point clouds
+            // tends to collapse their radius halfway through.
+            // Energy compensation preserves visual scale.
+            float compensation = inversesqrt(
+              (1.0 - m) * (1.0 - m) + m * m
+            );
+
+            p *= mix(1.0, compensation, 0.77);
+
+            float bridge = 4.0 * m * (1.0 - m);
+
+            // A gentle divergence-free-looking twist bends the
+            // transport paths into ribbons instead of straight lines.
+            // It vanishes exactly at both transition endpoints.
+            float twist = bridge * (
+              0.34 * sin(p.y * 0.85 + uTime * 0.28) +
+              0.17 * cos(p.x * 0.72 - uTime * 0.19)
+            );
+
+            float c = cos(twist);
+            float s = sin(twist);
+
+            p.xz = mat2(c, -s, s, c) * p.xz;
+
+            p += bridge * 0.11 * vec3(
+              sin(p.y * 1.8 + uTime * 0.42),
+              cos(p.z * 1.5 - uTime * 0.36),
+              sin(p.x * 1.6 + uTime * 0.31)
+            );
+
+            // Fine-scale, coherent breathing keeps the structure
+            // alive without obscuring its mathematical form.
+            vec3 fineFlow = vec3(
+              sin(p.y * 2.0 + uTime * 0.56),
+              sin(p.z * 2.1 - uTime * 0.49),
+              cos(p.x * 2.2 + uTime * 0.44)
+            );
+
+            p += fineFlow * 0.018;
+
+            // Give the ideal mathematical orbit a tiny physical
+            // thickness, with sparse particles forming a soft halo.
+            float halo = pow(aSeed.z, 9.0);
+
+            vec3 grain = vec3(
+              aSeed.x - 0.5,
+              aSeed.y - 0.5,
+              fract(aSeed.x * 43.71 + aSeed.z * 9.53) - 0.5
+            );
+
+            p += grain * (0.021 + halo * 0.19);
+
+            vec3 responseA = parameterResponse(
+              uSource, stateA.xyz, uParameter
+            );
+
+            vec3 responseB = parameterResponse(
+              uTarget, stateB.xyz, uParameter
+            );
+
+            p += mix(responseA, responseB, m) *
+                 uPointerStrength;
+
+            vec4 viewPosition = modelViewMatrix * vec4(p, 1.0);
+
+            // Pointer attraction is evaluated in projected space.
+            // The force therefore follows the cursor even as the
+            // camera rotates, pans or changes its zoom.
+            vec4 clip = projectionMatrix * viewPosition;
+            vec2 ndc = clip.xy / max(clip.w, 0.001);
+
+            vec2 pointerDelta = uPointer - ndc;
+            vec2 aspectDelta = pointerDelta * vec2(uAspect, 1.0);
+
+            float distanceToPointer = length(aspectDelta);
+
+            float force = exp(
+              -distanceToPointer * distanceToPointer * 10.5
+            ) * uPointerStrength;
+
+            vec2 viewDelta = pointerDelta * vec2(
+              1.0 / projectionMatrix[0][0],
+              1.0 / projectionMatrix[1][1]
+            ) * (-viewPosition.z);
+
+            float direction = uPointerMode;
+
+            viewPosition.xy += viewDelta *
+              force * direction * 0.62;
+
+            // Tangential motion gives the interaction a fluid swirl.
+            viewPosition.xy +=
+              vec2(-viewDelta.y, viewDelta.x) *
+              force * 0.19;
+
+            viewPosition.z += force * direction *
+              (0.16 + aSeed.z * 0.18);
+
+            gl_Position = projectionMatrix * viewPosition;
+
+            float depth = max(1.5, -viewPosition.z);
+
+            float perspectiveSize = clamp(
+              10.8 / depth,
+              0.48,
+              2.75
+            );
+
+            float sizeVariation =
+              0.79 + aSeed.y * 0.48 + halo * 0.5;
+
+            float displayScale = clamp(
+              uHeight / 900.0,
+              0.75,
+              1.32
+            );
+
+            gl_PointSize = clamp(
+              2.18 * uPixelRatio *
+              displayScale *
+              perspectiveSize *
+              sizeVariation *
+              (1.0 + force * 0.48),
+              1.0,
+              9.5
+            );
+
+            // Velocity-dependent color ramp, smoothly blended
+            // between the palettes of both attractors on the CPU.
+            float colorT = clamp(
+              (velocity - 0.13) * 1.42 +
+              (aSeed.y - 0.5) * 0.13,
+              0.0,
+              1.0
+            );
+
+            vec3 color = mix(
+              uLow,
+              uMid,
+              smoothstep(0.0, 0.62, colorT)
+            );
+
+            color = mix(
+              color,
+              uHigh,
+              smoothstep(0.42, 1.0, colorT)
+            );
+
+            // Traveling light packets reveal direction and motion.
+            float packet =
+              0.5 + 0.5 * sin(
+                id * 0.014 +
+                aSeed.x * 0.15 -
+                uTime * 1.85
+              );
+
+            float glint = pow(packet, 8.0);
+
+            float breathing =
+              0.90 + 0.10 * sin(
+                uTime * 1.4 + aSeed.z * 6.2831853
+              );
+
+            float luminosity =
+              (0.43 + 0.57 * colorT) *
+              (0.72 + 0.52 * aSeed.x) *
+              (0.88 + glint * 1.55) *
+              breathing;
+
+            color = mix(
+              color,
+              uHigh * 1.32,
+              force * 0.48
+            );
+
+            vColor = color *
+              luminosity *
+              (1.0 + force * 0.83);
+
+            vAlpha = (0.77 + aSeed.y * 0.23) *
+                     (1.0 - halo * 0.37);
+
+            // Keep near-camera particles from flooding the screen.
+            vAlpha *= smoothstep(0.4, 3.0, depth);
+          }
+        `,
+
+        fragmentShader: `
+          precision highp float;
+
+          in vec3 vColor;
+          in float vAlpha;
+
+          out vec4 fragColor;
+
+          void main() {
+            vec2 uv = gl_PointCoord * 2.0 - 1.0;
+            float r2 = dot(uv, uv);
+
+            if (r2 > 1.0) discard;
+
+            // Soft circular light with a small, luminous core.
+            float core = exp(-4.1 * r2);
+            float halo = exp(-1.8 * r2) * 0.17;
+            float falloff = 1.0 - smoothstep(0.72, 1.0, r2);
+
+            float opacity = (core + halo) * falloff * vAlpha;
+
+            fragColor = vec4(vColor * 0.82, opacity);
+          }
+        `
+      });
+
+      const particles = new THREE.Points(
+        geometry,
+        particleMaterial
+      );
+
+      // Positions exist on the GPU, so the CPU-side zero-filled
+      // geometry must not participate in frustum culling.
+      particles.frustumCulled = false;
+      particles.renderOrder = 1;
+      scene.add(particles);
+
+      // ----------------------------------------------------------
+      // Procedural starfield
+      // ----------------------------------------------------------
+
+      const starCount = 2200;
+      const starPositions = new Float32Array(starCount * 3);
+      const starData = new Float32Array(starCount * 3);
+
+      for (let i = 0; i < starCount; i++) {
+        const azimuth = random() * Math.PI * 2;
+        const cosTheta = random() * 2 - 1;
+        const sinTheta = Math.sqrt(1 - cosTheta * cosTheta);
+        const radius = 38 + random() * 47;
+
+        starPositions[i * 3] =
+          Math.cos(azimuth) * sinTheta * radius;
+
+        starPositions[i * 3 + 1] =
+          cosTheta * radius;
+
+        starPositions[i * 3 + 2] =
+          Math.sin(azimuth) * sinTheta * radius;
+
+        starData[i * 3] = random();
+        starData[i * 3 + 1] = random();
+        starData[i * 3 + 2] = random();
+      }
+
+      const starGeometry = new THREE.BufferGeometry();
+
+      starGeometry.setAttribute(
+        'position',
+        new THREE.BufferAttribute(starPositions, 3)
+      );
+
+      starGeometry.setAttribute(
+        'aStar',
+        new THREE.BufferAttribute(starData, 3)
+      );
+
+      const starUniforms = {
+        uTime: { value: 0 },
+        uPixelRatio: { value: 1 }
+      };
+
+      const starMaterial = new THREE.ShaderMaterial({
+        uniforms: starUniforms,
+        transparent: true,
+        depthWrite: false,
+        depthTest: false,
+        blending: THREE.AdditiveBlending,
+
+        vertexShader: `
+          attribute vec3 aStar;
+
+          uniform float uTime;
+          uniform float uPixelRatio;
+
+          varying float vBrightness;
+          varying vec3 vColor;
+
+          void main() {
+            vec4 viewPosition =
+              modelViewMatrix * vec4(position, 1.0);
+
+            gl_Position = projectionMatrix * viewPosition;
+
+            float sparkle =
+              0.76 + 0.24 * sin(
+                uTime * (0.2 + aStar.x * 0.4) +
+                aStar.y * 40.0
+              );
+
+            vBrightness =
+              (0.035 + pow(aStar.z, 4.0) * 0.24) *
+              sparkle;
+
+            vColor = mix(
+              vec3(0.31, 0.43, 0.79),
+              vec3(0.74, 0.83, 1.0),
+              aStar.x
+            );
+
+            gl_PointSize = max(
+              1.0,
+              uPixelRatio * (0.75 + aStar.z * 1.25)
+            );
+          }
+        `,
+
+        fragmentShader: `
+          varying float vBrightness;
+          varying vec3 vColor;
+
+          void main() {
+            vec2 p = gl_PointCoord - 0.5;
+            float r = length(p);
+
+            if (r > 0.5) discard;
+
+            float glow = 1.0 - smoothstep(0.05, 0.5, r);
+
+            gl_FragColor = vec4(vColor, glow * vBrightness);
+          }
+        `
+      });
+
+      const stars = new THREE.Points(starGeometry, starMaterial);
+      stars.frustumCulled = false;
+      stars.renderOrder = 0;
+      scene.add(stars);
+
+      // ----------------------------------------------------------
+      // Interaction
+      // ----------------------------------------------------------
+
+      const pointerTarget = new THREE.Vector2(0, 0);
+      const parameterTarget = new THREE.Vector2(0, 0);
+
+      let pointerActive = false;
+      let pointerDown = false;
+      let lastPointerTime = -100;
+      let orbiting = false;
+      let lastOrbitEnd = -100;
+
+      const canvas = renderer.domElement;
+
+      function updatePointer(event) {
+        const rect = canvas.getBoundingClientRect();
+
+        pointerTarget.set(
+          ((event.clientX - rect.left) / rect.width) * 2 - 1,
+          -((event.clientY - rect.top) / rect.height) * 2 + 1
+        );
+
+        pointerActive = true;
+        lastPointerTime = performance.now() * 0.001;
+      }
+
+      canvas.addEventListener('pointermove', updatePointer);
+
+      canvas.addEventListener('pointerdown', event => {
+        updatePointer(event);
+        pointerDown = true;
+      });
+
+      window.addEventListener('pointerup', event => {
+        pointerDown = false;
+
+        if (event.pointerType === 'touch') {
+          pointerActive = false;
+        }
+      });
+
+      canvas.addEventListener('pointerleave', () => {
+        if (!pointerDown) pointerActive = false;
+      });
+
+      canvas.addEventListener('pointercancel', () => {
+        pointerDown = false;
+        pointerActive = false;
+      });
+
+      window.addEventListener('blur', () => {
+        pointerActive = false;
+        pointerDown = false;
+      });
+
+      controls.addEventListener('start', () => {
+        orbiting = true;
+        controls.autoRotate = false;
+      });
+
+      controls.addEventListener('end', () => {
+        orbiting = false;
+        lastOrbitEnd = performance.now() * 0.001;
+      });
+
+      canvas.addEventListener('dblclick', () => {
+        controls.target.set(0, 0, 0);
+
+        const distance = preferredCameraDistance();
+        camera.position.set(
+          0.18 * distance,
+          0.105 * distance,
+          distance
+        );
+
+        controls.update();
+      });
+
+      // ----------------------------------------------------------
+      // Controls
+      // ----------------------------------------------------------
+
+      let morphPaused = false;
+      let speedTarget = 1;
+      let speedCurrent = 1;
+
+      const speedInput = $('speed');
+      const speedValue = $('speed-value');
+
+      speedInput.addEventListener('input', () => {
+        speedTarget = Number(speedInput.value);
+
+        const percent =
+          (speedTarget - Number(speedInput.min)) /
+          (Number(speedInput.max) - Number(speedInput.min)) * 100;
+
+        speedInput.style.setProperty('--fill', percent + '%');
+        speedValue.textContent = speedTarget.toFixed(2) + '×';
+      });
+
+      function togglePause() {
+        morphPaused = !morphPaused;
+
+        const pauseButton = $('pause');
+
+        $('pause-icon').innerHTML = morphPaused
+          ? '<path d="M5 3L17 10L5 17Z"/>'
+          : '<rect x="4" y="3" width="4" height="14" rx="1"/><rect x="12" y="3" width="4" height="14" rx="1"/>';
+
+        pauseButton.setAttribute(
+          'aria-label',
+          morphPaused ? 'Resume morphing' : 'Pause morphing'
+        );
+
+        pauseButton.title = morphPaused
+          ? 'Resume morphing (Space)'
+          : 'Pause morphing (Space)';
+
+        $('live-label').textContent = morphPaused ? 'HOLD' : 'LIVE';
+      }
+
+      $('pause').addEventListener('click', togglePause);
+
+      const bloomModes = [
+        { name: 'Off',  strength: 0 },
+        { name: 'Low',  strength: 0.72 },
+        { name: 'Med',  strength: 1.12 },
+        { name: 'High', strength: 1.55 }
+      ];
+
+      let bloomIndex = 3;
+      let bloomTarget = bloomModes[bloomIndex].strength;
+
+      function cycleBloom() {
+        bloomIndex = (bloomIndex + 1) % bloomModes.length;
+
+        const mode = bloomModes[bloomIndex];
+        bloomTarget = mode.strength;
+
+        $('bloom-value').textContent = mode.name;
+
+        $('bloom').setAttribute(
+          'aria-label',
+          'Bloom intensity: ' + mode.name
+        );
+
+        document.querySelectorAll('.bloom-bars i').forEach((bar, i) => {
+          bar.style.opacity = i < bloomIndex ? '1' : '0.19';
+        });
+
+        if (bloomTarget > 0) {
+          bloomPass.enabled = true;
+        }
+      }
+
+      $('bloom').addEventListener('click', cycleBloom);
+
+      window.addEventListener('keydown', event => {
+        if (
+          event.target instanceof HTMLInputElement ||
+          event.target instanceof HTMLButtonElement
+        ) return;
+
+        if (event.code === 'Space') {
+          event.preventDefault();
+          togglePause();
+        }
+
+        if (event.key.toLowerCase() === 'b') {
+          cycleBloom();
+        }
+      });
+
+      // ----------------------------------------------------------
+      // Metadata and morph progress
+      // ----------------------------------------------------------
+
+      const sequenceFills = [];
+
+      for (let i = 0; i < systems.length; i++) {
+        const segment = document.createElement('div');
+        const fill = document.createElement('div');
+
+        segment.className = 'segment';
+        fill.className = 'segment-fill';
+
+        segment.appendChild(fill);
+        $('sequence').appendChild(segment);
+
+        sequenceFills.push(fill);
+      }
+
+      const uiColor = new THREE.Color();
+      const rootStyle = document.documentElement.style;
+
+      let previousSource = -1;
+      let previousLabel = -1;
+      let previousAccent = '';
+
+      function updateMetadata(source, target, morph, progress) {
+        const a = systems[source];
+        const b = systems[target];
+
+        if (previousSource !== source) {
+          $('name-a').textContent = a.name;
+          $('name-b').textContent = b.name;
+          previousSource = source;
+        }
+
+        // Crossfade typography around the center of the morph.
+        const textBlend = smootherstep((morph - 0.28) / 0.44);
+
+        $('name-a').style.opacity = 1 - textBlend;
+        $('name-a').style.transform =
+          `translateY(${-12 * textBlend}px)`;
+
+        $('name-b').style.opacity = textBlend;
+        $('name-b').style.transform =
+          `translateY(${12 * (1 - textBlend)}px)`;
+
+        const labelIndex = morph < 0.5 ? source : target;
+
+        if (previousLabel !== labelIndex) {
+          $('index-label').textContent =
+            String(labelIndex + 1).padStart(2, '0') +
+            ' / 05 — STRANGE ATTRACTOR';
+
+          $('description').textContent =
+            systems[labelIndex].description;
+
+          previousLabel = labelIndex;
+        }
+
+        $('description').style.opacity =
+          1 - Math.sin(textBlend * Math.PI) * 0.93;
+
+        uiColor.lerpColors(a.uiColor, b.uiColor, morph);
+
+        const accent = '#' + uiColor.getHexString();
+
+        if (accent !== previousAccent) {
+          rootStyle.setProperty('--accent', accent);
+          previousAccent = accent;
+        }
+
+        for (let i = 0; i < sequenceFills.length; i++) {
+          const fraction =
+            i < source ? 1 :
+            i === source ? progress : 0;
+
+          sequenceFills[i].style.transform =
+            `scaleX(${fraction})`;
+        }
+      }
+
+      // ----------------------------------------------------------
+      // Responsive resolution and performance management
+      //
+      // Particle count stays constant. On slower GPUs only the
+      // postprocessing/render resolution is reduced, saving fill
+      // rate while retaining all 98,304 simulated particles.
+      // ----------------------------------------------------------
+
+      const deviceLimit = Math.min(
+        window.devicePixelRatio || 1,
+        window.innerWidth < 760 ? 1.65 : 1.5
+      );
+
+      let quality = 1;
+      let effectivePixelRatio = 1;
+
+      let lastAspect = camera.aspect;
+
+      function resize(adjustDistance = true) {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        const aspect = width / height;
+
+        if (adjustDistance) {
+          const previousFactor = Math.max(1, 0.87 / lastAspect);
+          const nextFactor = Math.max(1, 0.87 / aspect);
+
+          camera.position.sub(controls.target)
+            .multiplyScalar(nextFactor / previousFactor)
+            .add(controls.target);
+        }
+
+        lastAspect = aspect;
+
+        camera.aspect = aspect;
+        camera.updateProjectionMatrix();
+
+        // Limit total rendered pixels on very large displays.
+        const pixelBudget = Math.sqrt(3200000 / (width * height));
+
+        effectivePixelRatio =
+          Math.min(deviceLimit, pixelBudget) * quality;
+
+        effectivePixelRatio = Math.max(0.55, effectivePixelRatio);
+
+        renderer.setPixelRatio(effectivePixelRatio);
+        renderer.setSize(width, height);
+
+        composer.setPixelRatio(effectivePixelRatio);
+        composer.setSize(width, height);
+
+        uniforms.uPixelRatio.value = effectivePixelRatio;
+        uniforms.uHeight.value = height;
+        uniforms.uAspect.value = aspect;
+
+        starUniforms.uPixelRatio.value = effectivePixelRatio;
+      }
+
+      resize(false);
+
+      let resizeTimer;
+
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => resize(true), 100);
+      });
+
+      // ----------------------------------------------------------
+      // Main animation loop
+      // ----------------------------------------------------------
+
+      let lastTime = performance.now() * 0.001;
+      let morphTime = 0;
+      let flowTime = 0;
+      let visualTime = 0;
+
+      let frameAccumulator = 0;
+      let frameSamples = 0;
+      let performanceCooldown = 4;
+      let firstFrame = true;
+
+      document.addEventListener('visibilitychange', () => {
+        lastTime = performance.now() * 0.001;
+        frameAccumulator = 0;
+        frameSamples = 0;
+      });
+
+      function animate(timestamp) {
+        requestAnimationFrame(animate);
+
+        const now = timestamp * 0.001;
+        const rawDelta = Math.max(0.0001, now - lastTime);
+
+        lastTime = now;
+
+        // Clamp large time jumps after tab switches or slow frames.
+        const dt = Math.min(rawDelta, 0.05);
+
+        speedCurrent = THREE.MathUtils.damp(
+          speedCurrent,
+          speedTarget,
+          5.5,
+          dt
+        );
+
+        visualTime += dt;
+        flowTime += dt * speedCurrent;
+
+        // Pausing freezes transport between attractors, not the
+        // underlying flow, orbit controls or mouse interaction.
+        if (!morphPaused) {
+          morphTime += dt * speedCurrent;
+        }
+
+        // --------------------------------------------------------
+        // Continuous attractor switching.
+        //
+        // At the end of a chapter:
+        //   old target == new source
+        //   both use the same global flowTime and sample offset
+        //
+        // Consequently the boundary is position-continuous, while
+        // quintic easing also removes transition velocity jumps.
+        // The final system wraps directly back into Lorenz.
+        // --------------------------------------------------------
+
+        const chapter = Math.floor(morphTime / CHAPTER_DURATION);
+
+        const source = chapter % systems.length;
+        const target = (source + 1) % systems.length;
+
+        const localTime = morphTime - chapter * CHAPTER_DURATION;
+
+        const morph = smootherstep(
+          (localTime - MORPH_START) / MORPH_DURATION
+        );
+
+        const a = systems[source];
+        const b = systems[target];
+
+        uniforms.uSource.value = source;
+        uniforms.uTarget.value = target;
+
+        uniforms.uFlowA.value =
+          (flowTime * a.flowRate) % COUNT;
+
+        uniforms.uFlowB.value =
+          (flowTime * b.flowRate) % COUNT;
+
+        uniforms.uMorph.value = morph;
+        uniforms.uTime.value = flowTime;
+
+        uniforms.uLow.value.lerpColors(
+          a.colors[0], b.colors[0], morph
+        );
+
+        uniforms.uMid.value.lerpColors(
+          a.colors[1], b.colors[1], morph
+        );
+
+        uniforms.uHigh.value.lerpColors(
+          a.colors[2], b.colors[2], morph
+        );
+
+        // A subtle long-period rotation adds another layer of depth
+        // without competing with the user-controlled camera orbit.
+        particles.rotation.x =
+          0.10 * Math.sin(flowTime * 0.103);
+
+        particles.rotation.z =
+          0.075 * Math.sin(flowTime * 0.079 + 1.1);
+
+        particles.rotation.y =
+          0.13 * Math.sin(flowTime * 0.067);
+
+        stars.rotation.y = visualTime * 0.0018;
+        starUniforms.uTime.value = visualTime;
+
+        // Smooth pointer dynamics. Once the cursor is stationary,
+        // the temporary field decays and the original orbit returns.
+        const idleDuration = now - lastPointerTime;
+
+        const pointerEnvelope = pointerDown
+          ? 1
+          : pointerActive
+            ? 1 - smootherstep((idleDuration - 0.9) / 2.2)
+            : 0;
+
+        uniforms.uPointer.value.lerp(
+          pointerTarget,
+          1 - Math.exp(-10 * dt)
+        );
+
+        uniforms.uPointerStrength.value = THREE.MathUtils.damp(
+          uniforms.uPointerStrength.value,
+          pointerEnvelope,
+          pointerEnvelope > 0 ? 5.5 : 2.7,
+          dt
+        );
+
+        uniforms.uPointerMode.value = THREE.MathUtils.damp(
+          uniforms.uPointerMode.value,
+          pointerDown ? -1 : 1,
+          8,
+          dt
+        );
+
+        parameterTarget.set(
+          pointerTarget.x * 0.84 + 0.16,
+          pointerTarget.y * 0.84 + 0.12
+        );
+
+        uniforms.uParameter.value.lerp(
+          parameterTarget,
+          1 - Math.exp(-3.4 * dt)
+        );
+
+        if (!orbiting && now - lastOrbitEnd > 2.5) {
+          controls.autoRotate = true;
+        }
+
+        controls.update(dt);
+
+        // Time-corrected afterimage decay produces approximately
+        // the same trail duration on 30, 60 and 120 Hz displays.
+        afterimagePass.uniforms.damp.value = Math.pow(
+          orbiting ? 0.79 : 0.913,
+          dt * 60
+        );
+
+        bloomPass.strength = THREE.MathUtils.damp(
+          bloomPass.strength,
+          bloomTarget,
+          6.5,
+          dt
+        );
+
+        if (bloomTarget === 0 && bloomPass.strength < 0.008) {
+          bloomPass.enabled = false;
+        }
+
+        updateMetadata(
+          source,
+          target,
+          morph,
+          localTime / CHAPTER_DURATION
+        );
+
+        composer.render(dt);
+
+        if (firstFrame) {
+          firstFrame = false;
+
+          loader.classList.add('hidden');
+
+          setTimeout(() => {
+            loader.remove();
+          }, 1100);
+
+          setTimeout(() => {
+            $('hint').style.opacity = '0.55';
+          }, 11500);
+        }
+
+        // Adaptive resolution uses a long sampling window and a
+        // cooldown to avoid oscillating between quality levels.
+        if (!document.hidden && rawDelta < 0.15) {
+          performanceCooldown -= dt;
+
+          if (performanceCooldown <= 0) {
+            frameAccumulator += rawDelta;
+            frameSamples++;
+
+            if (frameSamples >= 120) {
+              const fps = frameSamples / frameAccumulator;
+              let nextQuality = quality;
+
+              if (fps < 43) {
+                nextQuality = Math.max(0.60, quality - 0.12);
+              } else if (fps < 51) {
+                nextQuality = Math.max(0.60, quality - 0.07);
+              } else if (fps > 58.5 && quality < 1) {
+                nextQuality = Math.min(1, quality + 0.045);
+              }
+
+              if (Math.abs(nextQuality - quality) > 0.001) {
+                quality = nextQuality;
+                resize(false);
+              }
+
+              performanceCooldown = 5;
+              frameAccumulator = 0;
+              frameSamples = 0;
+            }
+          }
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    initialize().catch(error => {
+      console.error(error);
+
+      const orbit = document.querySelector('.loader-orbit');
+      if (orbit) orbit.style.display = 'none';
+
+      loaderMessage.innerHTML =
+        'UNABLE TO INITIALIZE THE PARTICLE FIELD<br>' +
+        '<span style="color:#73839c;letter-spacing:0.05em">' +
+        'Please use a WebGL 2 compatible browser with hardware acceleration enabled.' +
+        '</span>';
+    });
+  </script>
+</body>
+</html>
