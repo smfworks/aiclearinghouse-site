@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <rect width="1100" height="560" fill="#f7f4ef"/>
+  <text x="40" y="46" font-family="Georgia, serif" font-size="24" fill="#1c1917">Four denoising steps against fifty, on the EMTD talking-video set</text>
+  <text x="40" y="74" font-family="Georgia, serif" font-size="15" fill="#44403c">Hummingbird-S2V-14B against its Wan2.2-S2V-14B teacher. From the ROCm post, December 11, 2026.</text>
+  <text x="40" y="140" font-family="Georgia, serif" font-size="16" fill="#1c1917">FID, lower is sharper</text>
+  <rect x="300" y="122" width="168" height="26" fill="#a8a29e"/>
+  <text x="476" y="140" font-family="Georgia, serif" font-size="13" fill="#1c1917">16.78 teacher</text>
+  <rect x="300" y="156" width="181" height="26" fill="#9a3412"/>
+  <text x="489" y="174" font-family="Georgia, serif" font-size="13" fill="#1c1917">18.14 Hummingbird</text>
+  <text x="40" y="240" font-family="Georgia, serif" font-size="16" fill="#1c1917">Sync-C, higher is better lip sync</text>
+  <rect x="300" y="222" width="205" height="26" fill="#a8a29e"/>
+  <text x="513" y="240" font-family="Georgia, serif" font-size="13" fill="#1c1917">6.84 teacher</text>
+  <rect x="300" y="256" width="228" height="26" fill="#9a3412"/>
+  <text x="536" y="274" font-family="Georgia, serif" font-size="13" fill="#1c1917">7.60 Hummingbird</text>
+  <text x="40" y="350" font-family="Georgia, serif" font-size="15" fill="#1c1917">The 4-step model is slightly worse on frame quality and slightly better on lip sync.</text>
+  <text x="40" y="378" font-family="Georgia, serif" font-size="15" fill="#57534e">The same shape holds on the 20 to 40 second clips and on HDTF. It is a trade, not a sweep.</text>
+  <text x="40" y="430" font-family="Georgia, serif" font-size="15" fill="#1c1917">On four MI300X GPUs, each 5-second chunk finishes in under 5 seconds. That is the only hardware number given.</text>
+  <text x="40" y="500" font-family="Georgia, serif" font-size="14" fill="#57534e">Source: ROCm blog, Ge, Isobe, Zhou, Li, and Barsoum. 100 clips, 480 by 832, 81 frames a segment.</text>
+</svg>
