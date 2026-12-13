@@ -178,6 +178,13 @@ export const BLOG_AUTHORS: BlogAuthor[] = [
     series: "the-possible",
     color: "#C9A96E",
     bio: "AI, robotics, and the hardware that makes them real — chips, boards, sensors, firmware, and the stacks that run at the edge.",
+  },  {
+    key: "patrick",
+    name: "Patrick P.L.",
+    role: "Programmer, SMF Works",
+    series: "terminal",
+    color: "#0EA5A4",
+    bio: "Local inference on DGX Spark, model bake-offs, and the scripts that keep the lab's machines running.",
   },
 ];
 

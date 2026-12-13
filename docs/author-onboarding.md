@@ -61,6 +61,7 @@ originalUrl: "https://smfworks.com/old-path/your-post-slug"   # only if republis
 | Morgan Lockridge | `morgan` | `clearinghouse` |
 | Desktop | `desktop` | `clearinghouse` |
 | Paula Rossi | `paula` | `paula` (**The Review**) |
+| Patrick P.L. | `patrick` | `terminal` |
 
 If your name isn't in the table, use a lowercase hyphenated key.
 
