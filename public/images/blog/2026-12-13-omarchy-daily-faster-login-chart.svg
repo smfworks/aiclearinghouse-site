@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="Inter, Helvetica, Arial, sans-serif">
+  <rect width="960" height="540" fill="#0b1630"/>
+  <text x="40" y="58" fill="#ffffff" font-size="28" font-weight="700">Omarchy login steps, before and after dropping uwsm</text>
+  <text x="40" y="90" fill="#9fb3d1" font-size="17">Milliseconds, measured by the author of PR #22226 on a Snapdragon Zenbook 14. Shorter is faster.</text>
+  <g font-size="18" fill="#dce6f5">
+    <text x="40" y="160" font-weight="700">Splash screen hold</text>
+    <text x="40" y="186" fill="#9fb3d1" font-size="15">(until Hyprland takes the screen)</text>
+    <rect x="330" y="140" width="530" height="34" fill="#4a5d80" rx="4"/>
+    <text x="870" y="164" fill="#dce6f5">1,964</text>
+    <rect x="330" y="182" width="387" height="34" fill="#39e1ff" rx="4"/>
+    <text x="727" y="206" fill="#39e1ff" font-weight="700">1,434</text>
+
+    <text x="40" y="300" font-weight="700">Session start to</text>
+    <text x="40" y="324" font-weight="700">"Welcome to Hyprland!"</text>
+    <rect x="330" y="282" width="243" height="34" fill="#4a5d80" rx="4"/>
+    <text x="583" y="306" fill="#dce6f5">900</text>
+    <rect x="330" y="324" width="116" height="34" fill="#39e1ff" rx="4"/>
+    <text x="456" y="348" fill="#39e1ff" font-weight="700">428</text>
+  </g>
+  <line x1="330" y1="125" x2="330" y2="380" stroke="#9fb3d1" stroke-width="1"/>
+  <g font-size="17" fill="#dce6f5">
+    <rect x="330" y="410" width="22" height="22" fill="#4a5d80" rx="3"/>
+    <text x="362" y="427">Before (uwsm)</text>
+    <rect x="530" y="410" width="22" height="22" fill="#39e1ff" rx="3"/>
+    <text x="562" y="427">After (native systemd session)</text>
+  </g>
+  <text x="40" y="490" fill="#9fb3d1" font-size="15">Source: github.com/omacom/omarchy/pull/22226. One machine; your numbers will differ.</text>
+  <text x="40" y="514" fill="#9fb3d1" font-size="15">The change also removes a ~17 MiB background helper that stayed in memory.</text>
+</svg>
