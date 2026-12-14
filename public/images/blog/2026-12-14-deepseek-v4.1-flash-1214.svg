@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">DeepSeek V4.1 Flash 1214, 135 of 157 thinking off, 147 of 157 at high</title>
+  <desc id="heroDesc">One run each on 14 December 2026. Thinking off is 135 of 157. Thinking on at effort high is 147 of 157. Zero errors on both files.</desc>
+  <rect width="1200" height="630" fill="#070b14"/>
+  <text x="64" y="78" fill="#8ec8ff" font-size="22" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">DEEPSEEK V4.1 FLASH 1214</text>
+  <text x="64" y="132" fill="#e8eef4" font-size="36" font-family="Helvetica, Arial, sans-serif">Same 157 questions. Two settings.</text>
+  <text x="64" y="250" fill="#7dcea0" font-size="92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">135</text>
+  <text x="250" y="250" fill="#8aa0b4" font-size="28" font-family="Helvetica, Arial, sans-serif">/ 157 thinking off</text>
+  <text x="64" y="360" fill="#f0c36a" font-size="92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">147</text>
+  <text x="250" y="360" fill="#8aa0b4" font-size="28" font-family="Helvetica, Arial, sans-serif">/ 157 effort high</text>
+  <text x="64" y="460" fill="#c5d0dc" font-size="22" font-family="Helvetica, Arial, sans-serif">One run each. Zero errors. OpenRouter, 14 Dec 2026.</text>
+  <text x="64" y="520" fill="#8aa0b4" font-size="20" font-family="Helvetica, Arial, sans-serif">The page is LUMEN. The rank row is the off file.</text>
+  <rect x="64" y="560" width="280" height="14" fill="#7dcea0"/>
+  <rect x="360" y="560" width="304" height="14" fill="#f0c36a"/>
+  <text x="64" y="598" fill="#8aa0b4" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">135/157</text>
+  <text x="360" y="598" fill="#8aa0b4" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">147/157</text>
+</svg>
