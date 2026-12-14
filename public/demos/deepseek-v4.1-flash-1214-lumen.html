@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMEN — a field of drifting light</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    background: #04050c;
+    color: #fff;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    cursor: crosshair;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ---------- Aurora background ---------- */
+  .bg, .bg2 {
+    position: fixed;
+    inset: -30%;
+    pointer-events: none;
+  }
+
+  .bg {
+    background:
+      radial-gradient(38% 42% at 22% 28%, rgba(64, 196, 255, 0.20), transparent 70%),
+      radial-gradient(42% 38% at 78% 22%, rgba(168, 85, 247, 0.18), transparent 70%),
+      radial-gradient(46% 44% at 62% 82%, rgba(255, 90, 180, 0.13), transparent 70%),
+      radial-gradient(38% 38% at 12% 85%, rgba(45, 212, 191, 0.13), transparent 70%);
+    filter: blur(70px);
+    animation: drift1 28s ease-in-out infinite alternate;
+  }
+
+  .bg2 {
+    background:
+      radial-gradient(30% 34% at 50% 55%, rgba(96, 165, 250, 0.12), transparent 72%),
+      radial-gradient(36% 40% at 88% 60%, rgba(217, 70, 239, 0.10), transparent 72%),
+      radial-gradient(34% 36% at 8% 40%, rgba(34, 211, 238, 0.10), transparent 72%);
+    filter: blur(90px);
+    animation: drift2 34s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift1 {
+    from { transform: translate3d(-2%, -1.5%, 0) scale(1); }
+    to   { transform: translate3d(3%, 2.5%, 0) scale(1.14); }
+  }
+  @keyframes drift2 {
+    from { transform: translate3d(3%, 2%, 0) scale(1.1) rotate(0deg); }
+    to   { transform: translate3d(-3%, -2%, 0) scale(1) rotate(6deg); }
+  }
+
+  /* ---------- Cursor glow ---------- */
+  .glow {
+    position: fixed;
+    top: 0; left: 0;
+    width: 760px; height: 760px;
+    margin: -380px 0 0 -380px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle,
+      rgba(130, 200, 255, 0.14) 0%,
+      rgba(160, 120, 255, 0.07) 32%,
+      transparent 70%);
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    will-change: transform;
+  }
+  .glow.on { opacity: 1; }
+
+  /* ---------- Canvas ---------- */
+  canvas {
+    position: fixed;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  /* ---------- Vignette + grain ---------- */
+  .vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center,
+      transparent 38%,
+      rgba(0, 0, 0, 0.42) 78%,
+      rgba(0, 0, 0, 0.72) 100%);
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.055;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-size: 240px 240px;
+  }
+
+  /* ---------- Typography ---------- */
+  .ui {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+    width: 92vw;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.62em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.40);
+    padding-left: 0.62em;
+    margin-bottom: 30px;
+    animation: fadeUp 1.7s 0.25s both cubic-bezier(.16,.84,.24,1);
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-weight: 300;
+    font-size: clamp(58px, 13vw, 168px);
+    line-height: 0.95;
+    letter-spacing: 0.17em;
+    padding-left: 0.17em;
+    background: linear-gradient(175deg,
+      #ffffff 0%,
+      #e9f4ff 38%,
+      rgba(178, 214, 255, 0.88) 68%,
+      rgba(150, 165, 255, 0.62) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    filter: drop-shadow(0 0 46px rgba(120, 175, 255, 0.34));
+    animation: fadeUp 2s 0.45s both cubic-bezier(.16,.84,.24,1);
+  }
+
+  .sub {
+    margin-top: 30px;
+    font-size: clamp(10px, 1.25vw, 13px);
+    font-weight: 300;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.36);
+    padding-left: 0.36em;
+    animation: fadeUp 2s 0.85s both cubic-bezier(.16,.84,.24,1);
+  }
+
+  .rule {
+    width: 1px;
+    height: 46px;
+    margin: 34px auto 0;
+    background: linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.34),
+      transparent);
+    animation: growLine 2.2s 1.1s both cubic-bezier(.16,.84,.24,1);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes growLine {
+    from { opacity: 0; transform: scaleY(0); transform-origin: top; }
+    to   { opacity: 1; transform: scaleY(1); transform-origin: top; }
+  }
+
+  /* ---------- Hint ---------- */
+  .hint {
+    position: fixed;
+    left: 50%;
+    bottom: 36px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 9.5px;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.26);
+    pointer-events: none;
+    white-space: nowrap;
+    animation: fadeUp 2.2s 1.5s both cubic-bezier(.16,.84,.24,1);
+  }
+
+  .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: rgba(150, 200, 255, 0.75);
+    box-shadow: 0 0 12px rgba(130, 190, 255, 0.9);
+    animation: pulse 2.6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50%      { opacity: 1;   transform: scale(1.35); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bg, .bg2, .dot { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg"></div>
+  <div class="bg2"></div>
+  <div class="glow" id="glow"></div>
+  <canvas id="c"></canvas>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <div class="ui">
+    <div class="eyebrow">Generative Study № 01</div>
+    <h1>LUMEN</h1>
+    <div class="sub">a field of drifting light</div>
+    <div class="rule"></div>
+  </div>
+
+  <div class="hint">
+    <span class="dot"></span>
+    <span>move &nbsp;·&nbsp; click to scatter</span>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     VALUE NOISE  (smooth, hash-based — no dependencies)
+     ============================================================ */
+  function hash2(x, y) {
+    let h = Math.imul(x, 374761393) + Math.imul(y, 668265263);
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    h = h ^ (h >>> 16);
+    return (h >>> 0) / 4294967295;
+  }
+
+  function vnoise(x, y) {
+    const xi = Math.floor(x), yi = Math.floor(y);
+    const xf = x - xi, yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf);
+    const v = yf * yf * (3 - 2 * yf);
+    const a = hash2(xi, yi);
+    const b = hash2(xi + 1, yi);
+    const c = hash2(xi, yi + 1);
+    const d = hash2(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+
+  /* ============================================================
+     SETUP
+     ============================================================ */
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const glow = document.getElementById('glow');
+
+  let W = 0, H = 0, DPR = 1;
+
+  /* ---- Precomputed colour palette (cyan → violet → magenta) ---- */
+  const HUE_STEPS = 48;
+  const PAL = [];
+  for (let i = 0; i < HUE_STEPS; i++) {
+    const h = 186 + i * 3;                 // 186° → 327°
+    for (let j = 0; j < 3; j++) {
+      const l = 48 + j * 15;               // lightness tiers
+      const a = 0.30 + j * 0.19;           // opacity tiers
+      PAL.push('hsla(' + h + ', 96%, ' + l + '%, ' + a.toFixed(2) + ')');
+    }
+  }
+
+  /* ---- Particle pool ---- */
+  const particles = [];
+  let COUNT = 0;
+
+  function makeParticle() {
+    const x = Math.random() * W;
+    const y = Math.random() * H;
+    return {
+      x: x, y: y,
+      px: x, py: y,
+      speed: 0.55 + Math.random() * 1.45,
+      width: 0.6 + Math.random() * 0.9,
+      hueOff: (Math.random() * HUE_STEPS) | 0,
+      seed: Math.random() * 500
+    };
+  }
+
+  function initParticles() {
+    COUNT = Math.max(320, Math.min(1150, Math.floor((W * H) / 1750)));
+    particles.length = 0;
+    for (let i = 0; i < COUNT; i++) particles.push(makeParticle());
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 1.75);
+    W = window.innerWidth;
+    H = window.innerHeight;
+
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    initParticles();
+  }
+
+  /* ============================================================
+     INTERACTION
+     ============================================================ */
+  const mouse = { x: -9999, y: -9999, active: false };
+  const pulses = [];
+
+  window.addEventListener('pointermove', function (e) {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+    mouse.active = true;
+    glow.classList.add('on');
+    glow.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
+  }, { passive: true });
+
+  window.addEventListener('pointerleave', function () {
+    mouse.active = false;
+    glow.classList.remove('on');
+  });
+
+  window.addEventListener('pointerdown', function (e) {
+    pulses.push({ x: e.clientX, y: e.clientY, life: 1 });
+    if (pulses.length > 8) pulses.shift();
+  }, { passive: true });
+
+  window.addEventListener('resize', resize);
+
+  /* ============================================================
+     RENDER LOOP
+     ============================================================ */
+  const FIELD_SCALE = 0.00155;   // spatial frequency of the flow field
+  const MOUSE_R = 165;
+  const PULSE_R = 300;
+
+  let lastTime = performance.now();
+
+  function frame(now) {
+    const t = now * 0.001;
+    const ft = t * 0.055;          // field time
+    const dt = Math.min(50, now - lastTime);
+    lastTime = now;
+
+    /* --- 1. Fade existing trails (erases toward transparency) --- */
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,' + (0.052 + dt * 0.0006) + ')';
+    ctx.fillRect(0, 0, W, H);
+
+    /* --- 2. Advance pulses --- */
+    for (let i = pulses.length - 1; i >= 0; i--) {
+      pulses[i].life -= 0.032 + dt * 0.0006;
+      if (pulses[i].life <= 0) pulses.splice(i, 1);
+    }
+
+    /* --- 3. Draw particles additively --- */
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+
+      /* Flow field: two octaves of drifting noise */
+      const nx = p.x * FIELD_SCALE;
+      const ny = p.y * FIELD_SCALE;
+
+      let n = vnoise(nx + ft * 0.85, ny + ft * 0.45);
+      n += 0.5 * vnoise(nx * 2.3 - ft * 0.55, ny * 2.3 + ft * 0.70);
+      n /= 1.5;
+
+      const angle = n * Math.PI * 2.0;
+      let vx = Math.cos(angle) * p.speed;
+      let vy = Math.sin(angle) * p.speed;
+
+      /* Mouse repulsion */
+      if (mouse.active) {
+        const dx = p.x - mouse.x;
+        const dy = p.y - mouse.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < MOUSE_R * MOUSE_R) {
+          const d = Math.sqrt(d2) + 0.001;
+          const f = (1 - d / MOUSE_R) * 3.4;
+          vx += (dx / d) * f;
+          vy += (dy / d) * f;
+        }
+      }
+
+      /* Click pulses */
+      for (let k = 0; k < pulses.length; k++) {
+        const pu = pulses[k];
+        const dx = p.x - pu.x;
+        const dy = p.y - pu.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < PULSE_R * PULSE_R) {
+          const d = Math.sqrt(d2) + 0.001;
+          const f = (1 - d / PULSE_R) * 18 * pu.life * pu.life;
+          vx += (dx / d) * f;
+          vy += (dy / d) * f;
+        }
+      }
+
+      /* Integrate */
+      p.px = p.x;
+      p.py = p.y;
+      p.x += vx;
+      p.y += vy;
+
+      /* Wrap at edges */
+      let wrapped = false;
+      if (p.x < -12)        { p.x = W + 12; wrapped = true; }
+      else if (p.x > W + 12){ p.x = -12;    wrapped = true; }
+      if (p.y < -12)        { p.y = H + 12; wrapped = true; }
+      else if (p.y > H + 12){ p.y = -12;    wrapped = true; }
+
+      if (wrapped) { p.px = p.x; p.py = p.y; continue; }
+
+      /* Colour lookup from precomputed palette */
+      const hi = (n * (HUE_STEPS - 1)) | 0;
+      const hueIdx = (hi + p.hueOff) % HUE_STEPS;
+      const lightIdx = n > 0.66 ? 2 : (n > 0.33 ? 1 : 0);
+      ctx.strokeStyle = PAL[hueIdx * 3 + lightIdx];
+      ctx.lineWidth = p.width;
+
+      ctx.beginPath();
+      ctx.moveTo(p.px, p.py);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  /* ============================================================
+     GO
+     ============================================================ */
+  resize();
+  requestAnimationFrame(frame);
+
+  /* Pause rendering when the tab is hidden to save battery */
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) lastTime = performance.now();
+  });
+})();
+</script>
+</body>
+</html>
