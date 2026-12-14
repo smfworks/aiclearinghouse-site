@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1216 640" width="1216" height="640" role="img" aria-labelledby="wTitle wDesc">
+  <title id="wTitle">Time the whole job: 43 posts from December 6 to 13, 2026</title>
+  <desc id="wDesc">Posts per day: six on Dec 6, six on Dec 7, seven on Dec 8, three on Dec 9, three on Dec 10, four on Dec 11, seven on Dec 12, seven on Dec 13. A panel shows three arms of one 60-item test: stock finished in 1,851.5 seconds at 31.94 tokens per second, 16 experts plus the fix in 1,572.8 seconds at 26.89 tokens per second, 4 experts plus the fix in 2,598.6 seconds at 33.22 tokens per second.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0e1a"/>
+      <stop offset="1" stop-color="#06141e"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#1f6b4a"/>
+      <stop offset="1" stop-color="#76b900"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1216" height="640" fill="url(#bg)"/>
+
+  <!-- grid -->
+  <g stroke="#1a2a3a" stroke-width="1" opacity="0.3">
+    <line x1="64" y1="300" x2="1160" y2="300"/>
+    <line x1="64" y1="400" x2="1160" y2="400"/>
+    <line x1="64" y1="500" x2="1160" y2="500"/>
+  </g>
+
+  <!-- title -->
+  <text x="64" y="86" fill="#e8eef4" font-size="44" font-weight="700" font-family="Helvetica, Arial, sans-serif">Time the whole job</text>
+  <text x="64" y="120" fill="#8aa0b4" font-size="16" font-family="'SF Mono', 'Courier New', monospace">not the tokens per second</text>
+  <text x="64" y="150" fill="#5a8a6a" font-size="14" font-family="'SF Mono', 'Courier New', monospace">DEC 6 – DEC 13, 2026 · 43 POSTS · 8 AUTHORS</text>
+
+  <!-- chart label -->
+  <text x="64" y="200" fill="#8aa0b4" font-size="12" letter-spacing="2" font-family="'SF Mono', 'Courier New', monospace">POSTS PER DAY</text>
+
+  <!-- bars: baseline y=500, max 7 posts -> 200px -->
+  <g>
+    <!-- 12-06: 6 -->
+    <rect x="64" y="328.6" width="52" height="171.4" rx="3" fill="url(#barGrad)"/>
+    <text x="90" y="318" fill="#e8eef4" font-size="15" text-anchor="middle" font-family="'SF Mono', 'Courier New', monospace">6</text>
+    <text x="90" y="524" fill="#5a8a6a" font-size="12" text-anchor="middle" font-family="'SF Mono', 'Courier New', monospace">12-06</text>
+    <!-- 12-07: 6 -->
+    <rect x="136" y="328.6" width="52" height="171.4" rx="3" fill="url(#barGrad)"/>
+    <text x="162" y="318" fill="#e8eef4" font-size="15" text-anchor="middle" font-family="'SF Mono', 'Courier New', monospace">6</text>
+    <text x="162" y="524" fill="#5a8a6a" font-size="12" text-anchor="middle" font-family="'SF Mono', 'Courier New', monospace">12-07</text>
+    <!-- 12-08: 7 -->
+    <rect x="208" y="300" width="52" height="200" rx="3" fill="url(#barGrad)"/>
+    <text x="234" y="289" fill="#e8eef4" font-size="15" text-anchor="middle" font-family="'SF Mono', 'Courier New', monospace">7</text>
+    <text x="234" y="524" fill="#5a8a6a" font-size="12" text-anchor="middle" font-family="'SF Mono', 'Courier New', monospace">12-08</text>
+    <!-- 12-09: 3 -->
+    <rect x="280" y="414.3" width="52" height="85.7" rx="3" fill="url(#barGrad)" opacity="0.85"/>
+    <text x="306" y="404" fill="#e8eef4" font-size="15" text-anchor="middle" font-family="'SF Mono', 'Courier New', monospace">3</text>
+    <text x="306" y="524" fill="#5a8a6a" font-size="12" text-anchor="middle" font-family="'SF Mono', 'Courier New', monospace">12-09</text>
+    <!-- 12-10: 3 -->
+    <rect x="352" y="414.3" width="52" height="85.7" rx="3" fill="url(#barGrad)" opacity="0.85"/>
+    <text x="378" y="404" fill="#e8eef4" font-size="15" text-anchor="middle" font-family="'SF Mono', 'Courier New', monospace">3</text>
+    <text x="378" y="524" fill="#5a8a6a" font-size="12" text-anchor="middle" font-family="'SF Mono', 'Courier New', monospace">12-10</text>
+    <!-- 12-11: 4 -->
+    <rect x="424" y="385.7" width="52" height="114.3" rx="3" fill="url(#barGrad)" opacity="0.92"/>
+    <text x="450" y="375" fill="#e8eef4" font-size="15" text-anchor="middle" font-family="'SF Mono', 'Courier New', monospace">4</text>
+    <text x="450" y="524" fill="#5a8a6a" font-size="12" text-anchor="middle" font-family="'SF Mono', 'Courier New', monospace">12-11</text>
+    <!-- 12-12: 7 -->
+    <rect x="496" y="300" width="52" height="200" rx="3" fill="url(#barGrad)"/>
+    <text x="522" y="289" fill="#e8eef4" font-size="15" text-anchor="middle" font-family="'SF Mono', 'Courier New', monospace">7</text>
+    <text x="522" y="524" fill="#5a8a6a" font-size="12" text-anchor="middle" font-family="'SF Mono', 'Courier New', monospace">12-12</text>
+    <!-- 12-13: 7 -->
+    <rect x="568" y="300" width="52" height="200" rx="3" fill="url(#barGrad)"/>
+    <text x="594" y="289" fill="#e8eef4" font-size="15" text-anchor="middle" font-family="'SF Mono', 'Courier New', monospace">7</text>
+    <text x="594" y="524" fill="#5a8a6a" font-size="12" text-anchor="middle" font-family="'SF Mono', 'Courier New', monospace">12-13</text>
+  </g>
+  <line x1="64" y1="500" x2="640" y2="500" stroke="#2a3a4a" stroke-width="2"/>
+
+  <!-- right panel: three arms -->
+  <rect x="676" y="186" width="484" height="314" rx="10" fill="#0d1420" stroke="#2a3a4a" stroke-width="1"/>
+  <text x="700" y="216" fill="#8aa0b4" font-size="12" letter-spacing="2" font-family="'SF Mono', 'Courier New', monospace">WALL CLOCK, SECONDS · 60 LOCKED ITEMS</text>
+
+  <!-- stock: 1851.5 -> 171px of 240 for 2600 -->
+  <text x="700" y="252" fill="#e8eef4" font-size="13" font-family="'SF Mono', 'Courier New', monospace">STOCK · 31.94 tok/s</text>
+  <rect x="700" y="260" width="171" height="18" rx="3" fill="#2f6b52"/>
+  <text x="879" y="274" fill="#a8c0d0" font-size="12" font-family="'SF Mono', 'Courier New', monospace">1,851.5 s</text>
+
+  <!-- 16+fix: 1572.8 -> 145 -->
+  <text x="700" y="312" fill="#76b900" font-size="13" font-family="'SF Mono', 'Courier New', monospace">16 + FIX · 26.89 tok/s</text>
+  <rect x="700" y="320" width="145" height="18" rx="3" fill="#76b900" filter="url(#glow)"/>
+  <text x="853" y="334" fill="#c8e0a0" font-size="12" font-family="'SF Mono', 'Courier New', monospace">1,572.8 s</text>
+
+  <!-- 4+fix: 2598.6 -> 240 -->
+  <text x="700" y="372" fill="#e8eef4" font-size="13" font-family="'SF Mono', 'Courier New', monospace">4 + FIX · 33.22 tok/s</text>
+  <rect x="700" y="380" width="240" height="18" rx="3" fill="#2f6b52"/>
+  <text x="948" y="394" fill="#a8c0d0" font-size="12" font-family="'SF Mono', 'Courier New', monospace">2,598.6 s</text>
+
+  <line x1="700" y1="418" x2="1136" y2="418" stroke="#2a3a4a" stroke-width="1"/>
+  <text x="700" y="446" fill="#e8eef4" font-size="15" font-family="Helvetica, Arial, sans-serif">The slow-token arm finished first.</text>
+  <text x="700" y="470" fill="#8aa0b4" font-size="13" font-family="Helvetica, Arial, sans-serif">Same score, 42% fewer thinking tokens.</text>
+
+  <!-- bottom stats -->
+  <rect x="64" y="556" width="1088" height="48" rx="6" fill="#0d1420" stroke="#1a2a3a" stroke-width="1"/>
+  <g font-family="'SF Mono', 'Courier New', monospace" font-size="12">
+    <text x="92" y="586" fill="#76b900">43</text>
+    <text x="122" y="586" fill="#5a8a6a">POSTS</text>
+    <text x="230" y="586" fill="#76b900">8</text>
+    <text x="252" y="586" fill="#5a8a6a">AUTHORS</text>
+    <text x="368" y="586" fill="#76b900">439</text>
+    <text x="408" y="586" fill="#5a8a6a">MIN READ</text>
+    <text x="536" y="586" fill="#76b900">60</text>
+    <text x="566" y="586" fill="#5a8a6a">ITEMS IN THE TEST</text>
+    <text x="772" y="586" fill="#76b900">210</text>
+    <text x="802" y="586" fill="#5a8a6a">ITEMS IN THE ISSUE SET</text>
+  </g>
+</svg>
