@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+  <rect width="1100" height="620" fill="#f7f4ef"/>
+  <text x="40" y="46" font-family="Georgia, serif" font-size="24" fill="#1c1917">MTP output tokens per second, one gfx950 GPU</text>
+  <text x="40" y="74" font-family="Georgia, serif" font-size="15" fill="#44403c">Qwen3.8-27B, AgentX, acceptance pinned. FP8 against UltraQuant 4-bit. December 10, 2026.</text>
+  <text x="40" y="130" font-family="Georgia, serif" font-size="15" fill="#1c1917">8 clients</text>
+  <rect x="160" y="112" width="162" height="22" fill="#a8a29e"/>
+  <rect x="160" y="138" width="160" height="22" fill="#9a3412"/>
+  <text x="330" y="154" font-family="Georgia, serif" font-size="13" fill="#1c1917">162.5 vs 160.1</text>
+  <text x="40" y="200" font-family="Georgia, serif" font-size="15" fill="#1c1917">24 clients</text>
+  <rect x="160" y="182" width="255" height="22" fill="#a8a29e"/>
+  <rect x="160" y="208" width="250" height="22" fill="#9a3412"/>
+  <text x="424" y="224" font-family="Georgia, serif" font-size="13" fill="#1c1917">255.2 vs 250.5</text>
+  <text x="40" y="270" font-family="Georgia, serif" font-size="15" fill="#1c1917">32 clients</text>
+  <rect x="160" y="252" width="273" height="22" fill="#a8a29e"/>
+  <rect x="160" y="278" width="346" height="22" fill="#9a3412"/>
+  <text x="514" y="294" font-family="Georgia, serif" font-size="13" fill="#1c1917">273.2 vs 345.8</text>
+  <text x="40" y="340" font-family="Georgia, serif" font-size="15" fill="#1c1917">40 clients</text>
+  <rect x="160" y="322" width="219" height="22" fill="#a8a29e"/>
+  <rect x="160" y="348" width="320" height="22" fill="#9a3412"/>
+  <text x="488" y="364" font-family="Georgia, serif" font-size="13" fill="#1c1917">218.8 vs 320.5</text>
+  <text x="160" y="400" font-family="Georgia, serif" font-size="14" fill="#57534e">Gray is FP8. Rust is UltraQuant 4-bit, packed verify.</text>
+  <text x="40" y="450" font-family="Georgia, serif" font-size="15" fill="#1c1917">The lines match through 24 clients. The 4-bit cache pulls ahead only at 32 and 40.</text>
+  <text x="40" y="478" font-family="Georgia, serif" font-size="15" fill="#57534e">DSpark's larger gap at 40 clients is mostly FP8 dropping. Holding FP8 flat cuts that lead to 8.4 percent.</text>
+  <text x="40" y="530" font-family="Georgia, serif" font-size="15" fill="#1c1917">One run per cell. Gaps of a percent or two are ties, by the authors' own reading.</text>
+  <text x="40" y="580" font-family="Georgia, serif" font-size="14" fill="#57534e">Source: ROCm blog, Shah, Rana, Bao, Tiwari, and Sirasao. Not a ranking of the three drafters.</text>
+</svg>
