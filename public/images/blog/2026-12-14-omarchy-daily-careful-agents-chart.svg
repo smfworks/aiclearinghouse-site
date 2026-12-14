@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" role="img" aria-labelledby="t d">
+  <title id="t">Two Omarchy Voice speedups, measured by their authors</title>
+  <desc id="d">Median times before and after two merged Voice changes. PR 23141: from the end of your speech to an audible reply, 1,882 ms before and 1,611 ms after, on an RTX 5090 laptop. PR 23128: from starting playback to the first sound, 337 ms before and 172 ms after, on an RTX 4090 desktop.</desc>
+  <rect width="900" height="500" fill="#0b1426"/>
+  <text x="40" y="52" fill="#ffffff" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="bold">Omarchy Voice answers a little sooner</text>
+  <text x="40" y="82" fill="#9fb3c8" font-family="DejaVu Sans, Arial, sans-serif" font-size="16">Median time in milliseconds (lower is better). Authors' own tests on two different machines.</text>
+
+  <!-- group 1 -->
+  <text x="40" y="135" fill="#e6eef7" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold">You stop talking → you hear a reply (PR #23141, RTX 5090 laptop)</text>
+  <text x="40" y="178" fill="#9fb3c8" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">Before</text>
+  <rect x="120" y="160" width="600" height="28" rx="4" fill="#4a5d78"/>
+  <text x="730" y="180" fill="#e6eef7" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">1,882 ms</text>
+  <text x="40" y="222" fill="#9fb3c8" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">After</text>
+  <rect x="120" y="204" width="514" height="28" rx="4" fill="#39e1ff"/>
+  <text x="644" y="224" fill="#39e1ff" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold">1,611 ms</text>
+
+  <!-- group 2 -->
+  <text x="40" y="290" fill="#e6eef7" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold">Playback starts → first sound (PR #23128, RTX 4090 desktop)</text>
+  <text x="40" y="333" fill="#9fb3c8" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">Before</text>
+  <rect x="120" y="315" width="107" height="28" rx="4" fill="#4a5d78"/>
+  <text x="237" y="335" fill="#e6eef7" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">337 ms</text>
+  <text x="40" y="377" fill="#9fb3c8" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">After</text>
+  <rect x="120" y="359" width="55" height="28" rx="4" fill="#39e1ff"/>
+  <text x="185" y="379" fill="#39e1ff" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold">172 ms</text>
+
+  <line x1="120" y1="405" x2="720" y2="405" stroke="#2a3a55" stroke-width="1"/>
+  <text x="120" y="425" fill="#6f849c" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle">0</text>
+  <text x="420" y="425" fill="#6f849c" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle">941</text>
+  <text x="720" y="425" fill="#6f849c" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle">1,882 ms</text>
+  <text x="40" y="470" fill="#6f849c" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">Sources: github.com/omacom/omarchy pull requests #23141 and #23128. Both merged Dec 14, 2026.</text>
+</svg>
