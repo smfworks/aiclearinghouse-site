@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" role="img" aria-labelledby="t d">
+  <title id="t">How many browser tabs fit before trouble, by memory setting</title>
+  <desc id="d">From Omarchy PR 23256. Test machines ran browser tabs plus six coding agents and builds until something broke. 12 GiB: 78 tabs with the default compressed-memory setting, 102 tabs with the low-memory setting. 16 GiB: 114 tabs with the default, 144 tabs with the low-memory setting.</desc>
+  <rect width="900" height="500" fill="#0b1426"/>
+  <text x="40" y="52" fill="#ffffff" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="bold">More tabs before trouble on 12 and 16 GiB machines</text>
+  <text x="40" y="82" fill="#9fb3c8" font-family="DejaVu Sans, Arial, sans-serif" font-size="16">Browser tabs open (plus six coding agents and builds) when something broke. Higher is better.</text>
+  <text x="40" y="135" fill="#e6eef7" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold">12 GiB of memory</text>
+  <text x="40" y="175" fill="#9fb3c8" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">Old default</text>
+  <rect x="210" y="155" width="303" height="28" rx="4" fill="#4a5d78"/>
+  <text x="523" y="175" fill="#e6eef7" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">78 tabs</text>
+  <text x="40" y="219" fill="#9fb3c8" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">New setting</text>
+  <rect x="210" y="199" width="397" height="28" rx="4" fill="#39e1ff"/>
+  <text x="617" y="219" fill="#e6eef7" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">102 tabs</text>
+  <text x="40" y="290" fill="#e6eef7" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold">16 GiB of memory</text>
+  <text x="40" y="330" fill="#9fb3c8" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">Old default</text>
+  <rect x="210" y="310" width="443" height="28" rx="4" fill="#4a5d78"/>
+  <text x="663" y="330" fill="#e6eef7" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">114 tabs</text>
+  <text x="40" y="374" fill="#9fb3c8" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">New setting</text>
+  <rect x="210" y="354" width="560" height="28" rx="4" fill="#39e1ff"/>
+  <text x="780" y="374" fill="#e6eef7" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">144 tabs</text>
+  <text x="40" y="440" fill="#9fb3c8" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">Source: Omarchy PR #23256. Test computers built from the Omarchy installer, each size run twice per setting.</text>
+  <text x="40" y="462" fill="#9fb3c8" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">"New setting" is Omarchy's low-memory compressed-swap profile, now used on 12 and 16 GiB machines.</text>
+</svg>
