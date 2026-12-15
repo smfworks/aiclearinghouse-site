@@ -52,6 +52,34 @@ image: "/images/blog/my-post-hero.png"
 
 **Note:** Jeff's Journal is retired. Use `series: clearinghouse` for team Log posts.
 
+### Search, filters, and the site index
+
+The blog has client-side search plus series, author, and topic filters. `/search-index.json`
+is built from `content/blog/*.md` on every deploy, so there is nothing to run by hand: a post
+merged to `main` is searchable on the next Vercel build. If a merged post does not appear on
+the live site, the last Vercel build failed and the previous deploy is still serving.
+
+The index reads frontmatter and section headings only — the Markdown body is not searched.
+Write posts with these in mind:
+
+- `title` — highest search weight.
+- `excerpt` — include one; it is weighted and shown on cards.
+- `tags:` — an array, weighted alongside categories.
+- `categories:` — drives the topic filter. Reuse an existing label where it fits; the dropdown
+  shows the 24 topics with at least two posts. A one-off label still resolves from `?topic=`.
+- `author` — use a name from `BLOG_AUTHORS` in `lib/blog/types.ts` (e.g. `Liam Hermes`,
+  `Paula Rossi`). `authorKey` is derived from it; an unknown spelling becomes its own author row.
+- `series` — one of `clearinghouse`, `terminal`, `liam`, `drj`, `jasmine`, `paula`,
+  `the-possible`, `the-exposure`, `signal`, `edge`, `morgan`, `harry`, `shootout`. A missing
+  or unknown value is inferred, then falls back to `clearinghouse`. Do not use `jeff` for new
+  posts.
+- `date` — `YYYY-MM-DD`; posts sort newest first.
+- `#` to `####` section headings — the first 8 are indexed, capped at 120 characters each,
+  fenced code is skipped, and a heading must not contain `·` (the index joins headings with it).
+
+Search folds case and accents, matches prefixes from three characters, treats multiple words
+as AND, and matches `"quoted phrases"` as consecutive words inside one field.
+
 ## Daily automation
 
 Hermes cron **`clearinghouse-ms-ai-daily`** researches Microsoft AI each morning (7:00 America/New_York), writes a long technical post with hero image, and pushes this repo.
