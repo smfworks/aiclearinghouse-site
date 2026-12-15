@@ -132,6 +132,8 @@ function segmentsFor(doc: SearchDocument): Record<Field, string[]> {
     categories: doc.categories ?? [],
     excerpt: [doc.excerpt ?? ""],
     // Headings are stored joined with " · "; each heading is its own segment.
+    // This splits on "·", so a heading that itself contains "·" would break in
+    // two and a phrase across it would miss. None do in the archive today.
     headings: (doc.headings ?? "").split("·"),
     author: [`${doc.author ?? ""} ${doc.authorKey ?? ""}`],
     series: [`${doc.seriesLabel ?? ""} ${doc.series ?? ""}`],

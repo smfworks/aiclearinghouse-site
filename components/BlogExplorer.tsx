@@ -162,6 +162,21 @@ export default function BlogExplorer({ totalPosts, series, authors, topics, chil
   const [indexFailed, setIndexFailed] = useState(false);
   /** Key of the URL params the explorer and the address bar already agree on. */
   const appliedParams = useRef<string | null>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const focusRestored = useRef(false);
+
+  /**
+   * A real navigation to the canonical listing (from /blog/page/n/) reloads
+   * the page with the query in the URL; put the cursor back so typing carries on.
+   */
+  useEffect(() => {
+    if (focusRestored.current || !query) return;
+    focusRestored.current = true;
+    const input = searchInputRef.current;
+    if (!input) return;
+    input.focus({ preventScroll: true });
+    input.setSelectionRange(input.value.length, input.value.length);
+  }, [query]);
 
   /** Writes the address bar in place; the browser never adds a history entry. */
   const writeUrl = useCallback((params: ExplorerParams) => {
@@ -172,17 +187,34 @@ export default function BlogExplorer({ totalPosts, series, authors, topics, chil
   }, []);
 
   // The URL leads on first load, on back and forward, and on a card's series chip.
-  const applyParams = useCallback((params: ExplorerParams) => {
-    const normalized = normalizeParams(params);
-    const key = paramsKey(normalized);
-    if (appliedParams.current === key) return;
-    appliedParams.current = key;
-    setQuery(normalized.q);
-    setSelectedSeries(normalized.series);
-    setSelectedAuthor(normalized.author);
-    setSelectedTopic(normalized.topic);
-    setPage(1);
-  }, []);
+  const applyParams = useCallback(
+    (params: ExplorerParams) => {
+      const normalized = normalizeParams(params);
+      // Series and authors come complete from the server, so a loose or unknown
+      // value settles here and never needs the index.
+      normalized.series = canonicalOption(series, normalized.series);
+      normalized.author = canonicalOption(authors, normalized.author);
+      const key = paramsKey(normalized);
+      if (appliedParams.current === key) return;
+      appliedParams.current = key;
+      setQuery(normalized.q);
+      setSelectedSeries(normalized.series);
+      setSelectedAuthor(normalized.author);
+      setSelectedTopic(normalized.topic);
+      setPage(1);
+      if (window.location.pathname === "/blog/") {
+        const next = explorerUrl(normalized);
+        const current = `${window.location.pathname}${window.location.search}`;
+        if (next !== current) window.history.replaceState(null, "", next);
+      } else if (normalized.q || normalized.series || normalized.author || normalized.topic) {
+        // Opened a result link on a numbered page: move to the canonical listing.
+        window.location.replace(explorerUrl(normalized));
+      } else if (window.location.search) {
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+    },
+    [series, authors],
+  );
 
   /** Applies a full parameter set from state changes and mirrors it in the URL. */
   const commitParams = useCallback(
@@ -192,6 +224,14 @@ export default function BlogExplorer({ totalPosts, series, authors, topics, chil
       setSelectedAuthor(next.author);
       setSelectedTopic(next.topic);
       setPage(1);
+      // On /blog/page/2/ the server-rendered children belong to page 2: a
+      // replaceState would leave those children sitting behind the /blog/ URL
+      // once the explorer goes idle again. Move to the canonical listing for
+      // real once, then every later update stays in place.
+      if (window.location.pathname !== "/blog/") {
+        window.location.assign(explorerUrl(next));
+        return;
+      }
       writeUrl(next);
     },
     [writeUrl],
@@ -288,6 +328,7 @@ export default function BlogExplorer({ totalPosts, series, authors, topics, chil
           </label>
           <input
             id="blog-search"
+            ref={searchInputRef}
             type="search"
             value={query}
             onChange={(event) => {
