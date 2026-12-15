@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <rect width="1100" height="560" fill="#f7f4ef"/>
+  <text x="40" y="46" font-family="Georgia, serif" font-size="24" fill="#1c1917">How often the arm finished the stack</text>
+  <text x="40" y="74" font-family="Georgia, serif" font-size="15" fill="#44403c">Cartesian π0.5, fine-tuned on eight MI300X GPUs, run on a Radeon AI PRO R9700. Small trials, not a rate.</text>
+  <text x="40" y="140" font-family="Georgia, serif" font-size="16" fill="#1c1917">Yellow on red</text>
+  <text x="40" y="162" font-family="Georgia, serif" font-size="13" fill="#57534e">40 demos, 7 trials</text>
+  <rect x="280" y="128" width="250" height="28" fill="#a8a29e"/>
+  <text x="540" y="148" font-family="Georgia, serif" font-size="14" fill="#1c1917">5 of 7</text>
+  <text x="40" y="214" font-family="Georgia, serif" font-size="13" fill="#57534e">112 demos, 7 trials</text>
+  <rect x="280" y="196" width="350" height="28" fill="#9a3412"/>
+  <text x="640" y="216" font-family="Georgia, serif" font-size="14" fill="#1c1917">7 of 7</text>
+  <text x="40" y="290" font-family="Georgia, serif" font-size="16" fill="#1c1917">Red on yellow</text>
+  <text x="40" y="312" font-family="Georgia, serif" font-size="13" fill="#57534e">40 demos, 3 trials</text>
+  <rect x="280" y="278" width="117" height="28" fill="#a8a29e"/>
+  <text x="407" y="298" font-family="Georgia, serif" font-size="14" fill="#1c1917">1 of 3</text>
+  <text x="40" y="364" font-family="Georgia, serif" font-size="13" fill="#57534e">112 demos, 3 trials</text>
+  <rect x="280" y="346" width="233" height="28" fill="#9a3412"/>
+  <text x="523" y="366" font-family="Georgia, serif" font-size="14" fill="#1c1917">2 of 3</text>
+  <text x="40" y="430" font-family="Georgia, serif" font-size="15" fill="#1c1917">Gray is the 40-demonstration subset. Rust is all 112. Bar length is successes over trials, not a percent.</text>
+  <text x="40" y="458" font-family="Georgia, serif" font-size="15" fill="#57534e">A green distractor block was 0 of 2 for both, and those attempts still picked the yellow block up.</text>
+  <text x="40" y="510" font-family="Georgia, serif" font-size="14" fill="#57534e">Source: ROCm blog, Ghosh, Saeedi, Pore, and Kahrs, December 14, 2026. They call this qualitative.</text>
+</svg>
