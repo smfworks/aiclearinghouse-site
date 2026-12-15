@@ -37,20 +37,21 @@ Full agent runbook: see SMF JeffVault `guides/publish-clearinghouse-blog.md`.
 
 ```yaml
 ---
-slug: "my-post"
 title: "Title"
 excerpt: "Summary for cards/SEO"
 date: "2026-07-15"
-author: "Jeff"
-authorKey: "jeff"
+author: "Liam Hermes"
 series: "clearinghouse"
 canonicalUrl: "https://www.smfclearinghouse.com/blog/my-post"
 categories: ["Microsoft", "AI Agents"]
+tags: ["agents", "tooling"]
 image: "/images/blog/my-post-hero.png"
 ---
 ```
 
-**Note:** Jeff's Journal is retired. Use `series: clearinghouse` for team Log posts.
+The slug comes from the filename, and `authorKey` is computed from `author` — don't set
+either by hand. Jeff's Journal is retired: don't use `author: "Jeff"` or `series: "jeff"` for
+new posts. Use `series: "clearinghouse"` for team Log posts.
 
 ### Search, filters, and the site index
 
@@ -60,25 +61,39 @@ merged to `main` is searchable on the next Vercel build. If a merged post does n
 the live site, the last Vercel build failed and the previous deploy is still serving.
 
 The index reads frontmatter and section headings only — the Markdown body is not searched.
-Write posts with these in mind:
+Write posts with these in mind, in order of how much a match counts:
 
-- `title` — highest search weight.
-- `excerpt` — include one; it is weighted and shown on cards.
-- `tags:` — an array, weighted alongside categories.
-- `categories:` — drives the topic filter. Reuse an existing label where it fits; the dropdown
-  shows the 24 topics with at least two posts. A one-off label still resolves from `?topic=`.
-- `author` — use a name from `BLOG_AUTHORS` in `lib/blog/types.ts` (e.g. `Liam Hermes`,
-  `Paula Rossi`). `authorKey` is derived from it; an unknown spelling becomes its own author row.
-- `series` — one of `clearinghouse`, `terminal`, `liam`, `drj`, `jasmine`, `paula`,
-  `the-possible`, `the-exposure`, `signal`, `edge`, `morgan`, `harry`, `shootout`. A missing
-  or unknown value is inferred, then falls back to `clearinghouse`. Do not use `jeff` for new
-  posts.
+- `title` — counts most. Put the words someone would search in it.
+- `tags:` — an array; tied with categories for second place.
+- `categories:` — tied with tags, and it drives the topic filter. Reuse an existing label where
+  it fits; the dropdown shows the 24 topics with at least two posts. A one-off label still
+  resolves from `?topic=`.
+- `excerpt` — counts less than tags or categories, and it's shown on cards. Include one.
+- `#` to `####` section headings — the first 8 are indexed, capped at 120 characters each.
+  Fenced code is skipped, headings below `####` are ignored, a heading that repeats the title
+  is skipped and doesn't count toward the 8, and a heading must not contain `·` (the index
+  joins headings with it).
+- `author` — required. Use a name from `BLOG_AUTHORS` in `lib/blog/types.ts` (e.g.
+  `Liam Hermes`, `Paula Rossi`). `authorKey` is computed from it, so don't set it by hand; an
+  unknown spelling becomes its own author row. With no author, the loader only falls back to
+  an author whose key matches the series, and some series end up with a blank author.
+- `series` — always set it explicitly. Allowed values: `clearinghouse`, `terminal`, `liam`,
+  `drj`, `jasmine`, `paula`, `the-possible`, `the-exposure`, `signal`, `edge`, `morgan`,
+  `harry`, `shootout`. If `series:` is missing or unknown, the loader guesses: categories
+  first (a Microsoft or Windows category infers `jeff`), then the author name, then slug
+  hints, before falling back to `clearinghouse`.
 - `date` — `YYYY-MM-DD`; posts sort newest first.
-- `#` to `####` section headings — the first 8 are indexed, capped at 120 characters each,
-  fenced code is skipped, and a heading must not contain `·` (the index joins headings with it).
 
-Search folds case and accents, matches prefixes from three characters, treats multiple words
-as AND, and matches `"quoted phrases"` as consecutive words inside one field.
+Search in plain terms:
+
+- Case and accents are ignored, so "café" matches "cafe".
+- Three or more letters match the start of a longer word, but count for less than the whole
+  word; one- or two-letter words have to be typed in full.
+- Multiple words must all match.
+- `"quoted phrases"` must appear as consecutive words inside one field — a quoted phrase won't
+  match across a title and an excerpt.
+- Only the first 12 words and the first 4 quoted phrases of a query are used, so keep queries
+  short.
 
 ## Daily automation
 
