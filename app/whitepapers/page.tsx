@@ -12,6 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default function WhitePapersPage() {
+  const papers = [...WHITE_PAPERS].sort((a, b) => b.date.localeCompare(a.date));
+
   return (
     <div className="flex min-h-screen flex-col">
       <Nav />
@@ -26,7 +28,7 @@ export default function WhitePapersPage() {
             accountable for what is published. A DOI is not assigned yet.
           </p>
           <ul className="mt-10 space-y-6">
-            {WHITE_PAPERS.map((paper) => (
+            {papers.map((paper) => (
               <li key={paper.slug} className="border-t border-hairline pt-6">
                 <p className="font-mono text-xs uppercase tracking-[0.14em] text-foreground-tertiary">
                   {paper.date}
