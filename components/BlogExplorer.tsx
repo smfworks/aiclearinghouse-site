@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import BlogCard from "@/components/BlogCard";
 import type { FilterOption } from "@/lib/blog/search-index";
-import { searchPosts, type SearchIndex } from "@/lib/blog/search";
+import { normalizeText, searchPosts, type SearchDocument, type SearchIndex } from "@/lib/blog/search";
 
 /** Result cards shown per page inside the explorer. */
 const PAGE_SIZE = 24;
@@ -31,7 +31,7 @@ const EMPTY_PARAMS: ExplorerParams = { q: "", series: "", author: "", topic: "" 
 
 let indexPromise: Promise<SearchIndex> | null = null;
 
-/** Fetches the build-time index once per session; a failure may be retried. */
+/** Fetches the build-time index once per session. A failure clears the cached promise so Try again refetches. */
 function loadSearchIndex(): Promise<SearchIndex> {
   if (!indexPromise) {
     indexPromise = fetch("/search-index.json")
@@ -65,6 +65,35 @@ function normalizeParams(params: ExplorerParams): ExplorerParams {
 }
 
 /**
+ * Folds a loose facet value ("Liam", " liam ") onto the matching option's
+ * value. Returns "" when nothing matches.
+ */
+function canonicalOption(options: FilterOption[], value: string): string {
+  const needle = normalizeText(value);
+  if (!needle) return "";
+  const match = options.find(
+    (option) => normalizeText(option.value) === needle || normalizeText(option.label) === needle,
+  );
+  return match ? match.value : "";
+}
+
+/** Every category in the archive with its post count, keyed by normalizeText. */
+function buildTopicLookup(index: SearchIndex | null): Map<string, FilterOption> {
+  const lookup = new Map<string, FilterOption>();
+  if (!index) return lookup;
+  for (const doc of index.docs as SearchDocument[]) {
+    for (const category of doc.categories ?? []) {
+      const key = normalizeText(category);
+      if (!key) continue;
+      const hit = lookup.get(key);
+      if (hit) hit.count += 1;
+      else lookup.set(key, { value: category, label: category, count: 1 });
+    }
+  }
+  return lookup;
+}
+
+/**
  * Reports the URL's query string to the explorer. It lives behind its own
  * Suspense boundary so the server-rendered listing stays in the static HTML,
  * and it re-fires on client-side navigation (a card's series chip, back and
@@ -86,7 +115,9 @@ function explorerUrl({ q, series, author, topic }: ExplorerParams): string {
   if (author) params.set("author", author);
   if (topic) params.set("topic", topic);
   const search = params.toString();
-  return `${window.location.pathname}${search ? `?${search}` : ""}`;
+  // Canonical listing URL, so a search started on /blog/page/2/ is not a
+  // second URL for the same results: it rewrites to /blog/?q=… instead.
+  return `/blog/${search ? `?${search}` : ""}`;
 }
 
 interface FilterSelectProps {
@@ -153,6 +184,19 @@ export default function BlogExplorer({ totalPosts, series, authors, topics, chil
     setPage(1);
   }, []);
 
+  /** Applies a full parameter set from state changes and mirrors it in the URL. */
+  const commitParams = useCallback(
+    (next: ExplorerParams) => {
+      setQuery(next.q);
+      setSelectedSeries(next.series);
+      setSelectedAuthor(next.author);
+      setSelectedTopic(next.topic);
+      setPage(1);
+      writeUrl(next);
+    },
+    [writeUrl],
+  );
+
   const active = query.trim() !== "" || selectedSeries !== "" || selectedAuthor !== "" || selectedTopic !== "";
 
   useEffect(() => {
@@ -180,6 +224,40 @@ export default function BlogExplorer({ totalPosts, series, authors, topics, chil
     });
   }, [index, query, selectedSeries, selectedAuthor, selectedTopic]);
 
+  /** Every category in the archive, so a valid topic outside the top 24 still resolves. */
+  const topicLookup = useMemo(() => buildTopicLookup(index), [index]);
+
+  const topicOptions = useMemo(() => {
+    if (!selectedTopic || topics.some((option) => option.value === selectedTopic)) return topics;
+    const hit = topicLookup.get(normalizeText(selectedTopic));
+    if (!hit) return topics;
+    return [...topics, hit].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+  }, [topics, selectedTopic, topicLookup]);
+
+  // URL facet values arrive loose ("Liam", "topic=ai"). Fold them onto the
+  // option values and drop anything the archive does not have, so a stale
+  // link lands on the full listing instead of zero results.
+  useEffect(() => {
+    if (!selectedSeries && !selectedAuthor && !selectedTopic) return;
+
+    const nextSeries = selectedSeries ? canonicalOption(series, selectedSeries) : "";
+    const nextAuthor = selectedAuthor ? canonicalOption(authors, selectedAuthor) : "";
+    let nextTopic = selectedTopic;
+
+    if (selectedTopic) {
+      const known = canonicalOption(topics, selectedTopic);
+      if (known) nextTopic = known;
+      else if (index) {
+        const hit = topicLookup.get(normalizeText(selectedTopic));
+        nextTopic = hit ? hit.value : "";
+      }
+    }
+
+    if (nextSeries !== selectedSeries || nextAuthor !== selectedAuthor || nextTopic !== selectedTopic) {
+      commitParams({ q: query, series: nextSeries, author: nextAuthor, topic: nextTopic });
+    }
+  }, [selectedSeries, selectedAuthor, selectedTopic, query, index, series, authors, topics, topicLookup, commitParams]);
+
   const totalResults = results.length;
   const pageCount = Math.max(1, Math.ceil(totalResults / PAGE_SIZE));
   const safePage = Math.min(page, pageCount);
@@ -187,12 +265,7 @@ export default function BlogExplorer({ totalPosts, series, authors, topics, chil
 
   function updateParams(changes: Partial<ExplorerParams>) {
     const next: ExplorerParams = { q: query, series: selectedSeries, author: selectedAuthor, topic: selectedTopic, ...changes };
-    setQuery(next.q);
-    setSelectedSeries(next.series);
-    setSelectedAuthor(next.author);
-    setSelectedTopic(next.topic);
-    setPage(1);
-    writeUrl(next);
+    commitParams(next);
   }
 
   function clearAll() {
@@ -258,7 +331,7 @@ export default function BlogExplorer({ totalPosts, series, authors, topics, chil
             label="Topic"
             value={selectedTopic}
             allLabel="All topics"
-            options={topics}
+            options={topicOptions}
             onChange={(value) => updateParams({ topic: value })}
           />
         </div>
@@ -266,19 +339,30 @@ export default function BlogExplorer({ totalPosts, series, authors, topics, chil
 
       {active ? (
         <div className="mt-8">
-          <p
-            className="font-mono text-xs uppercase tracking-[0.14em] text-foreground-tertiary"
-            role="status"
-            aria-live="polite"
-          >
-            {indexFailed
-              ? "Search is unavailable right now. Clear to go back to the latest dispatches."
-              : !index
-                ? "Loading the index…"
-                : totalResults === 0
-                  ? "No dispatches match"
-                  : `${totalResults.toLocaleString()} ${totalResults === 1 ? "dispatch" : "dispatches"} found`}
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p
+              className="font-mono text-xs uppercase tracking-[0.14em] text-foreground-tertiary"
+              role="status"
+              aria-live="polite"
+            >
+              {indexFailed
+                ? "Search is unavailable right now."
+                : !index
+                  ? "Loading the index…"
+                  : totalResults === 0
+                    ? "No dispatches match"
+                    : `${totalResults.toLocaleString()} ${totalResults === 1 ? "dispatch" : "dispatches"} found`}
+            </p>
+            {indexFailed && (
+              <button
+                type="button"
+                onClick={() => setIndexFailed(false)}
+                className="rounded-md border border-hairline bg-panel px-2.5 py-1 text-xs text-foreground-secondary transition-colors hover:border-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                Try again
+              </button>
+            )}
+          </div>
 
           {index && totalResults === 0 && (
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-foreground-secondary">

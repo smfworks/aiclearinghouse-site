@@ -78,6 +78,51 @@ test("quoted phrases must appear next to each other", () => {
   assert.deepEqual(searchPosts(docs, { q: '"dgx spark"' }).map((d) => d.slug), ["together"]);
 });
 
+test("quoted phrases match whole words only, never substrings", () => {
+  const docs = [
+    doc({ slug: "clarity", title: "Absolute clarity", excerpt: "x" }),
+    doc({ slug: "category", excerpt: "Pick the category first" }),
+    doc({ slug: "cat", excerpt: "Feed the cat tonight" }),
+  ];
+  assert.deepEqual(searchPosts(docs, { q: '"cl"' }), []);
+  assert.deepEqual(searchPosts(docs, { q: '"the cat"' }).map((d) => d.slug), ["cat"]);
+  // One word inside a longer word is not a hit: "rag" does not match "storage".
+  const storage = [doc({ slug: "storage", excerpt: "Cold storage discipline" })];
+  assert.deepEqual(searchPosts(storage, { q: '"rag"' }), []);
+});
+
+test("a phrase split across two fields or two segments is not a match", () => {
+  const split = doc({ slug: "split", title: "DGX notes", excerpt: "Spark tuning" });
+  assert.deepEqual(searchPosts([split], { q: '"dgx spark"' }), []);
+
+  // Headings are separate segments; a phrase cannot run from one into the next.
+  const twoHeadings = doc({ slug: "two", headings: "DGX notes · Spark tuning" });
+  assert.deepEqual(searchPosts([twoHeadings], { q: '"notes spark"' }), []);
+});
+
+test("a phrase that appears only in tags or categories still matches", () => {
+  const tagged = doc({ slug: "tagged", title: "Bench notes", tags: ["dgx-spark"] });
+  assert.deepEqual(searchPosts([tagged], { q: '"dgx spark"' }).map((d) => d.slug), ["tagged"]);
+
+  const categorized = doc({ slug: "categorized", title: "Bench notes", categories: ["DGX Spark"] });
+  assert.deepEqual(searchPosts([categorized], { q: '"dgx spark"' }).map((d) => d.slug), ["categorized"]);
+});
+
+test("curly-quoted phrases are parsed like straight quotes", () => {
+  const docs = [doc({ slug: "curly", excerpt: "the dgx spark box" })];
+  assert.deepEqual(parseQuery("\u201cdgx spark\u201d").phrases, ["dgx spark"]);
+  assert.deepEqual(searchPosts(docs, { q: "\u201cdgx spark\u201d" }).map((d) => d.slug), ["curly"]);
+});
+
+test("a punctuation-only query behaves like an empty query", () => {
+  const docs = [
+    doc({ slug: "a", date: "2026-01-01" }),
+    doc({ slug: "b", date: "2026-02-01" }),
+  ];
+  assert.deepEqual(parseQuery("!!!"), { terms: [], phrases: [] });
+  assert.deepEqual(searchPosts(docs, { q: "!!!" }).map((d) => d.slug), ["b", "a"]);
+});
+
 test("hyphenated tags match when typed with or without the hyphen", () => {
   const docs = [doc({ slug: "tagged", title: "Bench notes", tags: ["dgx-spark"] })];
   assert.equal(searchPosts(docs, { q: "dgx-spark" }).length, 1);
@@ -105,6 +150,32 @@ test("equal scores break ties by date, newest first", () => {
   assert.deepEqual(searchPosts(docs, { q: "same" }).map((d) => d.slug), ["new", "old"]);
 });
 
+test("equal scores and dates break ties by slug, ascending", () => {
+  const docs = [
+    doc({ slug: "zeta", title: "Same words here", date: "2026-01-09" }),
+    doc({ slug: "alpha", title: "Same words here", date: "2026-01-09" }),
+  ];
+  assert.deepEqual(searchPosts(docs, { q: "same" }).map((d) => d.slug), ["alpha", "zeta"]);
+});
+
+test("facet values ignore case and space, and unknown values are dropped", () => {
+  const docs = [
+    doc({ slug: "a", series: "liam", author: "Liam", authorKey: "liam", categories: ["DGX Spark"], date: "2026-01-01" }),
+    doc({ slug: "b", series: "signal", author: "Nemo", authorKey: "nemo", categories: ["Inference"], date: "2026-02-01" }),
+  ];
+
+  assert.deepEqual(searchPosts(docs, { series: " Liam " }).map((d) => d.slug), ["a"]);
+  assert.deepEqual(searchPosts(docs, { series: "liam" }).map((d) => d.slug), ["a"]);
+  assert.deepEqual(searchPosts(docs, { author: "Liam" }).map((d) => d.slug), ["a"]);
+  assert.deepEqual(searchPosts(docs, { author: "liam" }).map((d) => d.slug), ["a"]);
+  assert.deepEqual(searchPosts(docs, { topic: "dgx spark" }).map((d) => d.slug), ["a"]);
+
+  // A facet value the archive does not have is ignored, not zero results.
+  assert.deepEqual(searchPosts(docs, { series: "nope" }).map((d) => d.slug), ["b", "a"]);
+  assert.deepEqual(searchPosts(docs, { author: "nobody" }).map((d) => d.slug), ["b", "a"]);
+  assert.deepEqual(searchPosts(docs, { topic: "nope" }).map((d) => d.slug), ["b", "a"]);
+});
+
 test("extractHeadings skips code fences and the repeated title", () => {
   const body = [
     "# Repeat the title",
@@ -124,6 +195,70 @@ test("extractHeadings skips code fences and the repeated title", () => {
   assert.equal(headings.includes("Repeat the title"), false);
   assert.match(headings, /What worked/);
   assert.match(headings, /Links and code/);
+});
+
+test("extractHeadings skips tilde fences too", () => {
+  const body = ["~~~", "# not a heading", "~~~", "", "## Real heading"].join("\n");
+  const headings = extractHeadings(body);
+  assert.equal(headings.includes("not a heading"), false);
+  assert.match(headings, /Real heading/);
+});
+
+test("each heading is capped at a word boundary, not the joined string", () => {
+  const long =
+    "A very long section heading that keeps going and going with plenty of words to spill past the limit for sure today";
+  const long2 =
+    "Another heading that should also be cut somewhere safe and not in the middle of a word at all whatsoever here";
+  const body = [`## ${long}`, "", "## Short one", "", `## ${long2}`].join("\n");
+  const parts = extractHeadings(body).split(" · ");
+
+  assert.equal(parts.length, 3);
+  assert.equal(parts[1], "Short one");
+  for (const part of parts) {
+    assert.ok(part.length <= 120, `heading is ${part.length} chars, over the 120 cap`);
+    assert.equal(part, part.trim());
+    // No half word: every piece ends on a whole word from the heading.
+    assert.match(part, /^[A-Za-z0-9 ,'’-]+$/);
+  }
+  assert.ok(long.startsWith(parts[0]), "first heading should be a prefix of the original");
+  assert.ok(parts[0].split(" ").includes(long.split(" ")[parts[0].split(" ").length - 1]));
+});
+
+test("the index is sorted by date, newest first, with slugs breaking same-day ties", () => {
+  const docs = buildSearchIndex(getAllBlogPosts()).docs;
+  for (let i = 1; i < docs.length; i += 1) {
+    const prev = docs[i - 1];
+    const cur = docs[i];
+    const ordered = prev.date > cur.date || (prev.date === cur.date && prev.slug < cur.slug);
+    assert.ok(ordered, `${prev.slug} (${prev.date}) should sort before ${cur.slug} (${cur.date})`);
+  }
+});
+
+test("a quoted phrase never matches a substring in the real archive", () => {
+  const index = buildSearchIndex(getAllBlogPosts());
+  const results = searchPosts(index.docs, { q: '"ai"' });
+
+  assert.ok(results.length > 0 && results.length < index.count);
+  // "One Message Waits Its Turn" has no "ai" inside a word any more: it matches
+  // because its category is "AI Agents", a whole word in a tag field.
+  const waits = results.find((entry) => /Waits Its Turn/i.test(entry.title));
+  assert.ok(waits, "expected the AI Agents post to match");
+  assert.equal(tokenize((waits.categories || []).join(" ")).includes("ai"), true);
+
+  for (const entry of results) {
+    const text = [
+      entry.title,
+      entry.excerpt,
+      entry.headings,
+      (entry.tags || []).join(" "),
+      (entry.categories || []).join(" "),
+      entry.author,
+      entry.authorKey,
+      entry.seriesLabel,
+      entry.series,
+    ].join(" ");
+    assert.ok(tokenize(text).includes("ai"), `${entry.slug} matched "ai" without the whole word`);
+  }
 });
 
 test("the real corpus indexes every post without shipping the body", () => {
