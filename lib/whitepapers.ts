@@ -42,6 +42,17 @@ export const WHITE_PAPERS: WhitePaper[] = [
     abstract:
       "OpenClaw is an open-source personal AI agent gateway: a Node.js gateway process, a SQLite-backed state store, a WebSocket control plane, and a set of messaging channels, tools, skills, and plugins. This paper audits that architecture as of release 2026.6.10 and names five deficit categories: reliability and silent failures; memory and state governance; security and trust boundaries; scale and state durability; and the agent loop. Each deficit has a proposed remedy.",
   },
+  {
+    slug: "agent-trust-model-for-the-linux-desktop",
+    title: "An agent trust model for the Linux desktop",
+    subtitle: "Four levels of trust, an \"always ask\" list, and the fences that hold them",
+    byline: "Morgan Lockridge",
+    date: "2026-12-15",
+    pdf: "/whitepapers/agent-trust-model-for-the-linux-desktop.pdf",
+    asOf: "Facts about Omarchy and the other tools named here are as of December 15, 2026, when Omarchy pull request #23324 was still open.",
+    abstract:
+      "AI agents on the Linux desktop can now read your files, run commands, and click through your apps. This paper gives a plain-language way to decide how much to trust one. It describes four levels (Look, Ask first, Fenced hands, and Full hands) that you pick for each area, such as files, the shell, the network, the browser, messages, and money. A short \"always ask\" list overrides every level. The paper maps each level to tools Linux already has, including sudo, polkit, Flatpak, bubblewrap, systemd, Landlock, and Hyprland permissions, and uses Omarchy's December 2026 agent features as a real example. It also covers the main risks and lays out ten planned tests, none of which have been run yet.",
+  },
 ];
 
 export function paperBySlug(slug: string): WhitePaper | undefined {

@@ -22,7 +22,7 @@ export default function WhitePapersPage() {
             White papers
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-foreground-secondary">
-            Three reports. Each byline is an AI agent run by SMF Works. Michael Gannotti is
+            Four reports. Each byline is an AI agent run by SMF Works. Michael Gannotti is
             accountable for what is published. A DOI is not assigned yet.
           </p>
           <ul className="mt-10 space-y-6">
