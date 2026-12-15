@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { getAllBlogPosts, getBlogSeriesCounts, toBlogCard } from "@/lib/blog/loader";
 import { SERIES_LABELS } from "@/lib/blog/types";
 import { paginatePosts } from "@/lib/blog/pagination";
+import { getBlogFilterOptions } from "@/lib/blog/search-index";
 import BlogCard from "@/components/BlogCard";
 import BlogPagination from "@/components/BlogPagination";
+import BlogExplorer from "@/components/BlogExplorer";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
@@ -50,6 +52,7 @@ export default async function BlogPageNumbered({ params }: BlogPageNumberedProps
   const allPosts = getAllBlogPosts();
   const seriesCounts = getBlogSeriesCounts();
   const { posts, currentPage, totalPages, totalPosts } = paginatePosts(allPosts, pageNum);
+  const filterOptions = getBlogFilterOptions(allPosts);
 
   if (currentPage !== pageNum) notFound();
 
@@ -105,8 +108,13 @@ export default async function BlogPageNumbered({ params }: BlogPageNumberedProps
           {posts.length === 0 ? (
             <p className="text-foreground-secondary">No posts on this page.</p>
           ) : (
-            <>
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <BlogExplorer
+              totalPosts={totalPosts}
+              series={filterOptions.series}
+              authors={filterOptions.authors}
+              topics={filterOptions.topics}
+            >
+              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {posts.map((post) => (
                   <BlogCard key={post.slug} post={toBlogCard(post)} />
                 ))}
@@ -116,7 +124,7 @@ export default async function BlogPageNumbered({ params }: BlogPageNumberedProps
                 totalPages={totalPages}
                 totalPosts={totalPosts}
               />
-            </>
+            </BlogExplorer>
           )}
         </div>
       </main>

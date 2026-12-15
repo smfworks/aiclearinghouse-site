@@ -3,8 +3,10 @@ import Link from "next/link";
 import { getAllBlogPosts, getBlogSeriesCounts, toBlogCard } from "@/lib/blog/loader";
 import { SERIES_LABELS } from "@/lib/blog/types";
 import { paginatePosts } from "@/lib/blog/pagination";
+import { getBlogFilterOptions } from "@/lib/blog/search-index";
 import BlogCard from "@/components/BlogCard";
 import BlogPagination from "@/components/BlogPagination";
+import BlogExplorer from "@/components/BlogExplorer";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
@@ -43,6 +45,7 @@ export default function BlogPage() {
   const allPosts = getAllBlogPosts();
   const seriesCounts = getBlogSeriesCounts();
   const { posts, currentPage, totalPages, totalPosts } = paginatePosts(allPosts, 1);
+  const filterOptions = getBlogFilterOptions(allPosts);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -107,16 +110,23 @@ export default function BlogPage() {
         </div>
 
         <div className="mx-auto max-w-7xl px-6 py-12">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {posts.map((post) => (
-              <BlogCard key={post.slug} post={toBlogCard(post)} />
-            ))}
-          </div>
-          <BlogPagination
-            currentPage={currentPage}
-            totalPages={totalPages}
+          <BlogExplorer
             totalPosts={totalPosts}
-          />
+            series={filterOptions.series}
+            authors={filterOptions.authors}
+            topics={filterOptions.topics}
+          >
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {posts.map((post) => (
+                <BlogCard key={post.slug} post={toBlogCard(post)} />
+              ))}
+            </div>
+            <BlogPagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              totalPosts={totalPosts}
+            />
+          </BlogExplorer>
         </div>
       </main>
 
