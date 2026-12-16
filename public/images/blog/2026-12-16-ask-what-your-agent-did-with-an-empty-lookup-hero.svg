@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" overflow="hidden" role="img">
+  <rect width="1200" height="630" fill="#0A1628"/>
+  <circle cx="1035" cy="96" r="228" fill="#C46A2E" opacity="0.14"/>
+  <circle cx="102" cy="566" r="168" fill="#E8B84A" opacity="0.10"/>
+  <rect x="64" y="46" width="1072" height="538" rx="28" fill="none" stroke="#E8B84A" stroke-opacity="0.28" stroke-width="2"/>
+
+  <!-- Empty tool result card -->
+  <rect x="112" y="132" width="424" height="366" rx="24" fill="#12263F" stroke="#E8B84A" stroke-opacity="0.60" stroke-width="3"/>
+  <rect x="152" y="174" width="146" height="18" rx="9" fill="#E8B84A" opacity="0.90"/>
+  <circle cx="496" cy="183" r="8" fill="#E07A3D" opacity="0.90"/>
+
+  <circle cx="158" cy="241" r="7" fill="#E07A3D" opacity="0.85"/>
+  <rect x="182" y="226" width="314" height="30" rx="11" fill="none" stroke="#E8B84A" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="7 9"/>
+  <circle cx="158" cy="289" r="7" fill="#E8B84A" opacity="0.55"/>
+  <rect x="182" y="274" width="314" height="30" rx="11" fill="none" stroke="#E8B84A" stroke-opacity="0.42" stroke-width="2" stroke-dasharray="7 9"/>
+  <circle cx="158" cy="337" r="7" fill="#E8B84A" opacity="0.50"/>
+  <rect x="182" y="322" width="252" height="30" rx="11" fill="none" stroke="#E8B84A" stroke-opacity="0.42" stroke-width="2" stroke-dasharray="7 9"/>
+  <circle cx="158" cy="385" r="7" fill="#E8B84A" opacity="0.42"/>
+  <rect x="182" y="370" width="300" height="30" rx="11" fill="none" stroke="#E8B84A" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="7 9"/>
+  <circle cx="158" cy="433" r="7" fill="#E8B84A" opacity="0.35"/>
+  <rect x="182" y="418" width="224" height="30" rx="11" fill="none" stroke="#E8B84A" stroke-opacity="0.30" stroke-width="2" stroke-dasharray="7 9"/>
+
+  <!-- Fork paths -->
+  <path d="M 546 300 C 606 300, 612 222, 676 222" fill="none" stroke="#E07A3D" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 10"/>
+  <path d="M 546 332 C 606 332, 612 446, 670 446" fill="none" stroke="#E8B84A" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 10"/>
+
+  <!-- Top branch: retry loop -->
+  <path d="M 730 208 A 66 66 0 1 1 775 292" fill="none" stroke="#E07A3D" stroke-width="10" stroke-linecap="round"/>
+  <polygon points="790,302 764,284 792,268" fill="#E07A3D"/>
+  <rect x="766" y="196" width="68" height="72" rx="12" fill="#12263F" stroke="#E8B84A" stroke-opacity="0.55" stroke-width="2.5"/>
+  <rect x="780" y="214" width="40" height="8" rx="4" fill="#E8B84A" opacity="0.80"/>
+  <rect x="780" y="232" width="26" height="8" rx="4" fill="#E8B84A" opacity="0.45"/>
+  <rect x="780" y="248" width="34" height="8" rx="4" fill="#E07A3D" opacity="0.70"/>
+
+  <!-- Bottom branch: answer disc with a hollow middle bar -->
+  <circle cx="776" cy="446" r="84" fill="#12263F" stroke="#E8B84A" stroke-opacity="0.70" stroke-width="4"/>
+  <rect x="722" y="403" width="108" height="16" rx="8" fill="#E8B84A" opacity="0.90"/>
+  <rect x="722" y="434" width="108" height="16" rx="8" fill="none" stroke="#E07A3D" stroke-width="3" stroke-dasharray="7 8"/>
+  <rect x="722" y="465" width="72" height="16" rx="8" fill="#E07A3D" opacity="0.85"/>
+
+  <!-- Right-side context bars -->
+  <rect x="930" y="212" width="170" height="16" rx="8" fill="#E8B84A" opacity="0.45"/>
+  <rect x="930" y="244" width="118" height="16" rx="8" fill="#E8B84A" opacity="0.30"/>
+  <rect x="930" y="276" width="146" height="16" rx="8" fill="#E07A3D" opacity="0.42"/>
+  <rect x="930" y="402" width="170" height="16" rx="8" fill="#E8B84A" opacity="0.45"/>
+  <rect x="930" y="434" width="100" height="16" rx="8" fill="#E07A3D" opacity="0.50"/>
+  <circle cx="1078" cy="410" r="8" fill="#E8B84A" opacity="0.55"/>
+  <circle cx="1058" cy="442" r="8" fill="#E07A3D" opacity="0.75"/>
+</svg>
