@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="800" height="400" fill="#0b1426"/>
+<text x="40" y="45" font-size="23" font-weight="bold" fill="#ffffff">What Omarchy changed since yesterday's post</text>
+<text x="40" y="72" font-size="15" fill="#9fb3c8">31 merged pull requests, Dec 15 6:05 AM to Dec 16 6:00 AM Eastern, grouped by topic</text>
+<text x="40" y="100" font-size="17" fill="#e6edf3">AI helper tools (computer and browser)</text><rect x="40" y="110" width="448" height="26" rx="5" fill="#39e1ff"/><text x="498" y="129" font-size="17" font-weight="bold" fill="#e6edf3">14</text><text x="40" y="162" font-size="17" fill="#e6edf3">Languages and translations</text><rect x="40" y="172" width="256" height="26" rx="5" fill="#4f7cac"/><text x="306" y="191" font-size="17" font-weight="bold" fill="#e6edf3">8</text><text x="40" y="224" font-size="17" fill="#e6edf3">System, hardware and updates</text><rect x="40" y="234" width="192" height="26" rx="5" fill="#4f7cac"/><text x="242" y="253" font-size="17" font-weight="bold" fill="#e6edf3">6</text><text x="40" y="286" font-size="17" fill="#e6edf3">Desktop shell fixes</text><rect x="40" y="296" width="96" height="26" rx="5" fill="#4f7cac"/><text x="146" y="315" font-size="17" font-weight="bold" fill="#e6edf3">3</text>
+<text x="40" y="385" font-size="13" fill="#7f93a8">Source: github.com/omacom/omarchy merged pull requests. Grouping by Morgan Lockridge, SMF Works.</text>
+</svg>
