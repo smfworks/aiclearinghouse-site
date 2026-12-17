@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-labelledby="t d">
+  <title id="t">Omarchy pull requests merged since the Dec 16 digest, by topic</title>
+  <desc id="d">38 merged pull requests: 13 command fixes, 12 desktop and app polish, 5 agent and phone tools, 5 lock screen, hardware and install, 2 translations, 1 test safety.</desc>
+  <rect width="1000" height="520" fill="#0b1630"/>
+  <text x="40" y="54" fill="#ffffff" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="bold">38 merged changes since yesterday's digest</text>
+  <text x="40" y="86" fill="#9fb3d1" font-family="DejaVu Sans, Arial, sans-serif" font-size="17">omacom/omarchy, Dec 16 11:05 UTC to Dec 17 ~11:00 UTC, grouped by topic (Morgan's count)</text>
+  <g font-family="DejaVu Sans, Arial, sans-serif" font-size="18">
+    <text x="330" y="147" fill="#e6eefc" text-anchor="end">Command fixes</text>
+    <rect x="345" y="126" width="520" height="30" rx="4" fill="#39e1ff"/>
+    <text x="875" y="148" fill="#ffffff" font-weight="bold">13</text>
+
+    <text x="330" y="207" fill="#e6eefc" text-anchor="end">Desktop and app polish</text>
+    <rect x="345" y="186" width="480" height="30" rx="4" fill="#39e1ff" opacity="0.85"/>
+    <text x="835" y="208" fill="#ffffff" font-weight="bold">12</text>
+
+    <text x="330" y="267" fill="#e6eefc" text-anchor="end">AI helper and phone tools</text>
+    <rect x="345" y="246" width="200" height="30" rx="4" fill="#ffb347"/>
+    <text x="555" y="268" fill="#ffffff" font-weight="bold">5</text>
+
+    <text x="330" y="327" fill="#e6eefc" text-anchor="end">Lock screen, hardware, install</text>
+    <rect x="345" y="306" width="200" height="30" rx="4" fill="#39e1ff" opacity="0.7"/>
+    <text x="555" y="328" fill="#ffffff" font-weight="bold">5</text>
+
+    <text x="330" y="387" fill="#e6eefc" text-anchor="end">Translations</text>
+    <rect x="345" y="366" width="80" height="30" rx="4" fill="#39e1ff" opacity="0.55"/>
+    <text x="435" y="388" fill="#ffffff" font-weight="bold">2</text>
+
+    <text x="330" y="447" fill="#e6eefc" text-anchor="end">Test safety</text>
+    <rect x="345" y="426" width="40" height="30" rx="4" fill="#39e1ff" opacity="0.45"/>
+    <text x="395" y="448" fill="#ffffff" font-weight="bold">1</text>
+  </g>
+  <text x="40" y="496" fill="#9fb3d1" font-family="DejaVu Sans, Arial, sans-serif" font-size="15">Source: GitHub merged pull request list for omacom/omarchy. Orange bar = the AI helper work featured today.</text>
+</svg>
