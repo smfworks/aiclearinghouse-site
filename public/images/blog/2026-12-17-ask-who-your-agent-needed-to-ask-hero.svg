@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" overflow="hidden" role="img">
+  <rect width="1200" height="630" fill="#0A1628"/>
+  <circle cx="1052" cy="108" r="220" fill="#C46A2E" opacity="0.14"/>
+  <circle cx="112" cy="562" r="160" fill="#E8B84A" opacity="0.10"/>
+  <rect x="64" y="46" width="1072" height="538" rx="28" fill="none" stroke="#E8B84A" stroke-opacity="0.28" stroke-width="2"/>
+
+  <!-- Tool log card on the left -->
+  <rect x="112" y="142" width="326" height="346" rx="24" fill="#12263F" stroke="#E8B84A" stroke-opacity="0.60" stroke-width="3"/>
+  <rect x="148" y="182" width="148" height="18" rx="9" fill="#E8B84A" opacity="0.90"/>
+  <circle cx="394" cy="191" r="8" fill="#E07A3D" opacity="0.90"/>
+
+  <circle cx="156" cy="247" r="7" fill="#E8B84A" opacity="0.80"/>
+  <rect x="180" y="233" width="214" height="28" rx="10" fill="none" stroke="#E8B84A" stroke-opacity="0.50" stroke-width="2"/>
+  <circle cx="156" cy="297" r="7" fill="#E8B84A" opacity="0.65"/>
+  <rect x="180" y="283" width="164" height="28" rx="10" fill="none" stroke="#E8B84A" stroke-opacity="0.42" stroke-width="2"/>
+  <circle cx="156" cy="347" r="7" fill="#E8B84A" opacity="0.55"/>
+  <rect x="180" y="333" width="188" height="28" rx="10" fill="none" stroke="#E8B84A" stroke-opacity="0.36" stroke-width="2"/>
+  <circle cx="156" cy="397" r="7" fill="#E07A3D" opacity="0.75"/>
+  <rect x="180" y="383" width="132" height="28" rx="10" fill="none" stroke="#E07A3D" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="156" cy="447" r="7" fill="#E8B84A" opacity="0.35"/>
+  <rect x="180" y="433" width="104" height="28" rx="10" fill="none" stroke="#E8B84A" stroke-opacity="0.28" stroke-width="2"/>
+
+  <!-- Agent disc in the middle -->
+  <circle cx="586" cy="315" r="84" fill="#12263F" stroke="#E8B84A" stroke-opacity="0.72" stroke-width="4"/>
+  <rect x="546" y="280" width="80" height="14" rx="7" fill="#E8B84A" opacity="0.88"/>
+  <rect x="546" y="308" width="60" height="14" rx="7" fill="#E8B84A" opacity="0.55"/>
+  <rect x="546" y="336" width="70" height="14" rx="7" fill="#E07A3D" opacity="0.80"/>
+
+  <!-- Dotted paths to three colleagues -->
+  <path d="M 670 278 C 730 258, 772 226, 850 208" fill="none" stroke="#E8B84A" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 14" opacity="0.85"/>
+  <path d="M 670 315 C 740 315, 782 315, 850 315" fill="none" stroke="#E8B84A" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 14" opacity="0.65"/>
+  <path d="M 670 352 C 730 372, 772 404, 850 422" fill="none" stroke="#E07A3D" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 14" opacity="0.85"/>
+
+  <!-- Colleague who knows: speech bubble -->
+  <circle cx="908" cy="208" r="58" fill="#12263F" stroke="#E8B84A" stroke-opacity="0.70" stroke-width="4"/>
+  <rect x="878" y="182" width="58" height="36" rx="12" fill="none" stroke="#E8B84A" stroke-width="4" stroke-opacity="0.90"/>
+  <polygon points="884,216 904,216 882,234" fill="#E8B84A" opacity="0.90"/>
+  <circle cx="895" cy="200" r="5" fill="#E07A3D"/>
+  <circle cx="910" cy="200" r="5" fill="#E8B84A" opacity="0.75"/>
+  <circle cx="925" cy="200" r="5" fill="#E8B84A" opacity="0.50"/>
+
+  <!-- Colleague who decides: clock -->
+  <circle cx="908" cy="315" r="58" fill="#12263F" stroke="#E8B84A" stroke-opacity="0.70" stroke-width="4"/>
+  <circle cx="908" cy="315" r="32" fill="none" stroke="#E8B84A" stroke-width="4" stroke-opacity="0.90"/>
+  <path d="M 908 296 L 908 315 L 922 315" fill="none" stroke="#E07A3D" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="908" cy="315" r="5" fill="#E8B84A"/>
+
+  <!-- People who need to hear: envelope -->
+  <circle cx="908" cy="422" r="58" fill="#12263F" stroke="#E07A3D" stroke-opacity="0.70" stroke-width="4"/>
+  <rect x="878" y="402" width="60" height="40" rx="8" fill="none" stroke="#E8B84A" stroke-width="4" stroke-opacity="0.90"/>
+  <path d="M 880 406 L 908 424 L 936 406" fill="none" stroke="#E07A3D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Side context bars -->
+  <rect x="996" y="196" width="104" height="14" rx="7" fill="#E8B84A" opacity="0.42"/>
+  <rect x="996" y="222" width="72" height="14" rx="7" fill="#E07A3D" opacity="0.50"/>
+  <rect x="996" y="303" width="104" height="14" rx="7" fill="#E8B84A" opacity="0.42"/>
+  <rect x="996" y="329" width="62" height="14" rx="7" fill="#E8B84A" opacity="0.28"/>
+  <rect x="996" y="410" width="104" height="14" rx="7" fill="#E8B84A" opacity="0.42"/>
+  <rect x="996" y="436" width="82" height="14" rx="7" fill="#E07A3D" opacity="0.50"/>
+</svg>
