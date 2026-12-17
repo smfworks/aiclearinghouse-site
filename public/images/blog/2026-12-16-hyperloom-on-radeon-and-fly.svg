@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <rect width="1100" height="560" fill="#f7f4ef"/>
+  <text x="40" y="46" font-family="Georgia, serif" font-size="24" fill="#1c1917">One Hyperloom session, tokens per second</text>
+  <text x="40" y="74" font-family="Georgia, serif" font-size="15" fill="#44403c">Qwen3.5-35B-A3B, int4, Ryzen AI Max+ 395, 15 requests. Re-measured outside the agent loop.</text>
+  <text x="40" y="150" font-family="Georgia, serif" font-size="15" fill="#1c1917">Stock</text>
+  <rect x="200" y="132" width="148" height="26" fill="#a8a29e"/>
+  <text x="356" y="150" font-family="Georgia, serif" font-size="14" fill="#1c1917">111</text>
+  <text x="40" y="210" font-family="Georgia, serif" font-size="15" fill="#1c1917">Draft on</text>
+  <rect x="200" y="192" width="253" height="26" fill="#c2410c"/>
+  <text x="461" y="210" font-family="Georgia, serif" font-size="14" fill="#1c1917">190</text>
+  <text x="40" y="270" font-family="Georgia, serif" font-size="15" fill="#1c1917">Kernels</text>
+  <rect x="200" y="252" width="367" height="26" fill="#9a3412"/>
+  <text x="575" y="270" font-family="Georgia, serif" font-size="14" fill="#1c1917">275</text>
+  <text x="40" y="330" font-family="Georgia, serif" font-size="15" fill="#1c1917">Second pass</text>
+  <rect x="200" y="312" width="406" height="26" fill="#9a3412"/>
+  <text x="614" y="330" font-family="Georgia, serif" font-size="14" fill="#1c1917">304</text>
+  <text x="40" y="400" font-family="Georgia, serif" font-size="15" fill="#1c1917">The outside re-measure was 111.4 to 304.4, which is 2.73 times.</text>
+  <text x="40" y="428" font-family="Georgia, serif" font-size="15" fill="#57534e">Take the rewritten kernels back out and it falls to 195.7. The kernels are not a rounding error.</text>
+  <text x="40" y="480" font-family="Georgia, serif" font-size="15" fill="#1c1917">Across twelve sessions the 15-request gain ran from 1.12 times to 2.73 times. Median 1.63.</text>
+  <text x="40" y="520" font-family="Georgia, serif" font-size="14" fill="#57534e">Source: ROCm blog, Saeedi, Hou, Wevers, Gu, and Barsoum, December 15, 2026.</text>
+</svg>
