@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" role="img" aria-labelledby="title desc">
+  <title id="title">34 merged Omarchy pull requests by topic (Dec 17–18, 2026)</title>
+  <desc id="desc">Horizontal bar chart showing 34 merged pull requests in omacom/omarchy since Dec 17 11:00 UTC: CLI safety, themes and guardrails (9), Translations (8), Tailscale bridging and networking (5), Multi-account Gemini and agy (5), Desktop AI safety, voice and actions (4), and Wi-Fi and laptop hardware (3).</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1324"/>
+      <stop offset="100%" stop-color="#111d36"/>
+    </linearGradient>
+    <linearGradient id="barPrimary" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22b8cf"/>
+      <stop offset="100%" stop-color="#39e1ff"/>
+    </linearGradient>
+    <linearGradient id="barHighlight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38d9a9"/>
+      <stop offset="100%" stop-color="#63e6be"/>
+    </linearGradient>
+    <linearGradient id="barMuted" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4c6ef5"/>
+      <stop offset="100%" stop-color="#748ffc"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="430" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="878" height="428" rx="15" fill="none" stroke="#1f3154" stroke-width="2"/>
+
+  <text x="36" y="46" fill="#f1f5f9" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700">Omarchy merged pull requests by topic</text>
+  <text x="36" y="72" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">34 pull requests merged in omacom/omarchy · Dec 17 06:00 ET to Dec 18 06:05 ET</text>
+
+  <!-- Vertical grid lines (x=330 is 0, 48px per PR, max 10 -> x=810) -->
+  <g stroke="#1e2f4d" stroke-width="1">
+    <line x1="330" y1="96" x2="330" y2="366"/>
+    <line x1="426" y1="96" x2="426" y2="366" stroke-dasharray="4 4"/>
+    <line x1="522" y1="96" x2="522" y2="366" stroke-dasharray="4 4"/>
+    <line x1="618" y1="96" x2="618" y2="366" stroke-dasharray="4 4"/>
+    <line x1="714" y1="96" x2="714" y2="366" stroke-dasharray="4 4"/>
+    <line x1="810" y1="96" x2="810" y2="366" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- Axis ticks -->
+  <g fill="#64748b" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" text-anchor="middle">
+    <text x="330" y="388">0</text>
+    <text x="426" y="388">2</text>
+    <text x="522" y="388">4</text>
+    <text x="618" y="388">6</text>
+    <text x="714" y="388">8</text>
+    <text x="810" y="388">10</text>
+  </g>
+
+  <!-- Rows (44px pitch starting y=106, bar height 28px) -->
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">
+    <!-- Row 1: 9 -->
+    <text x="314" y="125" fill="#e2e8f0" text-anchor="end" font-weight="600">CLI safety, themes &amp; guardrails</text>
+    <rect x="330" y="106" width="432" height="28" rx="6" fill="url(#barPrimary)"/>
+    <text x="774" y="125" fill="#39e1ff" font-weight="700">9</text>
+
+    <!-- Row 2: 8 -->
+    <text x="314" y="169" fill="#cbd5e1" text-anchor="end">Translations</text>
+    <rect x="330" y="150" width="384" height="28" rx="6" fill="url(#barMuted)"/>
+    <text x="726" y="169" fill="#91a7ff" font-weight="700">8</text>
+
+    <!-- Row 3: 5 -->
+    <text x="314" y="213" fill="#e2e8f0" text-anchor="end" font-weight="600">Tailscale bridging &amp; networking</text>
+    <rect x="330" y="194" width="240" height="28" rx="6" fill="url(#barHighlight)"/>
+    <text x="582" y="213" fill="#63e6be" font-weight="700">5</text>
+
+    <!-- Row 4: 5 -->
+    <text x="314" y="257" fill="#e2e8f0" text-anchor="end" font-weight="600">Multi-account Gemini / agy</text>
+    <rect x="330" y="238" width="240" height="28" rx="6" fill="url(#barPrimary)"/>
+    <text x="582" y="257" fill="#39e1ff" font-weight="700">5</text>
+
+    <!-- Row 5: 4 -->
+    <text x="314" y="301" fill="#e2e8f0" text-anchor="end" font-weight="600">Desktop AI safety, voice &amp; actions</text>
+    <rect x="330" y="282" width="192" height="28" rx="6" fill="url(#barHighlight)"/>
+    <text x="534" y="301" fill="#63e6be" font-weight="700">4</text>
+
+    <!-- Row 6: 3 -->
+    <text x="314" y="345" fill="#e2e8f0" text-anchor="end" font-weight="600">Wi-Fi &amp; laptop hardware</text>
+    <rect x="330" y="326" width="144" height="28" rx="6" fill="url(#barPrimary)"/>
+    <text x="486" y="345" fill="#39e1ff" font-weight="700">3</text>
+  </g>
+
+  <text x="36" y="414" fill="#64748b" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">Source: GitHub omacom/omarchy merged PRs (2026-12-17 11:00 UTC to 2026-12-18 11:05 UTC)</text>
+</svg>
