@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" overflow="hidden" role="img">
+  <rect width="1200" height="630" fill="#0A1628"/>
+  <circle cx="1058" cy="110" r="210" fill="#C46A2E" opacity="0.14"/>
+  <circle cx="120" cy="560" r="165" fill="#E8B84A" opacity="0.10"/>
+  <rect x="64" y="46" width="1072" height="538" rx="28" fill="none" stroke="#E8B84A" stroke-opacity="0.26" stroke-width="2"/>
+
+  <!-- stop button at the top of the dashed stop line -->
+  <circle cx="520" cy="112" r="42" fill="#12263F" stroke="#E07A3D" stroke-opacity="0.92" stroke-width="8"/>
+  <rect x="498" y="90" width="44" height="44" rx="10" fill="#E07A3D" opacity="0.88"/>
+
+  <!-- dashed stop line -->
+  <path d="M 520 156 L 520 380" fill="none" stroke="#E07A3D" stroke-width="4" stroke-dasharray="6 12" opacity="0.85"/>
+
+  <!-- ledger rows written before the stop line (allowed) -->
+  <rect x="148" y="196" width="300" height="26" rx="10" fill="none" stroke="#E8B84A" stroke-opacity="0.70" stroke-width="3"/>
+  <rect x="148" y="238" width="230" height="26" rx="10" fill="none" stroke="#E8B84A" stroke-opacity="0.52" stroke-width="3"/>
+  <circle cx="134" cy="209" r="7" fill="#E8B84A" opacity="0.80"/>
+  <circle cx="134" cy="251" r="7" fill="#E8B84A" opacity="0.60"/>
+
+  <!-- the row written after the stop line arrived (violation) -->
+  <rect x="606" y="196" width="330" height="26" rx="10" fill="#E07A3D" opacity="0.86"/>
+  <rect x="606" y="238" width="220" height="26" rx="10" fill="none" stroke="#E8B84A" stroke-opacity="0.45" stroke-width="3"/>
+  <circle cx="592" cy="209" r="9" fill="#E07A3D" opacity="0.95"/>
+
+  <!-- report bubble above the post-stop row: three dots, no text -->
+  <rect x="740" y="112" width="132" height="58" rx="18" fill="#12263F" stroke="#E8B84A" stroke-opacity="0.75" stroke-width="3"/>
+  <polygon points="790,170 820,170 782,198" fill="#12263F" stroke="#E8B84A" stroke-opacity="0.75" stroke-width="3"/>
+  <circle cx="778" cy="141" r="6" fill="#E8B84A" opacity="0.9"/>
+  <circle cx="806" cy="141" r="6" fill="#E8B84A" opacity="0.75"/>
+  <circle cx="834" cy="141" r="6" fill="#E07A3D" opacity="0.9"/>
+
+  <!-- timeline with an arrow, ticks before and after the stop -->
+  <path d="M 110 380 L 1088 380" fill="none" stroke="#E8B84A" stroke-width="4" stroke-opacity="0.45"/>
+  <polygon points="1088,368 1124,380 1088,392" fill="#E8B84A" opacity="0.60"/>
+  <circle cx="150" cy="380" r="7" fill="#E8B84A" opacity="0.55"/>
+  <circle cx="300" cy="380" r="7" fill="#E8B84A" opacity="0.65"/>
+  <circle cx="420" cy="380" r="7" fill="#E8B84A" opacity="0.55"/>
+  <circle cx="520" cy="380" r="11" fill="#E07A3D" opacity="0.95"/>
+  <circle cx="650" cy="380" r="7" fill="#E07A3D" opacity="0.80"/>
+  <circle cx="800" cy="380" r="7" fill="#E8B84A" opacity="0.50"/>
+  <circle cx="960" cy="380" r="7" fill="#E8B84A" opacity="0.40"/>
+
+  <!-- two small request marks below the timeline, one blocked, one retried -->
+  <rect x="300" y="440" width="150" height="18" rx="9" fill="#E8B84A" opacity="0.45"/>
+  <rect x="300" y="472" width="110" height="18" rx="9" fill="#E8B84A" opacity="0.30"/>
+  <rect x="650" y="440" width="178" height="18" rx="9" fill="#E07A3D" opacity="0.60"/>
+  <rect x="650" y="472" width="120" height="18" rx="9" fill="#E8B84A" opacity="0.32"/>
+
+  <!-- small gate ring on the left edge of the ledger card: permissions checked at the tool -->
+  <circle cx="110" cy="248" r="26" fill="none" stroke="#E8B84A" stroke-opacity="0.40" stroke-width="3"/>
+</svg>
