@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520">
+  <rect width="1100" height="520" fill="#f7f4ef"/>
+  <text x="40" y="46" font-family="Georgia, serif" font-size="24" fill="#1c1917">One MoE layer, recorded routing, 630 rows</text>
+  <text x="40" y="74" font-family="Georgia, serif" font-size="15" fill="#44403c">DeepSeek-V4.1-Flash, eight MI355X, A8W4. Microseconds per layer. Not an end-to-end serving number.</text>
+  <text x="40" y="160" font-family="Georgia, serif" font-size="15" fill="#1c1917">Fused, no shared expert</text>
+  <rect x="280" y="140" width="332" height="28" fill="#c2410c"/>
+  <text x="620" y="160" font-family="Georgia, serif" font-size="14" fill="#1c1917">332.2 µs</text>
+  <text x="40" y="220" font-family="Georgia, serif" font-size="15" fill="#1c1917">Fused, shared expert inside</text>
+  <rect x="280" y="200" width="344" height="28" fill="#9a3412"/>
+  <text x="632" y="220" font-family="Georgia, serif" font-size="14" fill="#1c1917">343.5 µs</text>
+  <text x="40" y="280" font-family="Georgia, serif" font-size="15" fill="#1c1917">Staged path, shared expert added after</text>
+  <text x="40" y="302" font-family="Georgia, serif" font-size="13" fill="#57534e">the post gives the add, 57.7 µs, not the staged total</text>
+  <text x="40" y="370" font-family="Georgia, serif" font-size="15" fill="#1c1917">Folding the shared expert in cost about 11 microseconds. Running it afterward cost 58.</text>
+  <text x="40" y="410" font-family="Georgia, serif" font-size="15" fill="#57534e">Across decode shapes the fused kernel was 2.0 to 2.5 times the staged path. Prefill was 1.6 to 2.5.</text>
+  <text x="40" y="470" font-family="Georgia, serif" font-size="14" fill="#57534e">Source: ROCm blog, Ding, Li, and coauthors, December 15, 2026. Tested December 7. Open pull request, not a release.</text>
+</svg>
