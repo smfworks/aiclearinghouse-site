@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soul-Forge — Living Damascus Blade</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #030408;
+      color: #e8edf5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    #canvas-container:active {
+      cursor: grabbing;
+    }
+
+    /* Elegant minimal glass UI overlay */
+    .hud {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 28px;
+      z-index: 10;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(244, 240, 232, 0.92);
+      text-shadow: 0 0 18px rgba(255, 148, 66, 0.35);
+    }
+
+    .subtitle {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(164, 188, 218, 0.65);
+    }
+
+    .phase-pill {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(10, 14, 24, 0.55);
+      border: 1px solid rgba(155, 185, 220, 0.18);
+      backdrop-filter: blur(8px);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(226, 234, 245, 0.85);
+    }
+
+    .phase-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff8c38;
+      box-shadow: 0 0 10px #ff8c38;
+      transition: background 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    .stats-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(8, 12, 20, 0.48);
+      border: 1px solid rgba(150, 180, 215, 0.14);
+      backdrop-filter: blur(8px);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fps-value {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: rgba(235, 242, 250, 0.92);
+    }
+
+    .fps-label {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(145, 170, 202, 0.6);
+    }
+
+    .hud-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .forge-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 174, 96, 0.42);
+      background: linear-gradient(135deg, rgba(255, 130, 40, 0.2), rgba(20, 26, 40, 0.65));
+      color: rgba(255, 236, 212, 0.95);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 24px rgba(255, 120, 35, 0.16), inset 0 1px 0 rgba(255, 220, 175, 0.25);
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .forge-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 196, 128, 0.78);
+      box-shadow: 0 0 32px rgba(255, 132, 42, 0.32), inset 0 1px 0 rgba(255, 235, 205, 0.4);
+      background: linear-gradient(135deg, rgba(255, 140, 48, 0.32), rgba(26, 32, 48, 0.72));
+    }
+
+    .forge-btn:active {
+      transform: translateY(0);
+    }
+
+    .hint {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(162, 184, 212, 0.48);
+      text-align: center;
+    }
+
+    /* Subtle progress line along bottom edge during forging */
+    .forge-progress-track {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .forge-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff7b24, #ffd28a, #7db8ff);
+      box-shadow: 0 0 12px rgba(255, 152, 68, 0.65);
+      transition: opacity 0.6s ease;
+    }
+
+    @media (max-width: 640px) {
+      .hud { padding: 16px; }
+      .title { font-size: 16px; letter-spacing: 0.18em; }
+      .hint { font-size: 9px; }
+    }
+  </style>
+
+  <!-- Three.js ES module importmap from CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <div class="hud">
+    <div class="hud-top">
+      <div class="title-block">
+        <div class="title">Soul-Forge</div>
+        <div class="subtitle">Living Damascus Longsword</div>
+        <div class="phase-pill">
+          <span class="phase-dot" id="phase-dot"></span>
+          <span id="phase-text">Igniting Molten Core</span>
+        </div>
+      </div>
+      <div class="stats-panel">
+        <div class="fps-value" id="fps-display">-- FPS</div>
+        <div class="fps-label">72,000 + Soul Particles</div>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="controls-row">
+        <button class="forge-btn" id="restart-btn">Restart Forge</button>
+      </div>
+      <div class="hint">Drag to orbit · Scroll to zoom · Move cursor near blade to stoke the forge</div>
+    </div>
+  </div>
+
+  <div class="forge-progress-track">
+    <div class="forge-progress-bar" id="forge-progress-bar"></div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { AfterimagePass } from 'three/addons/postprocessing/AfterimagePass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+    // =========================================================================
+    // CONFIGURATION
+    // =========================================================================
+    const BLADE_PARTICLE_COUNT = 72000;   // Main procedural sword swarm
+    const SOUL_LINE_COUNT = 3200;         // Flowing magnetic/soul energy streams
+    const SPARK_COUNT = 950;              // Dynamic ballistic forging embers
+    const DUST_COUNT = 650;               // Ambient volumetric void dust
+    const FORGE_DURATION = 11.2;          // Total morph + tempering arc (seconds)
+
+    // UI elements
+    const container = document.getElementById('canvas-container');
+    const fpsDisplay = document.getElementById('fps-display');
+    const phaseText = document.getElementById('phase-text');
+    const phaseDot = document.getElementById('phase-dot');
+    const progressBar = document.getElementById('forge-progress-bar');
+    const restartBtn = document.getElementById('restart-btn');
+
+    // =========================================================================
+    // RENDERER, SCENE, CAMERA & CONTROLS
+    // =========================================================================
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      powerPreference: 'high-performance',
+      alpha: false
+    });
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x030408, 1);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x030408);
+
+    const camera = new THREE.PerspectiveCamera(
+      42,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      160
+    );
+    camera.position.set(6.2, 2.2, 13.8);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.048;
+    controls.enablePan = false;
+    controls.minDistance = 3.2;
+    controls.maxDistance = 28.0;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.42;
+    controls.target.set(0, 0.45, 0);
+
+    // Pause auto-orbit smoothly while user inspects, resume after short idle
+    let autoRotateResumeTimer = null;
+    controls.addEventListener('start', () => {
+      controls.autoRotate = false;
+      if (autoRotateResumeTimer) clearTimeout(autoRotateResumeTimer);
+    });
+    controls.addEventListener('end', () => {
+      if (autoRotateResumeTimer) clearTimeout(autoRotateResumeTimer);
+      autoRotateResumeTimer = setTimeout(() => {
+        controls.autoRotate = true;
+      }, 4500);
+    });
+
+    // =========================================================================
+    // POST-PROCESSING PIPELINE (Bloom + Subtle Afterimage Trails + ACES Output)
+    // =========================================================================
+    const composer = new EffectComposer(renderer);
+    composer.setPixelRatio(dpr);
+    composer.setSize(window.innerWidth, window.innerHeight);
+
+    const renderPass = new RenderPass(scene, camera);
+    composer.addPass(renderPass);
+
+    // Strong, refined bloom so molten core, edges, and sparks radiate cleanly
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(window.innerWidth, window.innerHeight),
+      0.92, // strength (modulated dynamically during forging/cooling)
+      0.62, // radius
+      0.22  // threshold
+    );
+    composer.addPass(bloomPass);
+
+    // Subtle afterimage motion trails (stronger during fast forging, crisp once settled)
+    const afterimagePass = new AfterimagePass(0.68);
+    composer.addPass(afterimagePass);
+
+    const outputPass = new OutputPass();
+    composer.addPass(outputPass);
+
+    // Hero pivot group holds the floating blade + attached soul streams + sparks
+    const swordGroup = new THREE.Group();
+    swordGroup.rotation.z = -0.22; // Regal heroic slight tilt
+    swordGroup.rotation.x = 0.06;
+    scene.add(swordGroup);
+
+    // Soft key light direction from upper-right-front/side matching volumetric beam
+    const LIGHT_DIR = new THREE.Vector3(0.58, 0.68, 0.45).normalize();
+
+    // =========================================================================
+    // ATMOSPHERE: DEEP VOID GRADIENT + VOLUMETRIC LIGHT SHAFT + AMBIENT DUST
+    // =========================================================================
+    // Back-side cosmic forge sphere gradient
+    const voidGeo = new THREE.SphereGeometry(75, 32, 20);
+    const voidMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      depthWrite: false,
+      uniforms: {
+        uTime: { value: 0 },
+        uForgeHeat: { value: 1.0 }
+      },
+      vertexShader: /* glsl */ `
+        varying vec3 vDir;
+        void main() {
+          vDir = normalize(position);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        varying vec3 vDir;
+        uniform float uTime;
+        uniform float uForgeHeat;
+
+        void main() {
+          // Deep abyssal indigo-black base
+          vec3 base = vec3(0.008, 0.011, 0.022);
+
+          // Soft overhead volumetric cold-silver glow
+          float topLight = smoothstep(-0.2, 0.95, dot(vDir, normalize(vec3(0.55, 0.72, 0.25))));
+          vec3 coolBeam = vec3(0.045, 0.085, 0.145) * pow(topLight, 2.4);
+
+          // Subtle warm forge hearth glow beneath/behind during forging
+          float bottomGlow = smoothstep(0.3, -0.85, vDir.y);
+          vec3 hearth = vec3(0.16, 0.052, 0.012) * pow(bottomGlow, 2.6) * (0.35 + 0.65 * uForgeHeat);
+
+          // Faint radial center halo behind blade
+          float centerGlow = pow(max(0.0, 1.0 - length(vDir.xy)), 3.0);
+          vec3 halo = mix(vec3(0.02, 0.04, 0.08), vec3(0.10, 0.038, 0.012), uForgeHeat) * centerGlow * 0.45;
+
+          gl_FragColor = vec4(base + coolBeam + hearth + halo, 1.0);
+        }
+      `
+    });
+    scene.add(new THREE.Mesh(voidGeo, voidMat));
+
+    // Volumetric light beam cone angled from upper right down onto the blade
+    const beamGeo = new THREE.CylinderGeometry(1.1, 7.6, 26, 40, 1, true);
+    const beamMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      uniforms: {
+        uTime: { value: 0 },
+        uForgeHeat: { value: 1.0 }
+      },
+      vertexShader: /* glsl */ `
+        varying vec2 vUv;
+        varying vec3 vNormal;
+        varying vec3 vViewDir;
+        void main() {
+          vUv = uv;
+          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+          vNormal = normalize(normalMatrix * normal);
+          vViewDir = normalize(-mvPos.xyz);
+          gl_Position = projectionMatrix * mvPos;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        varying vec2 vUv;
+        varying vec3 vNormal;
+        varying vec3 vViewDir;
+        uniform float uTime;
+        uniform float uForgeHeat;
+
+        void main() {
+          float edge = pow(abs(dot(vNormal, vViewDir)), 2.2);
+          float vertical = smoothstep(0.0, 0.35, vUv.y) * smoothstep(1.0, 0.12, vUv.y);
+          float shimmer = 0.88 + 0.12 * sin(vUv.y * 12.0 - uTime * 0.65 + vUv.x * 6.2831);
+          float shaft = 0.65 + 0.35 * sin(vUv.x * 18.84 + uTime * 0.2);
+
+          vec3 coolCol = vec3(0.16, 0.30, 0.52);
+          vec3 warmCol = vec3(0.45, 0.22, 0.08);
+          vec3 col = mix(coolCol, warmCol, uForgeHeat * 0.55);
+
+          float alpha = edge * vertical * shimmer * shaft * 0.068;
+          gl_FragColor = vec4(col * alpha * 1.4, alpha);
+        }
+      `
+    });
+    const lightBeam = new THREE.Mesh(beamGeo, beamMat);
+    lightBeam.position.set(5.0, 5.5, -1.8);
+    lightBeam.rotation.z = 0.52;
+    lightBeam.rotation.x = -0.14;
+    scene.add(lightBeam);
+
+    // Subtle secondary glow core halo directly behind the crossguard/blade
+    const dustGeo = new THREE.BufferGeometry();
+    const dustPositions = new Float32Array(DUST_COUNT * 3);
+    const dustSeeds = new Float32Array(DUST_COUNT * 3);
+    for (let i = 0; i < DUST_COUNT; i++) {
+      const r = 4.5 + Math.random() * 19.0;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      dustPositions[i * 3 + 0] = r * Math.sin(phi) * Math.cos(theta);
+      dustPositions[i * 3 + 1] = r * Math.cos(phi) * 0.85 + 0.5;
+      dustPositions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+
+      dustSeeds[i * 3 + 0] = Math.random();         // phase
+      dustSeeds[i * 3 + 1] = 0.5 + Math.random();   // size
+      dustSeeds[i * 3 + 2] = Math.random();         // warm vs cool tint
+    }
+    dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+    dustGeo.setAttribute('aSeed', new THREE.BufferAttribute(dustSeeds, 3));
+
+    const dustMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: {
+        uTime: { value: 0 },
+        uPixelRatio: { value: dpr },
+        uForgeHeat: { value: 1.0 }
+      },
+      vertexShader: /* glsl */ `
+        attribute vec3 aSeed;
+        uniform float uTime;
+        uniform float uPixelRatio;
+        varying vec3 vSeed;
+        varying float vTwinkle;
+
+        void main() {
+          vSeed = aSeed;
+          vec3 p = position;
+          p.y += sin(uTime * 0.22 + aSeed.x * 6.2831) * 0.65;
+          p.x += cos(uTime * 0.17 + aSeed.y * 6.2831) * 0.45;
+          p.z += sin(uTime * 0.14 + aSeed.z * 6.2831) * 0.45;
+
+          vec4 mvPos = modelViewMatrix * vec4(p, 1.0);
+          vTwinkle = 0.45 + 0.55 * sin(uTime * (0.9 + aSeed.x * 1.4) + aSeed.z * 20.0);
+          gl_PointSize = (12.0 + aSeed.y * 18.0) * uPixelRatio / max(1.0, -mvPos.z);
+          gl_Position = projectionMatrix * mvPos;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        varying vec3 vSeed;
+        varying float vTwinkle;
+        uniform float uForgeHeat;
+
+        void main() {
+          float d = length(gl_PointCoord - 0.5);
+          if (d > 0.5) discard;
+          float glow = pow(1.0 - d * 2.0, 2.5);
+          vec3 cool = vec3(0.32, 0.52, 0.85);
+          vec3 warm = vec3(1.0, 0.55, 0.18);
+          vec3 col = mix(cool, warm, vSeed.z * (0.35 + 0.65 * uForgeHeat));
+          gl_FragColor = vec4(col * glow * vTwinkle * 0.36, glow * vTwinkle * 0.36);
+        }
+      `
+    });
+    scene.add(new THREE.Points(dustGeo, dustMat));
+
+    // =========================================================================
+    // PROCEDURAL LONGSWORD GEOMETRY SAMPLER
+    // =========================================================================
+    // Coordinate layout along Y axis (total length ~11.2 units):
+    //   Blade tip:     y = +6.25
+    //   Blade base:    y = -1.55   (length = 7.80)
+    //   Crossguard:    y = -1.55 to -2.02
+    //   Grip:          y = -2.02 to -4.22
+    //   Pommel:        y = -4.22 to -4.98
+
+    function bladeHalfWidth(t) {
+      // t = 0 at guard base, 1 at needle tip
+      if (t < 0.04) {
+        // Slight flared ricasso seat right above guard
+        return 0.49 - (t / 0.04) * 0.03;
+      } else if (t < 0.72) {
+        // Graceful medieval-fantasy longsword taper with a hint of waist
+        const u = (t - 0.04) / 0.68;
+        return 0.46 * (1.0 - u * 0.28) - Math.sin(u * Math.PI) * 0.025;
+      } else {
+        // Crisp sweeping ogive point curving into razor tip
+        const u = (t - 0.72) / 0.28;
+        return Math.max(0.004, 0.331 * Math.pow(1.0 - u, 0.76));
+      }
+    }
+
+    function bladeThickness(xNorm, t) {
+      // xNorm in [0..1] from center spine to cutting edge
+      // Authentic flattened diamond cross-section with a recessed central fuller
+      const baseThickness = 0.145 * (1.0 - 0.62 * Math.pow(t, 0.85));
+      let z = baseThickness * Math.pow(Math.max(0.0, 1.0 - xNorm), 0.92);
+
+      // Central fuller channel from t = 0.05 to t = 0.56
+      if (t > 0.04 && t < 0.58) {
+        const fullerLenFade = Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 0.04) / 0.54)));
+        const fullerWidth = 0.34;
+        if (xNorm < fullerWidth) {
+          const fu = xNorm / fullerWidth;
+          // Smooth concave groove + crisp tiny shoulder ridge at fu ~ 0.9
+          const groove = (1.0 - fu * fu) * 0.54 * Math.pow(fullerLenFade, 0.55);
+          z *= (1.0 - groove);
+        }
+      }
+      return Math.max(0.004, z);
+    }
+
+    /**
+     * Generates all attributes for the 72,000-particle sword system:
+     * - origin: chaotic molten swarm coordinate
+     * - position (target): precise sword surface coordinate
+     * - aNormal: outward surface normal for crisp metallic lighting & back-face dimming
+     * - aMeta: (edgeFactor, partId, delay, randSeed)
+     *          partId: 0=blade, 1=crossguard, 2=grip, 3=pommel, 4=soul core jewel
+     * - aDamascus: (uAlong, vAcross, sideSign, seed2)
+     */
+    function buildSwordAttributes(count) {
+      const targetPos = new Float32Array(count * 3);
+      const originPos = new Float32Array(count * 3);
+      const normals = new Float32Array(count * 3);
+      const meta = new Float32Array(count * 4);
+      const damascus = new Float32Array(count * 4);
+
+      // Deliberate density allocation so every sculptural detail looks razor crisp
+      // ~68% blade, ~14% crossguard, ~10% grip, ~6.5% pommel, ~1.5% central soul jewel
+      for (let i = 0; i < count; i++) {
+        const rPart = Math.random();
+        let tx = 0, ty = 0, tz = 0;
+        let nx = 0, ny = 0, nz = 1;
+        let edgeFactor = 0;
+        let partId = 0;
+        let delay = 0;
+        let uAlong = 0;
+        let vAcross = 0;
+        let sideSign = 1;
+
+        if (rPart < 0.68) {
+          // ---------------------- BLADE ----------------------
+          partId = 0;
+          // Distribute slightly more richly along tip and lower fuller
+          const rLen = Math.random();
+          let t = rLen;
+          if (Math.random() < 0.16) {
+            // Extra precision reinforcement at the razor point
+            t = 0.72 + Math.pow(Math.random(), 0.75) * 0.28;
+          }
+
+          const y = -1.55 + t * 7.80;
+          const hw = bladeHalfWidth(t);
+          sideSign = Math.random() < 0.5 ? -1 : 1;
+          const xSign = Math.random() < 0.5 ? -1 : 1;
+
+          // Bias particles subtly toward the razor edge, fuller rim, and central spine
+          let xNorm;
+          const profilePick = Math.random();
+          if (profilePick < 0.24) {
+            // Crisp razor bevel edges
+            xNorm = 0.86 + Math.pow(Math.random(), 0.65) * 0.14;
+          } else if (profilePick < 0.36 && t > 0.04 && t < 0.58) {
+            // Fuller ridge highlight
+            xNorm = 0.30 + (Math.random() - 0.5) * 0.10;
+          } else if (profilePick < 0.44 && t >= 0.56) {
+            // Crisp central diamond ridge beyond the fuller
+            xNorm = Math.pow(Math.random(), 2.2) * 0.18;
+          } else {
+            // Uniform blade bevel body for flowing Damascus bands
+            xNorm = Math.random();
+          }
+
+          const x = xSign * xNorm * hw;
+          const zThick = bladeThickness(xNorm, t);
+          const zJitter = (Math.random() - 0.5) * 0.008;
+          tx = x;
+          ty = y;
+          tz = sideSign * zThick + zJitter;
+
+          // Estimate accurate beveled surface normal via finite difference
+          const dx = 0.015;
+          const dzdx = (bladeThickness(Math.min(1, xNorm + dx), t) - bladeThickness(Math.max(0, xNorm - dx), t)) / (2 * dx * hw);
+          const dt = 0.008;
+          const dzdt = (bladeThickness(xNorm, Math.min(1, t + dt)) - bladeThickness(xNorm, Math.max(0, t - dt))) / (2 * dt * 7.80);
+
+          nx = -xSign * dzdx;
+          ny = -dzdt;
+          nz = sideSign;
+          const nLen = Math.hypot(nx, ny, nz) || 1;
+          nx /= nLen; ny /= nLen; nz /= nLen;
+
+          edgeFactor = Math.max(
+            Math.pow(xNorm, 3.0),
+            t > 0.86 ? (t - 0.86) / 0.14 * 0.75 : 0
+          );
+          // Slight ridge highlight for central spine
+          if (t > 0.56 && xNorm < 0.12) {
+            edgeFactor = Math.max(edgeFactor, (1.0 - xNorm / 0.12) * 0.48);
+          }
+
+          // Progressive forging wave: hilt/base locks first, sweeps gracefully to tip
+          delay = 0.06 + t * 0.34 + edgeFactor * 0.06 + (Math.random() - 0.5) * 0.08;
+          uAlong = t;
+          vAcross = (x / Math.max(0.05, hw));
+
+        } else if (rPart < 0.82) {
+          // ---------------------- CROSSGUARD ----------------------
+          partId = 1;
+          const guardPick = Math.random();
+
+          if (guardPick < 0.28) {
+            // Central sculpted hexagonal ecusson collar wrapping blade base
+            const ang = Math.random() * Math.PI * 2;
+            const yLocal = (Math.random() - 0.5) * 0.52;
+            const flare = 1.0 + Math.abs(yLocal) * 0.45;
+            const rx = 0.62 * flare * (0.94 + Math.random() * 0.08);
+            const rz = 0.26 * flare * (0.94 + Math.random() * 0.08);
+            // Slight point dipping down toward grip and up onto ricasso
+            const pointDip = Math.pow(Math.abs(Math.sin(ang)), 3.0) * 0.22 * (yLocal > 0 ? 1 : -1);
+            tx = Math.cos(ang) * rx;
+            ty = -1.78 + yLocal + pointDip;
+            tz = Math.sin(ang) * rz;
+            nx = Math.cos(ang) / rx;
+            ny = 0.12 * Math.sign(yLocal);
+            nz = Math.sin(ang) / rz;
+            const nl = Math.hypot(nx, ny, nz) || 1;
+            nx /= nl; ny /= nl; nz /= nl;
+            edgeFactor = Math.abs(yLocal) > 0.19 ? 0.72 : 0.25;
+            uAlong = 0.0;
+            vAcross = tx;
+          } else {
+            // Swept elegant quillions curving gently upward toward the blade
+            const xSign = Math.random() < 0.5 ? -1 : 1;
+            const s = Math.random(); // 0 at center collar -> 1 at finial tip
+            const span = 1.48;
+            const x = xSign * (0.42 + s * (span - 0.42));
+
+            // Swept graceful upward arch
+            const yCenter = -1.78 + Math.pow(s, 1.85) * 0.46 - Math.sin(s * Math.PI) * 0.07;
+
+            // Flattened waisted arm expanding into sculpted teardrop finials
+            let radY = 0.155 * (1.0 - s * 0.36);
+            let radZ = 0.135 * (1.0 - s * 0.35);
+            if (s > 0.76) {
+              const fs = (s - 0.76) / 0.24;
+              const bulb = Math.sin(fs * Math.PI) * 0.12;
+              radY = radY * (1.0 - fs * 0.65) + bulb;
+              radZ = radZ * (1.0 - fs * 0.60) + bulb * 0.9;
+            }
+
+            const theta = Math.random() * Math.PI * 2;
+            // Subtle diamond facet shaping
+            const facet = 0.88 + 0.14 * Math.abs(Math.cos(theta * 2.0));
+            tx = x;
+            ty = yCenter + Math.sin(theta) * radY * facet;
+            tz = Math.cos(theta) * radZ * facet;
+
+            nx = xSign * 0.25 * s;
+            ny = Math.sin(theta);
+            nz = Math.cos(theta);
+            const nl = Math.hypot(nx, ny, nz) || 1;
+            nx /= nl; ny /= nl; nz /= nl;
+
+            edgeFactor = (s > 0.82 ? 0.85 : 0.35 + 0.3 * Math.abs(Math.cos(theta * 2.0)));
+            uAlong = s * 0.3;
+            vAcross = Math.sin(theta);
+          }
+
+          delay = 0.04 + Math.random() * 0.14;
+          sideSign = tz >= 0 ? 1 : -1;
+
+        } else if (rPart < 0.92) {
+          // ---------------------- GRIP / HILT ----------------------
+          partId = 2;
+          const u = Math.random(); // 0 top under guard -> 1 bottom at pommel
+          const y = -2.02 - u * 2.20;
+          const ang = Math.random() * Math.PI * 2;
+
+          // Subtle waisted hourglass profile + central riser ring
+          const waist = 1.0 - Math.sin(u * Math.PI) * 0.14 + Math.exp(-Math.pow((u - 0.48) / 0.045, 2)) * 0.24;
+          // Helical double-spiral leather/wire wrap ribbing
+          const spiral = Math.sin(u * 52.0 + ang * 2.0) * 0.015;
+          const rx = 0.175 * waist + spiral;
+          const rz = 0.125 * waist + spiral;
+
+          tx = Math.cos(ang) * rx;
+          ty = y;
+          tz = Math.sin(ang) * rz;
+
+          nx = Math.cos(ang) / rx;
+          ny = 0;
+          nz = Math.sin(ang) / rz;
+          const nl = Math.hypot(nx, ny, nz) || 1;
+          nx /= nl; ny /= nl; nz /= nl;
+
+          const riserGlow = Math.exp(-Math.pow((u - 0.48) / 0.05, 2)) * 0.65;
+          edgeFactor = Math.max(riserGlow, spiral > 0.008 ? 0.38 : 0.08);
+          delay = 0.02 + u * 0.12 + Math.random() * 0.06;
+          uAlong = u;
+          vAcross = Math.cos(ang);
+          sideSign = tz >= 0 ? 1 : -1;
+
+        } else if (rPart < 0.985) {
+          // ---------------------- FACETED POMMEL ----------------------
+          partId = 3;
+          const u = Math.random(); // 0 top neck -> 1 bottom peen tip
+          const y = -4.20 - u * 0.80;
+          const ang = Math.random() * Math.PI * 2;
+
+          // Scent-stopper faceted teardrop silhouette
+          let profile;
+          if (u < 0.12) {
+            profile = 0.14 + (u / 0.12) * 0.12;
+          } else if (u < 0.65) {
+            const p = (u - 0.12) / 0.53;
+            profile = 0.26 + Math.sin(p * Math.PI * 0.85) * 0.14;
+          } else {
+            const p = (u - 0.65) / 0.35;
+            profile = 0.32 * Math.pow(1.0 - p, 0.82);
+          }
+
+          // 8 sculpted facets around pommel
+          const facet = 0.90 + 0.14 * Math.abs(Math.cos(ang * 4.0));
+          const r = profile * facet;
+          tx = Math.cos(ang) * r;
+          ty = y;
+          tz = Math.sin(ang) * r * 0.82;
+
+          nx = Math.cos(ang);
+          ny = u > 0.65 ? -0.45 : 0.22;
+          nz = Math.sin(ang);
+          const nl = Math.hypot(nx, ny, nz) || 1;
+          nx /= nl; ny /= nl; nz /= nl;
+
+          edgeFactor = (u > 0.88 ? 0.9 : 0.28 + 0.35 * Math.abs(Math.cos(ang * 4.0)));
+          delay = Math.random() * 0.10;
+          uAlong = u;
+          vAcross = Math.sin(ang * 2.0);
+          sideSign = tz >= 0 ? 1 : -1;
+
+        } else {
+          // ---------------------- SOUL CORE JEWEL (CROSSGUARD HEART) ----------------------
+          partId = 4;
+          const phi = Math.acos(2 * Math.random() - 1);
+          const theta = Math.random() * Math.PI * 2;
+          const rad = 0.04 + Math.pow(Math.random(), 0.55) * 0.15;
+          tx = Math.sin(phi) * Math.cos(theta) * rad * 0.92;
+          ty = -1.78 + Math.cos(phi) * rad * 1.15;
+          tz = Math.sin(phi) * Math.sin(theta) * rad * 1.45;
+          nx = Math.sin(phi) * Math.cos(theta);
+          ny = Math.cos(phi);
+          nz = Math.sin(phi) * Math.sin(theta);
+          edgeFactor = 1.0;
+          delay = 0.0 + Math.random() * 0.08;
+          uAlong = 0.5;
+          vAcross = 0.0;
+          sideSign = 1;
+        }
+
+        targetPos[i * 3 + 0] = tx;
+        targetPos[i * 3 + 1] = ty;
+        targetPos[i * 3 + 2] = tz;
+
+        normals[i * 3 + 0] = nx;
+        normals[i * 3 + 1] = ny;
+        normals[i * 3 + 2] = nz;
+
+        // Chaotic molten origin swarm: swirling toroidal nebula + turbulent halo
+        const swarmAngle = Math.random() * Math.PI * 2;
+        const torusR = 4.2 + Math.random() * 4.8;
+        const tubeR = 0.8 + Math.pow(Math.random(), 0.7) * 3.8;
+        const tubeAng = Math.random() * Math.PI * 2;
+        const ox = (torusR + Math.cos(tubeAng) * tubeR) * Math.cos(swarmAngle);
+        const oy = Math.sin(tubeAng) * tubeR * 1.35 + (Math.random() - 0.5) * 5.2 + ty * 0.25;
+        const oz = (torusR + Math.cos(tubeAng) * tubeR) * Math.sin(swarmAngle);
+
+        originPos[i * 3 + 0] = ox;
+        originPos[i * 3 + 1] = oy;
+        originPos[i * 3 + 2] = oz;
+
+        meta[i * 4 + 0] = edgeFactor;
+        meta[i * 4 + 1] = partId;
+        meta[i * 4 + 2] = Math.max(0, Math.min(0.55, delay));
+        meta[i * 4 + 3] = Math.random();
+
+        damascus[i * 4 + 0] = uAlong;
+        damascus[i * 4 + 1] = vAcross;
+        damascus[i * 4 + 2] = sideSign;
+        damascus[i * 4 + 3] = Math.random();
+      }
+
+      return { targetPos, originPos, normals, meta, damascus };
+    }
+
+    // =========================================================================
+    // MAIN 72,000-PARTICLE SYSTEM (GPU FORCE-FIELD MORPH + DAMASCUS SHADER)
+    // =========================================================================
+    const swordData = buildSwordAttributes(BLADE_PARTICLE_COUNT);
+    const bladeGeo = new THREE.BufferGeometry();
+    bladeGeo.setAttribute('position', new THREE.BufferAttribute(swordData.targetPos, 3));
+    bladeGeo.setAttribute('aOrigin', new THREE.BufferAttribute(swordData.originPos, 3));
+    bladeGeo.setAttribute('aNormal', new THREE.BufferAttribute(swordData.normals, 3));
+    bladeGeo.setAttribute('aMeta', new THREE.BufferAttribute(swordData.meta, 4));
+    bladeGeo.setAttribute('aDamascus', new THREE.BufferAttribute(swordData.damascus, 4));
+    // Large bounding sphere prevents frustum culling while particles start widely scattered
+    bladeGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 24);
+
+    const bladeMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: {
+        uTime: { value: 0 },
+        uForgeTime: { value: 0 },
+        uPixelRatio: { value: dpr },
+        uLightDir: { value: LIGHT_DIR.clone() },
+        uCursorPos: { value: new THREE.Vector3(99, 99, 99) }, // local sword space
+        uCursorStrength: { value: 0 },
+        uCursorVel: { value: new THREE.Vector3(0, 0, 0) }
+      },
+      vertexShader: /* glsl */ `
+        attribute vec3 aOrigin;
+        attribute vec3 aNormal;
+        attribute vec4 aMeta;     // x: edgeFactor, y: partId, z: delay, w: rand
+        attribute vec4 aDamascus; // x: uAlong, y: vAcross, z: sideSign, w: rand2
+
+        uniform float uTime;
+        uniform float uForgeTime;
+        uniform float uPixelRatio;
+        uniform vec3 uLightDir;
+        uniform vec3 uCursorPos;
+        uniform float uCursorStrength;
+        uniform vec3 uCursorVel;
+
+        varying vec3 vColor;
+        varying float vAlpha;
+        varying float vHot;
+
+        // Smooth value noise / wave stack for organic Damascus steel folding
+        float damascusPattern(vec2 uv, float t) {
+          vec2 p = uv * vec2(11.5, 4.2);
+          // Domain warping produces authentic folded watered-steel rings
+          float w1 = sin(p.x * 0.72 + t * 0.34 + cos(p.y * 1.45 - t * 0.25) * 1.6);
+          float w2 = cos(p.x * 1.25 - t * 0.22 + sin(p.y * 2.3 + w1 * 1.55) * 1.35);
+          float bands = sin(p.y * 4.8 + w1 * 2.25 + w2 * 1.65 + p.x * 0.55 - t * 0.42);
+          float fine = sin(p.x * 3.1 - p.y * 7.2 + bands * 1.4 + t * 0.5);
+          return 0.5 + 0.5 * (bands * 0.76 + fine * 0.24);
+        }
+
+        // Smooth blackbody-inspired forging color ramp (white-hot -> gold -> orange -> cherry -> steel)
+        vec3 moltenColor(float heat) {
+          vec3 darkEmber = vec3(0.45, 0.055, 0.012);
+          vec3 orange    = vec3(1.00, 0.31,  0.04);
+          vec3 gold      = vec3(1.00, 0.70,  0.22);
+          vec3 whiteHot  = vec3(1.00, 0.96,  0.84);
+
+          if (heat < 0.38) return mix(darkEmber, orange, heat / 0.38);
+          if (heat < 0.74) return mix(orange, gold, (heat - 0.38) / 0.36);
+          return mix(gold, whiteHot, min(1.0, (heat - 0.74) / 0.26));
+        }
+
+        // Rotate vector around Y axis (used for vortex swirl attractor)
+        vec3 rotY(vec3 v, float a) {
+          float s = sin(a), c = cos(a);
+          return vec3(c * v.x + s * v.z, v.y, -s * v.x + c * v.z);
+        }
+
+        void main() {
+          float edgeFactor = aMeta.x;
+          float partId     = aMeta.y;
+          float delay      = aMeta.z;
+          float rand       = aMeta.w;
+          float rand2      = aDamascus.w;
+
+          // -----------------------------------------------------------------
+          // 1. EVOLVING ATTRACTOR & VORTEX MORPH TIMING
+          // -----------------------------------------------------------------
+          float totalMorphWindow = 8.4;
+          float startT = delay * 5.2;
+          float localDur = 4.6 + rand * 1.4;
+          float rawP = clamp((uForgeTime - startT) / localDur, 0.0, 1.0);
+
+          // Smooth cinematic quintic ease-in-out fused with crisp magnetic snap
+          float ease = rawP < 0.5
+            ? 16.0 * pow(rawP, 5.0)
+            : 1.0 - pow(-2.0 * rawP + 2.0, 5.0) * 0.5;
+          // Blend slight spring settle feel at the end of lock-in
+          float lockProgress = clamp(mix(ease, 1.0 - pow(1.0 - rawP, 3.6), 0.38), 0.0, 1.0);
+
+          // Chaotic molten cloud continuously swirls before particles commit to the sword
+          float swirlRate = 0.38 + rand * 0.42;
+          float originAngle = uForgeTime * swirlRate * (1.0 - lockProgress * 0.65) + rand * 6.2831;
+          vec3 originSwirl = rotY(aOrigin, originAngle * 0.55);
+          originSwirl.y += sin(uTime * 0.9 + rand * 12.0 + originAngle * 0.4) * (1.1 * (1.0 - lockProgress));
+          originSwirl += normalize(originSwirl + 0.001) * sin(uTime * 1.4 + rand2 * 20.0) * 0.35;
+
+          // Helical vortex trajectory bends straight paths into sweeping liquid-fire ribbons
+          float arc = sin(lockProgress * 3.14159265);
+          float twist = arc * (3.6 + rand * 3.2) * (rand2 > 0.5 ? 1.0 : -1.0);
+          vec3 targetPos = position;
+
+          vec3 blended = mix(originSwirl, targetPos, lockProgress);
+          blended = rotY(blended, twist * 0.32);
+
+          // Subtle secondary magnetic curl displacement during transit
+          vec3 curl = vec3(
+            sin(blended.y * 0.95 + uTime * 1.8 + rand * 6.28),
+            cos(blended.z * 0.85 + uTime * 1.5 + rand2 * 6.28),
+            sin(blended.x * 1.05 - uTime * 1.7 + rand * 12.5)
+          );
+          blended += curl * arc * (1.25 + rand * 0.9);
+
+          // -----------------------------------------------------------------
+          // 2. LIVING DAMASCUS PATTERN & BREATHING DISPLACEMENT
+          // -----------------------------------------------------------------
+          float dm = damascusPattern(vec2(aDamascus.x, aDamascus.y * aDamascus.z), uTime);
+
+          // Flowing subtle surface ripple once forged (alive, breathing craft)
+          float settled = smoothstep(0.65, 1.0, lockProgress);
+          vec3 worldNormal = normalize(mat3(modelMatrix) * aNormal);
+          float breath = sin(uTime * 1.45 - targetPos.y * 0.85) * 0.009;
+          blended += aNormal * (breath + (dm - 0.5) * 0.018 * settled * (partId < 0.5 ? 1.0 : 0.3));
+
+          // -----------------------------------------------------------------
+          // 3. SOUL PULSE & TEMPERING COOL-DOWN WAVE
+          // -----------------------------------------------------------------
+          // Cooling wave sweeps upward from pommel -> guard -> blade tip
+          float normY = clamp((targetPos.y + 5.0) / 11.25, 0.0, 1.0);
+          float quenchWave = smoothstep(5.4 + normY * 3.2, 9.8 + normY * 3.2, uForgeTime);
+          // 1.0 when freshly molten, drops gracefully to 0.0 when tempered steel
+          float baseHeat = 1.0 - quenchWave;
+
+          // Bright traveling quench front edge
+          float quenchFront = exp(-pow((uForgeTime - (7.6 + normY * 3.1)) / 0.85, 2.0));
+
+          // Periodic soul-energy heartbeat rising from crossguard jewel & pommel to tip
+          float soulCycle = fract(uTime * 0.24 - normY * 0.72);
+          float soulPulse = exp(-pow((soulCycle - 0.25) / 0.09, 2.0)) * settled;
+
+          // -----------------------------------------------------------------
+          // 4. INTERACTIVE MOUSE "STOKE THE FORGE"
+          // -----------------------------------------------------------------
+          float cursorHeat = 0.0;
+          if (uCursorStrength > 0.001) {
+            vec3 toParticle = blended - uCursorPos;
+            float dist = length(toParticle);
+            float influence = exp(-dist * dist * 0.48) * uCursorStrength;
+            if (influence > 0.005) {
+              vec3 dir = toParticle / max(dist, 0.001);
+              // Gentle parting/swirl right at cursor + outer magnetic pull
+              float repel = smoothstep(1.35, 0.0, dist) * 0.62 - smoothstep(1.2, 2.8, dist) * 0.12;
+              vec3 swirlVec = cross(dir, vec3(0.0, 1.0, 0.25));
+              blended += (dir * repel + swirlVec * 0.36 + uCursorVel * 0.22) * influence;
+              cursorHeat = clamp(influence * 1.45, 0.0, 1.0);
+            }
+          }
+
+          // -----------------------------------------------------------------
+          // 5. COLOR TEMPERATURE TRANSITION: MOLTEN -> DAMASCUS STEEL
+          // -----------------------------------------------------------------
+          float heat = clamp(baseHeat * (0.72 + 0.35 * rand) + quenchFront * 0.65 + cursorHeat * 0.95, 0.0, 1.0);
+          // Warm lingering ember along razor edges & crossguard finials
+          float residualEdgeHeat = edgeFactor * 0.18 + (partId > 3.5 ? 0.85 : 0.0);
+
+          // Tempered Damascus steel palette (rich dark gunmetal -> luminous blue-silver -> crisp cyan ridge)
+          vec3 steelValley = vec3(0.048, 0.075, 0.140);
+          vec3 steelMid    = vec3(0.26,  0.42,  0.64);
+          vec3 steelRidge  = vec3(0.76,  0.90,  1.00);
+          vec3 temperedCol = mix(steelValley, steelMid, smoothstep(0.18, 0.62, dm));
+          temperedCol = mix(temperedCol, steelRidge, smoothstep(0.68, 0.98, dm));
+
+          // Subtle antique bronze/amber-gold warmth on guard & pommel accents
+          if (partId > 0.5 && partId < 3.5) {
+            vec3 hiltSteel = mix(vec3(0.10, 0.09, 0.11), vec3(0.55, 0.42, 0.26), dm * 0.72 + edgeFactor * 0.35);
+            if (partId > 1.5 && partId < 2.5) {
+              // Dark rich forged grip with warm metallic spiral wire
+              hiltSteel = mix(vec3(0.06, 0.055, 0.08), vec3(0.68, 0.46, 0.22), edgeFactor * 0.92);
+            }
+            temperedCol = mix(temperedCol, hiltSteel, 0.78);
+          }
+
+          // Warm golden-amber tempered edge highlights
+          vec3 edgeWarm = vec3(1.0, 0.62, 0.28);
+          temperedCol = mix(temperedCol, edgeWarm, edgeFactor * 0.26);
+
+          // Subtle inner soul-fire glow along fuller & core jewel
+          vec3 soulCyan = vec3(0.45, 0.82, 1.0);
+          vec3 soulGold = vec3(1.0, 0.58, 0.16);
+          vec3 soulHue = mix(soulCyan, soulGold, 0.38 + 0.35 * sin(uTime * 1.1 + normY * 4.0));
+          temperedCol += soulHue * soulPulse * (0.28 + 0.45 * edgeFactor);
+
+          // Crossguard soul heart core radiates warmly
+          if (partId > 3.5) {
+            float heartBeat = 0.82 + 0.32 * sin(uTime * 3.1);
+            temperedCol = mix(vec3(1.0, 0.54, 0.12), vec3(0.75, 0.92, 1.0), 0.32 + 0.25 * sin(uTime * 1.8)) * (1.75 * heartBeat);
+          }
+
+          // Combine molten state with tempered Damascus state
+          vec3 hotCol = moltenColor(heat);
+          vec3 col = mix(temperedCol, hotCol, clamp(heat * 0.92 + residualEdgeHeat * 0.15, 0.0, 1.0));
+
+          // Extra radiant flash on molten core right at cursor
+          col += moltenColor(0.92) * cursorHeat * 0.75;
+
+          // -----------------------------------------------------------------
+          // 6. DIRECTIONAL LIGHTING & BACK-FACE DEPTH CUEING
+          // -----------------------------------------------------------------
+          vec4 mvPos = modelViewMatrix * vec4(blended, 1.0);
+          vec3 worldPos = (modelMatrix * vec4(blended, 1.0)).xyz;
+          vec3 viewDir = normalize(cameraPosition - worldPos);
+
+          float ndv = dot(worldNormal, viewDir);
+          float ndl = max(0.0, dot(worldNormal, normalize(uLightDir)));
+          vec3 halfVec = normalize(normalize(uLightDir) + viewDir);
+          float spec = pow(max(0.0, dot(worldNormal, halfVec)), 18.0);
+
+          // Front-facing facets read vividly; back-side attenuates smoothly for solid 3D clarity
+          float facingFactor = mix(1.0, mix(0.24, 1.0, smoothstep(-0.35, 0.35, ndv)), settled);
+          float rimLight = pow(1.0 - clamp(abs(ndv), 0.0, 1.0), 2.4);
+
+          col *= mix(1.0, 0.58 + 0.62 * ndl + spec * 1.15 + rimLight * 0.42, settled * (partId > 3.5 ? 0.1 : 1.0));
+
+          // -----------------------------------------------------------------
+          // 7. PARTICLE SIZE & DENSITY-SAFE ADDITIVE ALPHA
+          // -----------------------------------------------------------------
+          // Damascus pattern modulates density/luminosity too (bright crests, crisp dark valleys)
+          float damascusLuminance = partId < 0.5 ? (0.42 + 0.72 * smoothstep(0.15, 0.92, dm)) : 0.85;
+          float baseAlpha = mix(0.18 + rand * 0.14, 0.16 + 0.13 * damascusLuminance + edgeFactor * 0.12, settled);
+          if (partId > 3.5) baseAlpha = 0.42;
+
+          // Subtle boost when stoking or during quench front
+          float intensity = 0.88 + heat * 0.55 + quenchFront * 0.65 + soulPulse * 0.45 + cursorHeat * 0.85;
+          vAlpha = clamp(baseAlpha * facingFactor * intensity, 0.0, 0.85);
+          vColor = col * (0.76 + heat * 0.42 + spec * 0.45 * settled);
+          vHot = max(heat, cursorHeat);
+
+          // Keep particles compact when settled so Damascus steel is sharp and intricate
+          float sizeMolten = 19.0 + rand * 20.0;
+          float sizeSettled = 11.5 + rand * 7.5 + dm * 5.0 * (partId < 0.5 ? 1.0 : 0.0) + edgeFactor * 4.0;
+          if (partId > 3.5) sizeSettled = 20.0 + rand * 10.0;
+          float pSize = mix(sizeMolten, sizeSettled, settled);
+          pSize *= (1.0 + cursorHeat * 0.45 + soulPulse * 0.25);
+
+          gl_PointSize = clamp(pSize * uPixelRatio / max(1.2, -mvPos.z), 1.0, 18.0 * uPixelRatio);
+          gl_Position = projectionMatrix * mvPos;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        varying vec3 vColor;
+        varying float vAlpha;
+        varying float vHot;
+
+        void main() {
+          vec2 uv = gl_PointCoord - 0.5;
+          float d = length(uv);
+          if (d > 0.5) discard;
+
+          // Crisp hot pin-point center with soft luminous corona
+          float core = smoothstep(0.5, 0.0, d);
+          float falloff = mix(pow(core, 1.9), pow(core, 2.55), vHot * 0.5);
+          gl_FragColor = vec4(vColor * falloff, vAlpha * falloff);
+        }
+      `
+    });
+
+    const bladeParticles = new THREE.Points(bladeGeo, bladeMat);
+    swordGroup.add(bladeParticles);
+
+    // =========================================================================
+    // SOUL / MAGNETIC FIELD ENERGY LINES (STREAMING ALONG THE BLADE)
+    // =========================================================================
+    const soulGeo = new THREE.BufferGeometry();
+    const soulPositions = new Float32Array(SOUL_LINE_COUNT * 3);
+    const soulParams = new Float32Array(SOUL_LINE_COUNT * 4); // (streamId, progressOffset, speed, rand)
+
+    for (let i = 0; i < SOUL_LINE_COUNT; i++) {
+      soulPositions[i * 3 + 0] = 0;
+      soulPositions[i * 3 + 1] = 0;
+      soulPositions[i * 3 + 2] = 0;
+
+      const streamId = i % 6; // 6 harmonic ribbons spiraling gently around the blade
+      soulParams[i * 4 + 0] = streamId;
+      soulParams[i * 4 + 1] = Math.random();
+      soulParams[i * 4 + 2] = 0.14 + (streamId % 3) * 0.04 + Math.random() * 0.03;
+      soulParams[i * 4 + 3] = Math.random();
+    }
+    soulGeo.setAttribute('position', new THREE.BufferAttribute(soulPositions, 3));
+    soulGeo.setAttribute('aParam', new THREE.BufferAttribute(soulParams, 4));
+    soulGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 16);
+
+    const soulMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: {
+        uTime: { value: 0 },
+        uForgeTime: { value: 0 },
+        uPixelRatio: { value: dpr }
+      },
+      vertexShader: /* glsl */ `
+        attribute vec4 aParam; // x: streamId, y: offset, z: speed, w: rand
+        uniform float uTime;
+        uniform float uForgeTime;
+        uniform float uPixelRatio;
+        varying vec3 vColor;
+        varying float vAlpha;
+
+        void main() {
+          float streamId = aParam.x;
+          float offset   = aParam.y;
+          float speed    = aParam.z;
+          float rand     = aParam.w;
+
+          // Fade in gracefully as sword takes shape
+          float appear = smoothstep(5.5, 10.5, uForgeTime);
+
+          float t = fract(offset + uTime * speed);
+          float y = -4.6 + t * 11.4; // Pommel -> beyond razor tip
+
+          // Envelope hugs blade contour closely, flares slightly around crossguard
+          float guardFlare = exp(-pow((y + 1.78) / 0.65, 2.0)) * 0.58;
+          float bladeT = clamp((y + 1.55) / 7.80, 0.0, 1.0);
+          float baseEnv = (y < -1.55) ? 0.24 : mix(0.56, 0.06, pow(bladeT, 0.85));
+          float rx = baseEnv + guardFlare + 0.08 * sin(t * 18.0 + uTime * 1.8 + streamId);
+          float rz = (baseEnv * 0.55) + 0.09 + 0.04 * cos(t * 14.0 - uTime * 1.4 + streamId);
+
+          // Helical phase offset across the 6 magnetic lines
+          float side = streamId < 3.0 ? 1.0 : -1.0;
+          float angle = t * 8.2 * side + streamId * 1.04719 + uTime * 0.65 * side;
+
+          // Tight inner lines travel right down the fuller while outer lines weave smoothly
+          float lane = mod(streamId, 3.0);
+          float x, z;
+          if (lane < 0.5) {
+            // Sweeping edge ribbon
+            x = sin(angle) * rx * 1.08;
+            z = cos(angle) * rz * 0.9;
+          } else if (lane < 1.5) {
+            // Flowing spine / fuller soul vein
+            x = sin(t * 12.0 + uTime * 1.6 + streamId) * 0.14;
+            z = side * (0.14 + 0.06 * sin(t * 16.0 - uTime * 2.0));
+          } else {
+            // Wide outer magnetic aura curve
+            x = cos(angle) * (rx * 1.38 + 0.12);
+            z = sin(angle) * (rz * 1.55 + 0.10);
+          }
+
+          vec3 p = vec3(x, y, z);
+          vec4 mvPos = modelViewMatrix * vec4(p, 1.0);
+
+          // Pulse brightness in sleek traveling packets
+          float packet = pow(0.5 + 0.5 * sin(t * 16.0 - uTime * 3.8 + streamId * 2.1), 3.0);
+          float endFade = smoothstep(0.0, 0.12, t) * smoothstep(1.0, 0.80, t);
+
+          vec3 coolSoul = vec3(0.32, 0.72, 1.0);
+          vec3 warmSoul = vec3(1.0, 0.58, 0.18);
+          vColor = mix(coolSoul, warmSoul, 0.25 + 0.55 * sin(streamId * 1.7 + t * 5.0 + uTime * 0.5) * 0.5 + 0.25);
+          vAlpha = appear * endFade * (0.10 + 0.34 * packet) * (0.65 + 0.35 * rand);
+
+          gl_PointSize = clamp((10.0 + packet * 14.0 + rand * 5.0) * uPixelRatio / max(1.2, -mvPos.z), 1.0, 12.0 * uPixelRatio);
+          gl_Position = projectionMatrix * mvPos;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        varying vec3 vColor;
+        varying float vAlpha;
+
+        void main() {
+          float d = length(gl_PointCoord - 0.5);
+          if (d > 0.5) discard;
+          float glow = pow(1.0 - d * 2.0, 2.2);
+          gl_FragColor = vec4(vColor * glow * 1.35, vAlpha * glow);
+        }
+      `
+    });
+    swordGroup.add(new THREE.Points(soulGeo, soulMat));
+
+    // =========================================================================
+    // BALLISTIC FORGING SPARKS SYSTEM
+    // =========================================================================
+    const sparkGeo = new THREE.BufferGeometry();
+    const sparkPos = new Float32Array(SPARK_COUNT * 3);
+    const sparkCol = new Float32Array(SPARK_COUNT * 3);
+    const sparkSize = new Float32Array(SPARK_COUNT);
+    const sparkLife = new Float32Array(SPARK_COUNT);
+    const sparkMaxLife = new Float32Array(SPARK_COUNT);
+    const sparkVel = new Float32Array(SPARK_COUNT * 3);
+
+    function spawnSpark(i, originOverride = null, extraHeat = 0) {
+      if (originOverride) {
+        sparkPos[i * 3 + 0] = originOverride.x + (Math.random() - 0.5) * 0.35;
+        sparkPos[i * 3 + 1] = originOverride.y + (Math.random() - 0.5) * 0.35;
+        sparkPos[i * 3 + 2] = originOverride.z + (Math.random() - 0.5) * 0.35;
+      } else {
+        // Emit predominantly from blade edges, crossguard finials, and soul jewel
+        const pick = Math.random();
+        let x, y, z;
+        if (pick < 0.72) {
+          const t = Math.random();
+          y = -1.55 + t * 7.80;
+          const hw = bladeHalfWidth(t);
+          x = (Math.random() < 0.5 ? -1 : 1) * hw * (0.85 + Math.random() * 0.15);
+          z = (Math.random() - 0.5) * 0.12;
+        } else if (pick < 0.90) {
+          x = (Math.random() - 0.5) * 2.8;
+          y = -1.78 + Math.pow(Math.abs(x) / 1.4, 1.8) * 0.36;
+          z = (Math.random() - 0.5) * 0.25;
+        } else {
+          x = (Math.random() - 0.5) * 0.22;
+          y = -1.78 + (Math.random() - 0.5) * 0.22;
+          z = (Math.random() - 0.5) * 0.22;
+        }
+        sparkPos[i * 3 + 0] = x;
+        sparkPos[i * 3 + 1] = y;
+        sparkPos[i * 3 + 2] = z;
+      }
+
+      const speed = (originOverride ? 2.4 : 0.85) + Math.random() * (originOverride ? 4.4 : 2.6) + extraHeat * 1.6;
+      const angle = Math.random() * Math.PI * 2;
+      const outX = sparkPos[i * 3 + 0];
+      const radialBoost = Math.abs(outX) > 0.05 ? Math.sign(outX) * 0.55 : Math.cos(angle);
+      sparkVel[i * 3 + 0] = (radialBoost * 0.75 + (Math.random() - 0.5) * 0.9) * speed;
+      sparkVel[i * 3 + 1] = (0.35 + Math.random() * 1.1) * speed;
+      sparkVel[i * 3 + 2] = (Math.sin(angle) * 0.85 + (Math.random() - 0.5) * 0.6) * speed;
+
+      sparkMaxLife[i] = 0.75 + Math.random() * 1.85;
+      sparkLife[i] = sparkMaxLife[i];
+      sparkSize[i] = (originOverride ? 16 : 11) + Math.random() * 14;
+    }
+
+    for (let i = 0; i < SPARK_COUNT; i++) {
+      spawnSpark(i);
+      // Stagger initial spark ages so there's never an abrupt simultaneous wave
+      sparkLife[i] = Math.random() * sparkMaxLife[i];
+    }
+
+    sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
+    sparkGeo.setAttribute('aColor', new THREE.BufferAttribute(sparkCol, 3));
+    sparkGeo.setAttribute('aSize', new THREE.BufferAttribute(sparkSize, 1));
+    sparkGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 25);
+
+    const sparkMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: { uPixelRatio: { value: dpr } },
+      vertexShader: /* glsl */ `
+        attribute vec3 aColor;
+        attribute float aSize;
+        uniform float uPixelRatio;
+        varying vec3 vColor;
+        void main() {
+          vColor = aColor;
+          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+          gl_PointSize = clamp(aSize * uPixelRatio / max(1.0, -mvPos.z), 1.0, 14.0 * uPixelRatio);
+          gl_Position = projectionMatrix * mvPos;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        varying vec3 vColor;
+        void main() {
+          float d = length(gl_PointCoord - 0.5);
+          if (d > 0.5) discard;
+          float glow = pow(1.0 - d * 2.0, 2.0);
+          gl_FragColor = vec4(vColor * glow * 1.8, glow);
+        }
+      `
+    });
+    swordGroup.add(new THREE.Points(sparkGeo, sparkMat));
+
+    // =========================================================================
+    // INTERACTIVE MOUSE "STOKE THE FORGE" RAYCASTING
+    // =========================================================================
+    const pointerNDC = new THREE.Vector2(99, 99);
+    const raycaster = new THREE.Raycaster();
+    const interactionPlane = new THREE.Plane();
+    const worldHit = new THREE.Vector3();
+    const localHit = new THREE.Vector3();
+    const prevLocalHit = new THREE.Vector3(99, 99, 99);
+    const smoothCursorPos = new THREE.Vector3(99, 99, 99);
+    const smoothCursorVel = new THREE.Vector3();
+    let pointerActive = false;
+    let pointerIdleTime = 10;
+    let cursorStrength = 0;
+
+    function updatePointer(clientX, clientY) {
+      pointerNDC.x = (clientX / window.innerWidth) * 2 - 1;
+      pointerNDC.y = -(clientY / window.innerHeight) * 2 + 1;
+      pointerActive = true;
+      pointerIdleTime = 0;
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      updatePointer(e.clientX, e.clientY);
+    });
+    window.addEventListener('pointerleave', () => {
+      pointerActive = false;
+    });
+
+    // =========================================================================
+    // FORGE TIMELINE & UI CONTROLS
+    // =========================================================================
+    let forgeTime = 0;
+    let lastPhaseKey = '';
+    let sparkCursorAccum = 0;
+
+    function restartForge() {
+      forgeTime = 0;
+      lastPhaseKey = '';
+      // Burst fresh energetic forging sparks outward from sword center
+      for (let i = 0; i < SPARK_COUNT; i++) {
+        if (Math.random() < 0.72) {
+          spawnSpark(i, null, 1.0);
+        }
+      }
+      progressBar.style.opacity = '1';
+    }
+
+    restartBtn.addEventListener('click', restartForge);
+
+    function updatePhaseHUD(t) {
+      let key, label, dotColor;
+      if (t < 2.2) {
+        key = 'ignite';
+        label = 'Igniting Molten Swarm';
+        dotColor = '#ff8c2c';
+      } else if (t < 6.8) {
+        key = 'forge';
+        label = 'Drawing Blade Silhouette';
+        dotColor = '#ffaa44';
+      } else if (t < 11.2) {
+        key = 'temper';
+        label = 'Tempering Damascus Steel';
+        dotColor = '#e8954c';
+      } else {
+        key = 'alive';
+        label = 'Living Soul-Blade';
+        dotColor = '#66b5ff';
+      }
+
+      if (key !== lastPhaseKey) {
+        lastPhaseKey = key;
+        phaseText.textContent = label;
+        phaseDot.style.background = dotColor;
+        phaseDot.style.boxShadow = `0 0 10px ${dotColor}`;
+      }
+
+      const pct = Math.min(100, (t / FORGE_DURATION) * 100);
+      progressBar.style.width = `${pct.toFixed(1)}%`;
+      if (t > FORGE_DURATION + 1.5) {
+        progressBar.style.opacity = '0.25';
+      }
+    }
+
+    // =========================================================================
+    // RESIZE HANDLER
+    // =========================================================================
+    window.addEventListener('resize', () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+
+      renderer.setPixelRatio(nextDpr);
+      renderer.setSize(w, h);
+      composer.setPixelRatio(nextDpr);
+      composer.setSize(w, h);
+      bloomPass.resolution.set(w, h);
+
+      bladeMat.uniforms.uPixelRatio.value = nextDpr;
+      soulMat.uniforms.uPixelRatio.value = nextDpr;
+      sparkMat.uniforms.uPixelRatio.value = nextDpr;
+      dustMat.uniforms.uPixelRatio.value = nextDpr;
+    });
+
+    // =========================================================================
+    // MAIN ANIMATION LOOP
+    // =========================================================================
+    const clock = new THREE.Clock();
+    let elapsedTime = 0;
+    let fpsFrames = 0;
+    let fpsTimer = 0;
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const dt = Math.min(clock.getDelta(), 0.05);
+      elapsedTime += dt;
+      forgeTime += dt;
+      pointerIdleTime += dt;
+
+      // FPS counter updated smoothly every 0.35s
+      fpsFrames++;
+      fpsTimer += dt;
+      if (fpsTimer >= 0.35) {
+        const fps = Math.round(fpsFrames / fpsTimer);
+        fpsDisplay.textContent = `${fps} FPS`;
+        fpsFrames = 0;
+        fpsTimer = 0;
+      }
+
+      // Compute normalized global forge heat (1.0 molten -> 0.0 tempered steel)
+      const forgeHeat = 1.0 - THREE.MathUtils.smoothstep(forgeTime, 6.2, 11.4);
+
+      // Gentle alive levitation and graceful subtle axial breathing
+      swordGroup.position.y = Math.sin(elapsedTime * 0.78) * 0.19;
+      swordGroup.rotation.y = Math.sin(elapsedTime * 0.28) * 0.16;
+      swordGroup.rotation.z = -0.22 + Math.sin(elapsedTime * 0.42) * 0.025;
+
+      // Dynamic post-processing tuning: lush trails & strong glow while molten,
+      // crisp razor Damascus steel with silky subtle bloom once tempered
+      const targetBloom = THREE.MathUtils.lerp(0.84, 1.24, forgeHeat);
+      bloomPass.strength = THREE.MathUtils.lerp(bloomPass.strength, targetBloom, dt * 2.2);
+      const targetDamp = THREE.MathUtils.lerp(0.50, 0.76, forgeHeat);
+      afterimagePass.damp = THREE.MathUtils.lerp(afterimagePass.damp, targetDamp, dt * 1.8);
+
+      // Raycast mouse onto plane facing camera through the floating sword center
+      if (pointerActive && pointerIdleTime < 2.2) {
+        const camDir = new THREE.Vector3();
+        camera.getWorldDirection(camDir);
+        interactionPlane.setFromNormalAndCoplanarPoint(camDir.negate(), swordGroup.position);
+        raycaster.setFromCamera(pointerNDC, camera);
+        if (raycaster.ray.intersectPlane(interactionPlane, worldHit)) {
+          localHit.copy(worldHit);
+          swordGroup.worldToLocal(localHit);
+
+          if (smoothCursorPos.x > 50) {
+            smoothCursorPos.copy(localHit);
+            prevLocalHit.copy(localHit);
+          } else {
+            prevLocalHit.copy(smoothCursorPos);
+            smoothCursorPos.lerp(localHit, Math.min(1, dt * 16));
+          }
+
+          smoothCursorVel.subVectors(smoothCursorPos, prevLocalHit).divideScalar(Math.max(dt, 0.008));
+          smoothCursorVel.clampLength(0, 6);
+
+          // Stronger "stoking" effect when cursor actually hovers near the sword silhouette
+          const nearBlade = localHit.y > -5.5 && localHit.y < 7.0 && Math.abs(localHit.x) < 3.6;
+          const targetStrength = nearBlade ? 1.0 : 0.25;
+          cursorStrength = THREE.MathUtils.lerp(cursorStrength, targetStrength, dt * 7.5);
+        }
+      } else {
+        cursorStrength = THREE.MathUtils.lerp(cursorStrength, 0, dt * 3.2);
+        smoothCursorVel.multiplyScalar(0.9);
+      }
+
+      // Update shader uniforms
+      bladeMat.uniforms.uTime.value = elapsedTime;
+      bladeMat.uniforms.uForgeTime.value = forgeTime;
+      bladeMat.uniforms.uCursorPos.value.copy(smoothCursorPos);
+      bladeMat.uniforms.uCursorStrength.value = cursorStrength;
+      bladeMat.uniforms.uCursorVel.value.copy(smoothCursorVel);
+
+      soulMat.uniforms.uTime.value = elapsedTime;
+      soulMat.uniforms.uForgeTime.value = forgeTime;
+
+      voidMat.uniforms.uTime.value = elapsedTime;
+      voidMat.uniforms.uForgeHeat.value = forgeHeat;
+      beamMat.uniforms.uTime.value = elapsedTime;
+      beamMat.uniforms.uForgeHeat.value = forgeHeat;
+      dustMat.uniforms.uTime.value = elapsedTime;
+      dustMat.uniforms.uForgeHeat.value = forgeHeat;
+
+      // Update ballistic forging sparks + emit extra sparks when stoking near blade
+      const spawnRateBoost = cursorStrength > 0.55 ? 28 : 0;
+      sparkCursorAccum += dt * spawnRateBoost;
+
+      for (let i = 0; i < SPARK_COUNT; i++) {
+        sparkLife[i] -= dt;
+        if (sparkLife[i] <= 0) {
+          // Occasional spark emission stays lively even once tempered
+          const keepEmitting = Math.random() < (0.28 + 0.72 * forgeHeat);
+          if (keepEmitting || sparkCursorAccum >= 1) {
+            if (sparkCursorAccum >= 1 && cursorStrength > 0.55) {
+              spawnSpark(i, smoothCursorPos, 0.85);
+              sparkCursorAccum -= 1;
+            } else {
+              spawnSpark(i, null, forgeHeat * 0.65);
+            }
+          } else {
+            sparkLife[i] = 0.05;
+            sparkCol[i * 3 + 0] = 0;
+            sparkCol[i * 3 + 1] = 0;
+            sparkCol[i * 3 + 2] = 0;
+            continue;
+          }
+        }
+
+        const i3 = i * 3;
+        // Air drag + gentle upward forge convection + slight gravity curl
+        sparkVel[i3 + 0] *= (1.0 - dt * 0.85);
+        sparkVel[i3 + 1] += (0.42 - 1.55 * (1.0 - sparkLife[i] / sparkMaxLife[i])) * dt;
+        sparkVel[i3 + 2] *= (1.0 - dt * 0.85);
+
+        // Subtle turbulent swirl in wake
+        sparkVel[i3 + 0] += Math.sin(elapsedTime * 3.1 + i * 0.37) * dt * 0.65;
+        sparkVel[i3 + 2] += Math.cos(elapsedTime * 2.8 + i * 0.51) * dt * 0.65;
+
+        sparkPos[i3 + 0] += sparkVel[i3 + 0] * dt;
+        sparkPos[i3 + 1] += sparkVel[i3 + 1] * dt;
+        sparkPos[i3 + 2] += sparkVel[i3 + 2] * dt;
+
+        const lifeRatio = Math.max(0, sparkLife[i] / sparkMaxLife[i]);
+        const fade = Math.pow(lifeRatio, 1.35);
+        // Incandescent white-gold cooling to deep molten ember red
+        sparkCol[i3 + 0] = (1.15 * fade);
+        sparkCol[i3 + 1] = (0.78 * Math.pow(lifeRatio, 1.85));
+        sparkCol[i3 + 2] = (0.34 * Math.pow(lifeRatio, 3.0));
+      }
+
+      sparkGeo.attributes.position.needsUpdate = true;
+      sparkGeo.attributes.aColor.needsUpdate = true;
+      sparkGeo.attributes.aSize.needsUpdate = true;
+
+      updatePhaseHUD(forgeTime);
+      controls.update();
+      composer.render();
+    }
+
+    animate();
+  </script>
+</body>
+</html>

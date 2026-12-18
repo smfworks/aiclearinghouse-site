@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Strange Attractor Morph — 90,000 Particle Field</title>
+  <style>
+    :root {
+      --glass-bg: rgba(8, 12, 24, 0.56);
+      --glass-border: rgba(155, 190, 255, 0.16);
+      --text-main: rgba(236, 243, 255, 0.94);
+      --text-dim: rgba(164, 184, 218, 0.66);
+      --accent: #68b8ff;
+      --accent-glow: rgba(104, 184, 255, 0.35);
+      --warn: #ff8c52;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #020308;
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      user-select: none;
+    }
+
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Minimal HUD wrapper */
+    .hud {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 24px;
+      transition: opacity 0.4s ease;
+    }
+
+    .hud.hidden .hud-fade {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+    }
+
+    .hud-fade {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    /* Top bar: Active attractor readout */
+    .top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .title-card {
+      pointer-events: auto;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      min-width: 230px;
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .particle-badge {
+      color: rgba(135, 200, 255, 0.78);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .attractor-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      background: linear-gradient(90deg, #e8f3ff, #9ec9ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .attractor-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 2px;
+      min-height: 15px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      margin-top: 9px;
+      height: 2px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4fa8ff, #b17dff, #ff9957);
+      box-shadow: 0 0 8px rgba(112, 184, 255, 0.75);
+      transition: width 0.08s linear;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(28, 42, 74, 0.72);
+      border-color: rgba(155, 195, 255, 0.36);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Bottom control dock */
+    .bottom-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .dock {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.48);
+    }
+
+    .divider {
+      width: 1px;
+      height: 22px;
+      background: rgba(180, 205, 255, 0.14);
+    }
+
+    .ctrl-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(155, 190, 255, 0.18);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(110, 175, 255, 0.16);
+      border-color: rgba(130, 190, 255, 0.38);
+    }
+
+    .ctrl-btn.active {
+      background: rgba(92, 168, 255, 0.24);
+      border-color: rgba(120, 192, 255, 0.58);
+      color: #ffffff;
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    .ctrl-btn.repel.active {
+      background: rgba(255, 126, 72, 0.24);
+      border-color: rgba(255, 148, 92, 0.62);
+      box-shadow: 0 0 14px rgba(255, 126, 72, 0.32);
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    .speed-val {
+      font-size: 11px;
+      width: 30px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 88px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #9fd0ff;
+      box-shadow: 0 0 10px rgba(110, 190, 255, 0.9);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 13px;
+      height: 13px;
+      border: none;
+      border-radius: 50%;
+      background: #9fd0ff;
+      box-shadow: 0 0 10px rgba(110, 190, 255, 0.9);
+      cursor: pointer;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(155, 190, 255, 0.18);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 0 10px;
+      height: 28px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .segmented button + button {
+      border-left: 1px solid rgba(155, 190, 255, 0.12);
+    }
+
+    .segmented button:hover {
+      color: var(--text-main);
+    }
+
+    .segmented button.active {
+      background: rgba(112, 168, 255, 0.28);
+      color: #fff;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: rgba(175, 195, 228, 0.55);
+      letter-spacing: 0.02em;
+      text-align: right;
+      line-height: 1.45;
+      pointer-events: none;
+    }
+
+    /* Loading veil */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #020308;
+      transition: opacity 0.65s ease;
+    }
+
+    #loader.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid rgba(110, 180, 255, 0.14);
+      border-top-color: #79c4ff;
+      border-right-color: #b582ff;
+      animation: spin 0.9s linear infinite;
+      margin-bottom: 14px;
+    }
+
+    .loader-text {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(185, 208, 245, 0.78);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 720px) {
+      .hud { padding: 14px; }
+      .title-card { min-width: 190px; padding: 10px 12px; }
+      .attractor-title { font-size: 17px; }
+      .dock { padding: 8px 10px; gap: 8px; }
+      .divider { display: none; }
+      .hint { display: none; }
+      input[type="range"] { width: 68px; }
+    }
+  </style>
+
+  <!-- Three.js r160 via CDN ES Modules -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loader">
+    <div class="spinner"></div>
+    <div class="loader-text">Integrating Strange Attractors…</div>
+  </div>
+
+  <div id="canvas-wrap"></div>
+
+  <div class="hud" id="hud">
+    <div class="top-bar">
+      <div class="title-card hud-fade">
+        <div class="eyebrow">
+          <span>Strange Attractor</span>
+          <span class="particle-badge" id="particle-count">90,000 pts</span>
+        </div>
+        <div class="attractor-title" id="attractor-name">Lorenz</div>
+        <div class="attractor-sub" id="attractor-sub">σ=10 · ρ=28 · β=8/3</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="morph-progress"></div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-hud" title="Toggle UI (H)" aria-label="Toggle UI">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="bottom-bar hud-fade">
+      <div class="dock">
+        <button class="ctrl-btn active" id="btn-morph" title="Pause or Resume Morphing (Space)">
+          <span id="morph-icon">❚❚</span>
+          <span id="morph-label">Morphing</span>
+        </button>
+
+        <button class="ctrl-btn" id="btn-next" title="Smoothly transition to next attractor">
+          Next ▸
+        </button>
+
+        <div class="divider"></div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">Speed</span>
+          <input type="range" id="speed-slider" min="0.2" max="2.5" step="0.05" value="1.0" />
+          <span class="speed-val" id="speed-val">1.0×</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">Bloom</span>
+          <div class="segmented" id="bloom-group">
+            <button data-bloom="low">Low</button>
+            <button data-bloom="high" class="active">High</button>
+            <button data-bloom="ultra">Ultra</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <button class="ctrl-btn active" id="btn-mouse" title="Hold Shift to temporarily repel">
+          Attract
+        </button>
+
+        <button class="ctrl-btn active" id="btn-orbit" title="Toggle Auto-Orbit">
+          Orbit
+        </button>
+
+        <button class="ctrl-btn active" id="btn-grid" title="Toggle Reference Grid">
+          Grid
+        </button>
+      </div>
+
+      <div class="hint">
+        Drag to orbit · Scroll to zoom · Move cursor to bend field<br />
+        Hold <strong>Shift</strong> to repel · <strong>Space</strong> pause morph · <strong>H</strong> hide UI
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { AfterimagePass } from 'three/addons/postprocessing/AfterimagePass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+    /* =========================================================================
+     * Configuration & Constants
+     * =========================================================================
+     * We store each attractor's 90,000 points in a 300×300 RGBA Float DataTexture.
+     * - For the 5 continuous ODE attractors (Lorenz, Aizawa, Thomas, Halvorsen,
+     *   Dadras), the points are laid out as 90 independent RK4 trajectories
+     *   ("ribbons") of 1,000 steps each. This lets the vertex shader continuously
+     *   stream every particle smoothly along its real phase-space curve on the GPU
+     *   with zero per-frame CPU buffer uploads.
+     * - For Clifford 3D (a discrete chaotic map), particles shimmer and glide
+     *   along a smooth harmonic tangent field over the attractor's filaments.
+     */
+    const TEX_SIZE = 300;
+    const PARTICLE_COUNT = TEX_SIZE * TEX_SIZE; // 90,000 particles
+    const RIBBONS = 90;
+    const STEPS_PER_RIBBON = 1000; // 90 * 1000 = 90,000
+
+    // Hold & morph durations in seconds (scaled by the Speed slider)
+    const HOLD_DURATION = 7.2;
+    const MORPH_DURATION = 5.4;
+
+    const TRAIL_LEN = 14; // Smoothed 3D mouse wake points sent to GPU
+
+    // Bloom presets for UnrealBloomPass + subtle AfterimagePass trail balance
+    const BLOOM_PRESETS = {
+      low:   { strength: 0.65, radius: 0.42, threshold: 0.24, trail: 0.78, gain: 0.92 },
+      high:  { strength: 1.32, radius: 0.60, threshold: 0.16, trail: 0.85, gain: 1.00 },
+      ultra: { strength: 2.05, radius: 0.76, threshold: 0.10, trail: 0.89, gain: 1.08 }
+    };
+
+    /* =========================================================================
+     * Attractor Definitions (Equations, Visual Orientation, Color Palettes)
+     * =========================================================================
+     * Each palette is a 4-stop gradient mapped to normalized local particle speed:
+     *   [slow, mid-slow, mid-fast, fast]
+     * Spanning cool blues → warm oranges → electric purples as the system morphs.
+     */
+    const ATTRACTOR_DEFS = [
+      {
+        id: 0,
+        name: 'Lorenz',
+        eq: 'σ=10 · ρ=28 · β=8/3',
+        flowMode: 0.0,
+        dt: 0.0046,
+        warmup: 650,
+        targetRadius: 13.8,
+        rotation: [-Math.PI * 0.46, 0.22, 0.0],
+        palette: [
+          new THREE.Color('#0c2e8a'), // deep sapphire
+          new THREE.Color('#1078ff'), // electric blue
+          new THREE.Color('#22d8ff'), // neon cyan
+          new THREE.Color('#dff8ff')  // white-ice core
+        ],
+        seed: () => [
+          0.1 + (Math.random() - 0.5) * 1.8,
+          0.1 + (Math.random() - 0.5) * 1.8,
+          24.0 + (Math.random() - 0.5) * 4.0
+        ],
+        deriv: (x, y, z) => [
+          10.0 * (y - x),
+          x * (28.0 - z) - y,
+          x * y - (8.0 / 3.0) * z
+        ]
+      },
+      {
+        id: 1,
+        name: 'Aizawa',
+        eq: 'a=0.95 · b=0.7 · c=0.6 · d=3.5 · e=0.25 · f=0.1',
+        flowMode: 0.0,
+        dt: 0.0095,
+        warmup: 750,
+        targetRadius: 13.2,
+        rotation: [-Math.PI * 0.38, 0.0, 0.3],
+        palette: [
+          new THREE.Color('#1b146b'), // midnight indigo
+          new THREE.Color('#6a2dff'), // electric purple
+          new THREE.Color('#d23bff'), // luminous violet-magenta
+          new THREE.Color('#ffd6fb')  // incandescent lavender-white
+        ],
+        seed: () => [
+          0.1 + (Math.random() - 0.5) * 0.28,
+          (Math.random() - 0.5) * 0.28,
+          (Math.random() - 0.5) * 0.28
+        ],
+        deriv: (x, y, z) => [
+          (z - 0.7) * x - 3.5 * y,
+          3.5 * x + (z - 0.7) * y,
+          0.6 + 0.95 * z - (z * z * z) / 3.0 - (x * x + y * y) * (1.0 + 0.25 * z) + 0.1 * z * x * x * x
+        ]
+      },
+      {
+        id: 2,
+        name: 'Halvorsen',
+        eq: 'a=1.89 · 3-fold cyclic symmetry',
+        flowMode: 0.0,
+        dt: 0.0044,
+        warmup: 700,
+        targetRadius: 13.6,
+        rotation: [0.65, 0.72, -0.35],
+        palette: [
+          new THREE.Color('#4d103c'), // deep crimson-plum
+          new THREE.Color('#e04416'), // fiery burnt orange
+          new THREE.Color('#ff9d24'), // molten amber
+          new THREE.Color('#fff0bd')  // bright solar gold
+        ],
+        seed: () => [
+          -1.48 + (Math.random() - 0.5) * 0.12,
+          -1.51 + (Math.random() - 0.5) * 0.12,
+          2.04 + (Math.random() - 0.5) * 0.12
+        ],
+        deriv: (x, y, z) => {
+          const a = 1.89;
+          return [
+            -a * x - 4.0 * y - 4.0 * z - y * y,
+            -a * y - 4.0 * z - 4.0 * x - z * z,
+            -a * z - 4.0 * x - 4.0 * y - x * x
+          ];
+        }
+      },
+      {
+        id: 3,
+        name: 'Thomas',
+        eq: 'b=0.19 · cyclically symmetric labyrinth',
+        flowMode: 0.0,
+        dt: 0.052,
+        warmup: 450,
+        targetRadius: 13.0,
+        rotation: [0.42, 0.55, 0.2],
+        palette: [
+          new THREE.Color('#072b4d'), // abyssal ocean blue
+          new THREE.Color('#0e9aa7'), // bioluminescent teal
+          new THREE.Color('#3cf2c2'), // electric aqua
+          new THREE.Color('#ffb566')  // warm coral-amber crests
+        ],
+        seed: () => [
+          1.1 + (Math.random() - 0.5) * 2.2,
+          1.1 + (Math.random() - 0.5) * 2.2,
+          -0.01 + (Math.random() - 0.5) * 2.2
+        ],
+        deriv: (x, y, z) => {
+          const b = 0.19;
+          return [
+            Math.sin(y) - b * x,
+            Math.sin(z) - b * y,
+            Math.sin(x) - b * z
+          ];
+        }
+      },
+      {
+        id: 4,
+        name: 'Dadras',
+        eq: 'a=3 · b=2.7 · c=1.7 · d=2 · e=9',
+        flowMode: 0.0,
+        dt: 0.0042,
+        warmup: 550,
+        targetRadius: 13.8,
+        rotation: [0.35, 0.4, -0.25],
+        palette: [
+          new THREE.Color('#27116e'), // electric indigo
+          new THREE.Color('#a82eff'), // vivid purple
+          new THREE.Color('#ff5f40'), // warm tangerine-coral
+          new THREE.Color('#ffe0ba')  // glowing peach-white
+        ],
+        seed: () => [
+          1.1 + (Math.random() - 0.5) * 0.16,
+          2.1 + (Math.random() - 0.5) * 0.16,
+          -2.0 + (Math.random() - 0.5) * 0.16
+        ],
+        deriv: (x, y, z) => [
+          y - 3.0 * x + 2.7 * y * z,
+          1.7 * y - x * z + z,
+          2.0 * x * y - 9.0 * z
+        ]
+      },
+      {
+        id: 5,
+        name: 'Clifford 3D',
+        eq: 'a=-1.7 · b=1.8 · c=-0.9 · d=-0.4',
+        flowMode: 1.0, // Discrete chaotic map — smooth harmonic drift in shader
+        targetRadius: 12.8,
+        rotation: [0.42, -0.28, 0.15],
+        palette: [
+          new THREE.Color('#091c6e'), // deep cosmic blue
+          new THREE.Color('#5a3bff'), // neon indigo-purple
+          new THREE.Color('#ff6a3d'), // warm sunset orange
+          new THREE.Color('#e8c9ff')  // luminous electric orchid
+        ],
+        isMap: true
+      }
+    ];
+
+    /* =========================================================================
+     * Numerical Integration & Texture Baking
+     * =========================================================================
+     * Precomputes each attractor using 4th-order Runge-Kutta (RK4) for smooth,
+     * accurate trajectories. Points are auto-centered, scaled to a uniform radius,
+     * and rotated into an optimal hero silhouette. Local velocity magnitude is
+     * stored in the alpha channel (normalized via percentiles) for coloring.
+     */
+    function rk4Step(deriv, x, y, z, dt) {
+      const k1 = deriv(x, y, z);
+      const k2 = deriv(x + 0.5 * dt * k1[0], y + 0.5 * dt * k1[1], z + 0.5 * dt * k1[2]);
+      const k3 = deriv(x + 0.5 * dt * k2[0], y + 0.5 * dt * k2[1], z + 0.5 * dt * k2[2]);
+      const k4 = deriv(x + dt * k3[0], y + dt * k3[1], z + dt * k3[2]);
+      const nx = x + (dt / 6.0) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
+      const ny = y + (dt / 6.0) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+      const nz = z + (dt / 6.0) * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);
+      const spd = Math.hypot(k1[0], k1[1], k1[2]);
+      return [nx, ny, nz, spd];
+    }
+
+    function bakeAttractorTexture(def) {
+      const data = new Float32Array(PARTICLE_COUNT * 4);
+      const euler = new THREE.Euler(def.rotation[0], def.rotation[1], def.rotation[2], 'XYZ');
+      const mat = new THREE.Matrix4().makeRotationFromEuler(euler);
+      const tmp = new THREE.Vector3();
+
+      if (def.isMap) {
+        // 3D-lifted Clifford chaotic attractor preserving sharp luminous filaments
+        const a = -1.7, b = 1.8, c = -0.9, d = -0.4;
+        let x = 0.1, y = 0.1, z = 0.0;
+        for (let w = 0; w < 200; w++) {
+          const nx = Math.sin(a * y) + c * Math.cos(a * x);
+          const ny = Math.sin(b * x) + d * Math.cos(b * y);
+          x = nx; y = ny;
+        }
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const nx = Math.sin(a * y) + c * Math.cos(a * x);
+          const ny = Math.sin(b * x) + d * Math.cos(b * y);
+          const nz = Math.sin(1.22 * nx - 0.78 * ny) * 0.92 + Math.cos(x * 0.9 + y * 0.9) * 0.42;
+          const jump = Math.hypot(nx - x, ny - y, nz - z);
+          x = nx; y = ny; z = nz;
+          const o = i * 4;
+          data[o]     = x;
+          data[o + 1] = y;
+          data[o + 2] = z;
+          data[o + 3] = jump;
+        }
+      } else {
+        // Continuous 3D ODE integration via RK4 across RIBBONS independent orbits
+        for (let r = 0; r < RIBBONS; r++) {
+          let p = def.seed();
+          let x = p[0], y = p[1], z = p[2];
+
+          // Warmup so every ribbon begins directly on the strange attractor
+          for (let w = 0; w < def.warmup; w++) {
+            const res = rk4Step(def.deriv, x, y, z, def.dt);
+            if (!Number.isFinite(res[0]) || Math.abs(res[0]) > 200 || Math.abs(res[1]) > 200 || Math.abs(res[2]) > 200) {
+              p = def.seed();
+              x = p[0]; y = p[1]; z = p[2];
+              w = Math.max(0, w - 50);
+              continue;
+            }
+            x = res[0]; y = res[1]; z = res[2];
+          }
+
+          for (let s = 0; s < STEPS_PER_RIBBON; s++) {
+            const res = rk4Step(def.deriv, x, y, z, def.dt);
+            if (!Number.isFinite(res[0]) || Math.abs(res[0]) > 200 || Math.abs(res[1]) > 200 || Math.abs(res[2]) > 200) {
+              // Rare numerical escape guard — reset gracefully onto the attractor
+              const safe = def.seed();
+              x = safe[0]; y = safe[1]; z = safe[2];
+              for (let w = 0; w < 200; w++) {
+                const wr = rk4Step(def.deriv, x, y, z, def.dt);
+                if (Number.isFinite(wr[0])) { x = wr[0]; y = wr[1]; z = wr[2]; }
+              }
+              res[0] = x; res[1] = y; res[2] = z; res[3] = 0.0;
+            }
+            x = res[0]; y = res[1]; z = res[2];
+            const idx = r * STEPS_PER_RIBBON + s;
+            const o = idx * 4;
+            data[o]     = x;
+            data[o + 1] = y;
+            data[o + 2] = z;
+            data[o + 3] = res[3];
+          }
+        }
+      }
+
+      // Compute centroid and percentile scale/speed using a uniform sample stride
+      let cx = 0, cy = 0, cz = 0;
+      const sampleStride = 15;
+      let sampleCount = 0;
+      for (let i = 0; i < PARTICLE_COUNT; i += sampleStride) {
+        const o = i * 4;
+        cx += data[o];
+        cy += data[o + 1];
+        cz += data[o + 2];
+        sampleCount++;
+      }
+      cx /= sampleCount;
+      cy /= sampleCount;
+      cz /= sampleCount;
+
+      const radii = [];
+      const speeds = [];
+      for (let i = 0; i < PARTICLE_COUNT; i += sampleStride) {
+        const o = i * 4;
+        const dx = data[o] - cx;
+        const dy = data[o + 1] - cy;
+        const dz = data[o + 2] - cz;
+        radii.push(Math.hypot(dx, dy, dz));
+        speeds.push(data[o + 3]);
+      }
+      radii.sort((u, v) => u - v);
+      speeds.sort((u, v) => u - v);
+
+      const r97 = Math.max(radii[Math.floor(radii.length * 0.97)] || 1, 1e-4);
+      const scale = def.targetRadius / r97;
+      const sMin = speeds[Math.floor(speeds.length * 0.04)] || 0;
+      const sMax = speeds[Math.floor(speeds.length * 0.95)] || 1;
+      const sSpan = Math.max(sMax - sMin, 1e-4);
+
+      // Center, scale, rotate to hero orientation, and normalize speed into [0, 1]
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const o = i * 4;
+        tmp.set(
+          (data[o] - cx) * scale,
+          (data[o + 1] - cy) * scale,
+          (data[o + 2] - cz) * scale
+        ).applyMatrix4(mat);
+        data[o]     = tmp.x;
+        data[o + 1] = tmp.y;
+        data[o + 2] = tmp.z;
+        const sn = (data[o + 3] - sMin) / sSpan;
+        data[o + 3] = Math.max(0.0, Math.min(1.0, sn));
+      }
+
+      const tex = new THREE.DataTexture(data, TEX_SIZE, TEX_SIZE, THREE.RGBAFormat, THREE.FloatType);
+      tex.minFilter = THREE.NearestFilter;
+      tex.magFilter = THREE.NearestFilter;
+      tex.wrapS = THREE.ClampToEdgeWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.generateMipmaps = false;
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    /* =========================================================================
+     * Renderer, Scene, Camera, OrbitControls & Post-Processing
+     * ========================================================================= */
+    const container = document.getElementById('canvas-wrap');
+    const renderer = new THREE.WebGLRenderer({
+      antialias: false,
+      powerPreference: 'high-performance',
+      alpha: false
+    });
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.04;
+    renderer.setClearColor(0x020308, 1);
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x02040a, 0.0042);
+
+    const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 450);
+    camera.position.set(0, 6.5, 34.0);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.055;
+    controls.minDistance = 8;
+    controls.maxDistance = 85;
+    controls.enablePan = false;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.42;
+
+    // Post-processing: Render -> AfterimagePass (subtle trails) -> UnrealBloomPass -> OutputPass
+    const renderTarget = new THREE.WebGLRenderTarget(
+      Math.floor(window.innerWidth * dpr),
+      Math.floor(window.innerHeight * dpr),
+      { type: THREE.HalfFloatType, samples: 0 }
+    );
+    const composer = new EffectComposer(renderer, renderTarget);
+    const renderPass = new RenderPass(scene, camera);
+    composer.addPass(renderPass);
+
+    const afterimagePass = new AfterimagePass(BLOOM_PRESETS.high.trail);
+    composer.addPass(afterimagePass);
+
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(window.innerWidth, window.innerHeight),
+      BLOOM_PRESETS.high.strength,
+      BLOOM_PRESETS.high.radius,
+      BLOOM_PRESETS.high.threshold
+    );
+    composer.addPass(bloomPass);
+
+    const outputPass = new OutputPass();
+    composer.addPass(outputPass);
+
+    /* =========================================================================
+     * Atmospheric Backdrop (Subtle Deep-Space Gradient Dome + Starfield + Grid)
+     * ========================================================================= */
+    function createBackdropDome() {
+      const geo = new THREE.SphereGeometry(220, 32, 24);
+      const mat = new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        uniforms: {
+          uGlowColor: { value: new THREE.Color('#0c1f4a') },
+          uEdgeColor: { value: new THREE.Color('#020308') }
+        },
+        vertexShader: `
+          varying vec3 vDir;
+          void main() {
+            vDir = normalize(position);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uGlowColor;
+          uniform vec3 uEdgeColor;
+          varying vec3 vDir;
+          void main() {
+            float radial = pow(max(0.0, 1.0 - abs(vDir.y) * 1.15), 2.2);
+            float center = pow(max(0.0, dot(vDir, normalize(vec3(0.1, 0.25, -1.0)))), 3.0);
+            vec3 col = mix(uEdgeColor, uGlowColor * 0.55, radial * 0.45 + center * 0.22);
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `
+      });
+      return new THREE.Mesh(geo, mat);
+    }
+    const backdropDome = createBackdropDome();
+    scene.add(backdropDome);
+
+    // Subtle deep-field twinkling starfield
+    function createStarfield() {
+      const count = 2400;
+      const positions = new Float32Array(count * 3);
+      const colors = new Float32Array(count * 3);
+      const sizes = new Float32Array(count);
+      const phases = new Float32Array(count);
+      const c = new THREE.Color();
+
+      for (let i = 0; i < count; i++) {
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        const r = 78 + Math.random() * 115;
+        positions[i * 3]     = r * Math.sin(phi) * Math.cos(theta);
+        positions[i * 3 + 1] = r * Math.cos(phi);
+        positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+
+        // Cool blue, pure white, and occasional faint warm gold stars
+        const tint = Math.random();
+        if (tint < 0.65) c.setHSL(0.60 + Math.random() * 0.08, 0.55, 0.72 + Math.random() * 0.2);
+        else if (tint < 0.9) c.setHSL(0.75 + Math.random() * 0.08, 0.45, 0.74);
+        else c.setHSL(0.08 + Math.random() * 0.05, 0.55, 0.75);
+
+        colors[i * 3]     = c.r;
+        colors[i * 3 + 1] = c.g;
+        colors[i * 3 + 2] = c.b;
+        sizes[i] = 0.7 + Math.pow(Math.random(), 2.8) * 2.4;
+        phases[i] = Math.random() * Math.PI * 2;
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+      geo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
+
+      const mat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: {
+          uTime: { value: 0 },
+          uPixelRatio: { value: dpr }
+        },
+        vertexShader: `
+          attribute vec3 color;
+          attribute float aSize;
+          attribute float aPhase;
+          uniform float uTime;
+          uniform float uPixelRatio;
+          varying vec3 vColor;
+          varying float vAlpha;
+          void main() {
+            vColor = color;
+            vAlpha = 0.16 + 0.16 * sin(uTime * 0.9 + aPhase);
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            gl_PointSize = clamp(aSize * uPixelRatio * (110.0 / max(-mv.z, 1.0)), 1.0, 5.0);
+            gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vColor;
+          varying float vAlpha;
+          void main() {
+            float d = length(gl_PointCoord - 0.5) * 2.0;
+            if (d > 1.0) discard;
+            float a = pow(1.0 - d, 2.2) * vAlpha;
+            gl_FragColor = vec4(vColor, a);
+          }
+        `
+      });
+
+      return new THREE.Points(geo, mat);
+    }
+    const starfield = createStarfield();
+    scene.add(starfield);
+
+    // Subtle concentric polar reference grid beneath the attractor
+    function createPolarGrid() {
+      const group = new THREE.Group();
+      const mat = new THREE.LineBasicMaterial({
+        color: 0x3b6db5,
+        transparent: true,
+        opacity: 0.085,
+        depthWrite: false
+      });
+
+      const rings = 5;
+      const segs = 128;
+      for (let r = 1; r <= rings; r++) {
+        const rad = r * 5.2;
+        const pts = [];
+        for (let i = 0; i <= segs; i++) {
+          const a = (i / segs) * Math.PI * 2;
+          pts.push(new THREE.Vector3(Math.cos(a) * rad, 0, Math.sin(a) * rad));
+        }
+        group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
+      }
+
+      const spokes = 12;
+      const maxR = rings * 5.2;
+      for (let s = 0; s < spokes; s++) {
+        const a = (s / spokes) * Math.PI * 2;
+        const pts = [
+          new THREE.Vector3(Math.cos(a) * 5.2, 0, Math.sin(a) * 5.2),
+          new THREE.Vector3(Math.cos(a) * maxR, 0, Math.sin(a) * maxR)
+        ];
+        group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
+      }
+
+      group.position.y = -15.5;
+      return group;
+    }
+    const polarGrid = createPolarGrid();
+    scene.add(polarGrid);
+
+    /* =========================================================================
+     * GPU Particle System Shader (90,000 Morphing & Flowing Particles)
+     * =========================================================================
+     * Handles inside the vertex shader for locked 60fps:
+     *  1. Exact DataTexture sampling + linear interpolation along RK4 ribbons
+     *  2. Smooth staggered quintic easing + helical vortex arc during morphing
+     *  3. Non-destructive attractor parameter warp driven by mouse position
+     *  4. 14-point smoothed mouse trail attraction / repulsion field
+     *  5. Smooth 4-stop velocity color ramp blending between attractors A & B
+     */
+    const particleUniforms = {
+      uTexA:       { value: null },
+      uTexB:       { value: null },
+      uFlowModeA:  { value: 0.0 },
+      uFlowModeB:  { value: 0.0 },
+      uAttractorA: { value: 0.0 },
+      uAttractorB: { value: 1.0 },
+      uMorph:      { value: 0.0 },
+      uTime:       { value: 0.0 },
+      uFlowTime:   { value: 0.0 },
+      uPixelRatio: { value: dpr },
+      uBloomGain:  { value: BLOOM_PRESETS.high.gain },
+      uPaletteA:   { value: ATTRACTOR_DEFS[0].palette.map(c => c.clone()) },
+      uPaletteB:   { value: ATTRACTOR_DEFS[1].palette.map(c => c.clone()) },
+      uParamWarp:  { value: new THREE.Vector2(0, 0) },
+      uMouseMode:  { value: 1.0 }, // +1 = Attract, -1 = Repel
+      uTrail:      { value: Array.from({ length: TRAIL_LEN }, () => new THREE.Vector4(0, 0, 0, 0)) }
+    };
+
+    const vertexShader = /* glsl */ `
+      precision highp float;
+
+      attribute vec4 aInfo; // x: ribbonIdx, y: stepIdx, z: randSeed, w: sparkFlag
+
+      uniform sampler2D uTexA;
+      uniform sampler2D uTexB;
+      uniform float uFlowModeA;
+      uniform float uFlowModeB;
+      uniform float uAttractorA;
+      uniform float uAttractorB;
+      uniform float uMorph;
+      uniform float uTime;
+      uniform float uFlowTime;
+      uniform float uPixelRatio;
+      uniform float uBloomGain;
+      uniform vec3 uPaletteA[4];
+      uniform vec3 uPaletteB[4];
+      uniform vec2 uParamWarp;
+      uniform float uMouseMode;
+      uniform vec4 uTrail[${TRAIL_LEN}];
+
+      varying vec3 vColor;
+      varying float vAlpha;
+      varying float vSpark;
+
+      const float TEX_SIZE = ${TEX_SIZE}.0;
+      const float STEPS = ${STEPS_PER_RIBBON}.0;
+      const float RIBBONS = ${RIBBONS}.0;
+      const float PI = 3.14159265359;
+
+      // Sample exact texel center from a baked RGBA Float attractor DataTexture
+      vec4 sampleIndex(sampler2D tex, float idx) {
+        float col = mod(idx, TEX_SIZE);
+        float row = floor(idx / TEX_SIZE);
+        vec2 uv = (vec2(col, row) + 0.5) / TEX_SIZE;
+        return texture2D(tex, uv);
+      }
+
+      // 3D rotation around an arbitrary normalized axis (Rodrigues formula)
+      vec3 rotateAxis(vec3 v, vec3 axis, float angle) {
+        float s = sin(angle);
+        float c = cos(angle);
+        return v * c + cross(axis, v) * s + axis * dot(axis, v) * (1.0 - c);
+      }
+
+      // Sample a particle along its attractor manifold:
+      //  - flowMode 0.0: continuously streams along true RK4 trajectory ribbons
+      //  - flowMode 1.0: discrete map (Clifford 3D) with shimmering harmonic curl
+      vec4 sampleAttractor(sampler2D tex, float flowMode, float ribbonIdx, float stepIdx, float seed, out float seamFade) {
+        float baseOffset = ribbonIdx * STEPS;
+        if (flowMode < 0.5) {
+          float speedRate = mix(22.0, 58.0, seed) * (0.72 + 0.28 * sin(ribbonIdx * 1.9));
+          float fStep = mod(stepIdx + uFlowTime * speedRate, STEPS);
+          float s0 = floor(fStep);
+          float frac = fStep - s0;
+          vec4 p0 = sampleIndex(tex, baseOffset + s0);
+          vec4 p1 = (s0 < STEPS - 1.0) ? sampleIndex(tex, baseOffset + s0 + 1.0) : p0;
+          seamFade = smoothstep(0.0, 26.0, fStep) * smoothstep(STEPS, STEPS - 26.0, fStep);
+          return mix(p0, p1, frac);
+        } else {
+          vec4 p = sampleIndex(tex, baseOffset + stepIdx);
+          // Delicate wave shimmer keeping discrete Clifford filaments crisp
+          float ph = seed * 6.28318 + uFlowTime * 1.15;
+          p.xyz += vec3(
+            sin(p.y * 0.48 + ph),
+            cos(p.z * 0.52 - ph * 0.8),
+            sin(p.x * 0.45 + ph * 1.1)
+          ) * 0.24;
+          seamFade = 1.0;
+          return p;
+        }
+      }
+
+      // Temporary, attractor-specific geometric modulation driven by cursor position
+      vec3 applyParamWarp(vec3 p, float attId, vec2 w) {
+        float mag = length(w);
+        if (mag < 0.001) return p;
+
+        if (attId < 0.5) {
+          // Lorenz: butterfly wing spread & gentle figure-8 twist
+          p.x *= 1.0 + w.x * 0.26;
+          p = rotateAxis(p, vec3(0.0, 1.0, 0.0), w.y * p.z * 0.028);
+          p.y += sin(p.x * 0.22 + uTime) * w.y * 0.9;
+        } else if (attId < 1.5) {
+          // Aizawa: torus inflation & polar vortex stretch
+          float rXY = length(p.xy);
+          float flare = 1.0 + w.x * 0.22 * (rXY * 0.08);
+          p.xy *= flare;
+          p.z *= 1.0 + w.y * 0.28;
+          p = rotateAxis(p, vec3(0.0, 0.0, 1.0), w.x * p.z * 0.045);
+        } else if (attId < 2.5) {
+          // Halvorsen: 3-fold rotational flare & spiral pinch
+          float r = length(p);
+          p = rotateAxis(p, normalize(vec3(1.0, 1.0, 1.0)), w.x * r * 0.032);
+          p *= 1.0 + w.y * 0.16 * sin(r * 0.35);
+        } else if (attId < 3.5) {
+          // Thomas: cyclic lattice shear & harmonic wave ripple
+          p.x += sin(p.y * 0.32) * w.x * 2.1;
+          p.y += sin(p.z * 0.32) * w.y * 2.1;
+          p.z += sin(p.x * 0.32) * (w.x - w.y) * 1.4;
+        } else if (attId < 4.5) {
+          // Dadras: billowing wing curl & cross-axis fold
+          p = rotateAxis(p, vec3(1.0, 0.0, 0.0), w.y * p.x * 0.035);
+          p.y *= 1.0 + w.x * 0.24;
+          p.z += cos(p.x * 0.25) * w.x * 1.3;
+        } else {
+          // Clifford 3D: silky sheet folding & phase undulation
+          p.z += sin(p.x * 0.38 + uTime * 0.8) * w.x * 2.4;
+          p.xy = rotateAxis(vec3(p.xy, 0.0), vec3(0.0, 0.0, 1.0), w.y * length(p.xy) * 0.032).xy;
+        }
+        return p;
+      }
+
+      // Smooth 4-stop velocity color gradient lookup
+      vec3 evalPalette(vec3 pal[4], float t) {
+        t = clamp(t, 0.0, 1.0);
+        if (t < 0.3333) {
+          return mix(pal[0], pal[1], t * 3.0);
+        } else if (t < 0.6666) {
+          return mix(pal[1], pal[2], (t - 0.3333) * 3.0);
+        } else {
+          return mix(pal[2], pal[3], (t - 0.6666) * 3.0);
+        }
+      }
+
+      void main() {
+        float ribbonIdx = aInfo.x;
+        float stepIdx   = aInfo.y;
+        float seed      = aInfo.z;
+        float spark     = aInfo.w;
+
+        // 1. Sample current attractor (A) and target attractor (B)
+        float fadeA = 1.0;
+        float fadeB = 1.0;
+        vec4 sampleA = sampleAttractor(uTexA, uFlowModeA, ribbonIdx, stepIdx, seed, fadeA);
+        vec4 sampleB = sampleAttractor(uTexB, uFlowModeB, ribbonIdx, stepIdx, seed, fadeB);
+
+        // 2. Apply temporary mouse-driven parameter warp to both manifolds
+        vec3 posA = applyParamWarp(sampleA.xyz, uAttractorA, uParamWarp);
+        vec3 posB = applyParamWarp(sampleB.xyz, uAttractorB, uParamWarp);
+
+        // 3. Staggered per-particle quintic easing (smootherstep) for organic morphing
+        float stagger = seed * 0.32 + (ribbonIdx / RIBBONS) * 0.14;
+        float localT = clamp((uMorph - stagger) / (1.0 - 0.46), 0.0, 1.0);
+        float ease = localT * localT * localT * (localT * (localT * 6.0 - 15.0) + 10.0);
+
+        vec3 pos = mix(posA, posB, ease);
+        float speed = mix(sampleA.w, sampleB.w, ease);
+        float seamFade = mix(fadeA, fadeB, ease);
+
+        // 4. Add celestial vortex swirl & gentle expansion arc mid-transition
+        float arc = sin(ease * PI);
+        if (arc > 0.001) {
+          vec3 swirlAxis = normalize(vec3(0.32 * sin(uTime * 0.25), 1.0, 0.28 * cos(uTime * 0.21)));
+          pos = rotateAxis(pos, swirlAxis, arc * (0.55 + seed * 0.95));
+          pos *= 1.0 + arc * (0.16 + 0.18 * seed);
+        }
+
+        // Subtle organic living breath even during hold phase
+        float breath = 1.0 + 0.022 * sin(uTime * 0.75 + speed * 2.5);
+        pos *= breath;
+
+        // 5. Real-time 14-point smoothed mouse trail attraction / repulsion field
+        float mouseEnergy = 0.0;
+        vec3 displacement = vec3(0.0);
+        for (int i = 0; i < ${TRAIL_LEN}; i++) {
+          vec4 tp = uTrail[i];
+          if (tp.w > 0.002) {
+            vec3 toTarget = tp.xyz - pos;
+            float distSq = dot(toTarget, toTarget);
+            float influence = exp(-distSq / 34.0) * tp.w;
+            if (influence > 0.001) {
+              vec3 dir = toTarget * inversesqrt(distSq + 0.85);
+              if (uMouseMode > 0.0) {
+                // Attract mode: pull inward with delicate orbital swirl
+                vec3 swirl = normalize(cross(dir, vec3(0.0, 1.0, 0.25)) + vec3(0.001));
+                displacement += (dir * 2.15 + swirl * 1.15) * influence;
+              } else {
+                // Repel mode: crisp radial shockwave
+                displacement -= dir * (3.65 * influence);
+              }
+              mouseEnergy = max(mouseEnergy, influence);
+            }
+          }
+        }
+        pos += displacement;
+
+        // 6. Velocity + attractor-type color blending
+        vec3 colA = evalPalette(uPaletteA, speed + (seed - 0.5) * 0.10);
+        vec3 colB = evalPalette(uPaletteB, speed + (seed - 0.5) * 0.10);
+        vec3 baseCol = mix(colA, colB, ease);
+
+        // Energy boost during morph transitions
+        baseCol *= 1.0 + arc * 0.28;
+
+        // Luminous shift near cursor wake
+        vec3 hitTint = (uMouseMode > 0.0) ? vec3(0.65, 0.94, 1.0) : vec3(1.0, 0.54, 0.26);
+        vColor = mix(baseCol, hitTint * 1.45, clamp(mouseEnergy * 0.72, 0.0, 0.82));
+
+        // Spark highlight & HDR balance for UnrealBloomPass
+        float pulse = 0.85 + 0.25 * sin(uTime * 2.6 + seed * 40.0);
+        float hdrScale = (0.72 + speed * 0.72 + spark * 0.65 * pulse) * uBloomGain;
+        vColor *= hdrScale;
+
+        // Subtle per-particle alpha keeps overlapping filaments crisp & luminous
+        vAlpha = (0.145 + speed * 0.155 + spark * 0.20 + mouseEnergy * 0.34 + arc * 0.06) * seamFade;
+        vSpark = spark;
+
+        vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+        gl_Position = projectionMatrix * mvPosition;
+
+        float baseSize = 1.45 + speed * 1.35 + spark * 2.1 + mouseEnergy * 1.65 + arc * 0.6;
+        gl_PointSize = clamp(baseSize * uPixelRatio * (185.0 / max(-mvPosition.z, 1.0)), 1.0, 24.0);
+      }
+    `;
+
+    const fragmentShader = /* glsl */ `
+      precision highp float;
+
+      varying vec3 vColor;
+      varying float vAlpha;
+      varying float vSpark;
+
+      void main() {
+        vec2 uv = gl_PointCoord - 0.5;
+        float r2 = dot(uv, uv) * 4.0;
+        if (r2 > 1.0) discard;
+
+        // Soft glowing halo + crisp pinpoint hot core
+        float core = exp(-r2 * (6.2 + vSpark * 1.8));
+        float halo = exp(-r2 * 2.0) * 0.42;
+        float shape = core + halo;
+
+        float alpha = shape * vAlpha;
+        gl_FragColor = vec4(vColor * (0.75 + 0.55 * core), alpha);
+      }
+    `;
+
+    function createParticleGeometry() {
+      const geo = new THREE.BufferGeometry();
+      const dummyPos = new Float32Array(PARTICLE_COUNT * 3); // Unused in shader; kept valid
+      const info = new Float32Array(PARTICLE_COUNT * 4);
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const ribbonIdx = Math.floor(i / STEPS_PER_RIBBON);
+        const stepIdx = i % STEPS_PER_RIBBON;
+        const seed = Math.random();
+        const spark = Math.random() > 0.955 ? 0.55 + Math.random() * 0.45 : 0.0;
+        const o = i * 4;
+        info[o]     = ribbonIdx;
+        info[o + 1] = stepIdx;
+        info[o + 2] = seed;
+        info[o + 3] = spark;
+      }
+
+      geo.setAttribute('position', new THREE.BufferAttribute(dummyPos, 3));
+      geo.setAttribute('aInfo', new THREE.BufferAttribute(info, 4));
+      return geo;
+    }
+
+    const particleMat = new THREE.ShaderMaterial({
+      vertexShader,
+      fragmentShader,
+      uniforms: particleUniforms,
+      transparent: true,
+      depthWrite: false,
+      depthTest: true,
+      blending: THREE.AdditiveBlending
+    });
+
+    const particleSystem = new THREE.Points(createParticleGeometry(), particleMat);
+    particleSystem.frustumCulled = false;
+    scene.add(particleSystem);
+
+    /* =========================================================================
+     * Morphing State Machine & Attractor Switching System
+     * =========================================================================
+     * The system alternates endlessly between two smooth phases:
+     *   1. "hold"  — Users enjoy the active attractor's pure flowing dynamics.
+     *   2. "morph" — uMorph glides continuously from 0.0 → 1.0 using staggered
+     *                per-particle quintic easing and helical vortex swirl.
+     * When a morph finishes, target attractor B promotes seamlessly to A,
+     * uMorph resets to 0.0 (visually identical, zero discontinuity!), and the
+     * next attractor in sequence is queued as B.
+     */
+    const textures = [];
+    const morphState = {
+      indexA: 0,
+      indexB: 1,
+      phase: 'hold',       // 'hold' | 'morph'
+      timer: 0,            // seconds elapsed in current phase
+      morphEnabled: true,  // pause/resume morph progression
+      speed: 1.0,          // global playback & morph speed multiplier
+      forceFastMorph: false
+    };
+
+    function bindAttractors(idxA, idxB) {
+      const a = ATTRACTOR_DEFS[idxA];
+      const b = ATTRACTOR_DEFS[idxB];
+      particleUniforms.uTexA.value = textures[idxA];
+      particleUniforms.uTexB.value = textures[idxB];
+      particleUniforms.uFlowModeA.value = a.flowMode;
+      particleUniforms.uFlowModeB.value = b.flowMode;
+      particleUniforms.uAttractorA.value = a.id;
+      particleUniforms.uAttractorB.value = b.id;
+      for (let i = 0; i < 4; i++) {
+        particleUniforms.uPaletteA.value[i].copy(a.palette[i]);
+        particleUniforms.uPaletteB.value[i].copy(b.palette[i]);
+      }
+      updateBackdropTint(a.palette[1], b.palette[1], 0);
+    }
+
+    const tmpColorA = new THREE.Color();
+    const tmpColorB = new THREE.Color();
+    function updateBackdropTint(colA, colB, t) {
+      tmpColorA.copy(colA).lerp(colB, t);
+      tmpColorB.copy(tmpColorA).multiplyScalar(0.32);
+      backdropDome.material.uniforms.uGlowColor.value.copy(tmpColorB);
+    }
+
+    function advanceMorphState(dt) {
+      if (!morphState.morphEnabled && !morphState.forceFastMorph) return;
+
+      const rate = morphState.forceFastMorph ? Math.max(morphState.speed, 1.45) : morphState.speed;
+      morphState.timer += dt * rate;
+
+      if (morphState.phase === 'hold') {
+        particleUniforms.uMorph.value = 0.0;
+        const pct = Math.min(1, morphState.timer / HOLD_DURATION);
+        elProgress.style.width = `${(pct * 100).toFixed(1)}%`;
+
+        if (morphState.timer >= HOLD_DURATION) {
+          morphState.phase = 'morph';
+          morphState.timer = 0;
+        }
+      } else {
+        const m = Math.min(1, morphState.timer / MORPH_DURATION);
+        particleUniforms.uMorph.value = m;
+        elProgress.style.width = `${(m * 100).toFixed(1)}%`;
+
+        const defA = ATTRACTOR_DEFS[morphState.indexA];
+        const defB = ATTRACTOR_DEFS[morphState.indexB];
+        updateBackdropTint(defA.palette[1], defB.palette[1], m);
+
+        if (m < 0.5) {
+          elName.textContent = `${defA.name}`;
+          elSub.textContent = `Morphing → ${defB.name}`;
+        } else {
+          elName.textContent = `${defB.name}`;
+          elSub.textContent = defB.eq;
+        }
+
+        if (m >= 1.0) {
+          // Promote B -> A seamlessly with zero pop
+          morphState.indexA = morphState.indexB;
+          morphState.indexB = (morphState.indexB + 1) % ATTRACTOR_DEFS.length;
+          morphState.phase = 'hold';
+          morphState.timer = 0;
+          morphState.forceFastMorph = false;
+          particleUniforms.uMorph.value = 0.0;
+          bindAttractors(morphState.indexA, morphState.indexB);
+          elName.textContent = ATTRACTOR_DEFS[morphState.indexA].name;
+          elSub.textContent = ATTRACTOR_DEFS[morphState.indexA].eq;
+        }
+      }
+    }
+
+    function triggerNextAttractor() {
+      if (morphState.phase === 'hold') {
+        morphState.phase = 'morph';
+        morphState.timer = 0;
+        morphState.forceFastMorph = true;
+      } else if (morphState.timer > MORPH_DURATION * 0.65) {
+        // Queue smoothly if already finishing current morph
+        morphState.forceFastMorph = true;
+      } else {
+        morphState.forceFastMorph = true;
+      }
+    }
+
+    /* =========================================================================
+     * Interactive Mouse Field & Smooth 14-Point Wake Trail
+     * ========================================================================= */
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2(99, 99);
+    const smoothNDC = new THREE.Vector2(0, 0);
+    const camPlane = new THREE.Plane();
+    const camNormal = new THREE.Vector3();
+    const hitPoint = new THREE.Vector3();
+    const trailTarget = new THREE.Vector3();
+
+    let pointerActive = false;
+    let shiftHeld = false;
+    let mouseModeAttract = true; // toggled by UI button
+    let isOrbitDragging = false;
+    let trailSpawnAccum = 0;
+    let targetTrailDamp = BLOOM_PRESETS.high.trail;
+
+    function updateMouseModeUniform() {
+      const attract = shiftHeld ? !mouseModeAttract : mouseModeAttract;
+      particleUniforms.uMouseMode.value = attract ? 1.0 : -1.0;
+      elBtnMouse.textContent = attract ? 'Attract' : 'Repel';
+      elBtnMouse.classList.toggle('repel', !attract);
+      elBtnMouse.classList.toggle('active', true);
+    }
+
+    function onPointerMove(e) {
+      if (e.target.closest('.dock') || e.target.closest('.title-card') || e.target.closest('.icon-btn')) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      pointerActive = true;
+    }
+
+    function onPointerLeave() {
+      pointerActive = false;
+    }
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    controls.addEventListener('start', () => { isOrbitDragging = true; });
+    controls.addEventListener('end', () => { isOrbitDragging = false; });
+
+    function updateMouseField(dt) {
+      // Smoothly damp parameter warp back to pure attractor when pointer is idle
+      const tgtX = (pointerActive && !isOrbitDragging) ? pointerNDC.x : 0;
+      const tgtY = (pointerActive && !isOrbitDragging) ? pointerNDC.y : 0;
+      const lerpAmt = 1.0 - Math.exp(-dt * (pointerActive ? 3.8 : 2.0));
+      smoothNDC.x += (tgtX - smoothNDC.x) * lerpAmt;
+      smoothNDC.y += (tgtY - smoothNDC.y) * lerpAmt;
+      particleUniforms.uParamWarp.value.set(smoothNDC.x, smoothNDC.y);
+
+      // Decay existing wake trail points
+      const trail = particleUniforms.uTrail.value;
+      const decay = Math.exp(-dt * 2.9);
+      for (let i = 0; i < TRAIL_LEN; i++) {
+        trail[i].w *= decay;
+      }
+
+      // Project cursor onto a camera-facing plane through the origin
+      if (pointerActive && !isOrbitDragging) {
+        camera.getWorldDirection(camNormal);
+        camPlane.setFromNormalAndCoplanarPoint(camNormal, trailTarget.set(0, 0, 0));
+        raycaster.setFromCamera(pointerNDC, camera);
+        if (raycaster.ray.intersectPlane(camPlane, hitPoint)) {
+          // Shift trail ring every ~30ms so the wake traces smooth sweeping arcs
+          trailSpawnAccum += dt;
+          if (trailSpawnAccum >= 0.028) {
+            trailSpawnAccum = 0;
+            for (let i = TRAIL_LEN - 1; i > 0; i--) {
+              trail[i].copy(trail[i - 1]);
+            }
+            trail[0].set(hitPoint.x, hitPoint.y, hitPoint.z, 1.0);
+          } else {
+            trail[0].set(hitPoint.x, hitPoint.y, hitPoint.z, Math.max(trail[0].w, 0.95));
+          }
+        }
+      }
+    }
+
+    /* =========================================================================
+     * UI Bindings & Keyboard Shortcuts
+     * ========================================================================= */
+    const elHud = document.getElementById('hud');
+    const elName = document.getElementById('attractor-name');
+    const elSub = document.getElementById('attractor-sub');
+    const elProgress = document.getElementById('morph-progress');
+    const elBtnMorph = document.getElementById('btn-morph');
+    const elMorphIcon = document.getElementById('morph-icon');
+    const elMorphLabel = document.getElementById('morph-label');
+    const elBtnNext = document.getElementById('btn-next');
+    const elSpeedSlider = document.getElementById('speed-slider');
+    const elSpeedVal = document.getElementById('speed-val');
+    const elBloomGroup = document.getElementById('bloom-group');
+    const elBtnMouse = document.getElementById('btn-mouse');
+    const elBtnOrbit = document.getElementById('btn-orbit');
+    const elBtnGrid = document.getElementById('btn-grid');
+    const elBtnHud = document.getElementById('btn-hud');
+    const elLoader = document.getElementById('loader');
+
+    function setMorphPaused(paused) {
+      morphState.morphEnabled = !paused;
+      elBtnMorph.classList.toggle('active', morphState.morphEnabled);
+      elMorphIcon.textContent = morphState.morphEnabled ? '❚❚' : '▶';
+      elMorphLabel.textContent = morphState.morphEnabled ? 'Morphing' : 'Paused';
+    }
+
+    elBtnMorph.addEventListener('click', () => setMorphPaused(morphState.morphEnabled));
+    elBtnNext.addEventListener('click', () => triggerNextAttractor());
+
+    elSpeedSlider.addEventListener('input', (e) => {
+      morphState.speed = parseFloat(e.target.value);
+      elSpeedVal.textContent = `${morphState.speed.toFixed(1)}×`;
+    });
+
+    elBloomGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-bloom]');
+      if (!btn) return;
+      const preset = BLOOM_PRESETS[btn.dataset.bloom];
+      if (!preset) return;
+      elBloomGroup.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+      bloomPass.strength = preset.strength;
+      bloomPass.radius = preset.radius;
+      bloomPass.threshold = preset.threshold;
+      targetTrailDamp = preset.trail;
+      afterimagePass.uniforms['damp'].value = preset.trail;
+      particleUniforms.uBloomGain.value = preset.gain;
+    });
+
+    elBtnMouse.addEventListener('click', () => {
+      mouseModeAttract = !mouseModeAttract;
+      updateMouseModeUniform();
+    });
+
+    elBtnOrbit.addEventListener('click', () => {
+      controls.autoRotate = !controls.autoRotate;
+      elBtnOrbit.classList.toggle('active', controls.autoRotate);
+    });
+
+    elBtnGrid.addEventListener('click', () => {
+      polarGrid.visible = !polarGrid.visible;
+      elBtnGrid.classList.toggle('active', polarGrid.visible);
+    });
+
+    elBtnHud.addEventListener('click', () => {
+      elHud.classList.toggle('hidden');
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Shift') {
+        shiftHeld = true;
+        updateMouseModeUniform();
+      } else if (e.code === 'Space') {
+        e.preventDefault();
+        setMorphPaused(morphState.morphEnabled);
+      } else if (e.key === 'h' || e.key === 'H') {
+        elHud.classList.toggle('hidden');
+      } else if (e.key === 'ArrowRight') {
+        triggerNextAttractor();
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'Shift') {
+        shiftHeld = false;
+        updateMouseModeUniform();
+      }
+    });
+
+    /* =========================================================================
+     * Responsive Resize Handler
+     * ========================================================================= */
+    function onResize() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const pr = Math.min(window.devicePixelRatio || 1, 2);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(pr);
+      renderer.setSize(w, h);
+      composer.setSize(w, h);
+      bloomPass.resolution.set(w, h);
+      particleUniforms.uPixelRatio.value = pr;
+      starfield.material.uniforms.uPixelRatio.value = pr;
+    }
+    window.addEventListener('resize', onResize);
+
+    /* =========================================================================
+     * Initialization & Animation Loop
+     * ========================================================================= */
+    let lastTime = performance.now();
+    let elapsed = 0;
+    let flowElapsed = 0;
+    const prevCamPos = camera.position.clone();
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+
+      const dt = Math.min((now - lastTime) * 0.001, 0.05);
+      lastTime = now;
+      elapsed += dt;
+      flowElapsed += dt * (0.45 + 0.55 * morphState.speed);
+
+      // Update uniforms
+      particleUniforms.uTime.value = elapsed;
+      particleUniforms.uFlowTime.value = flowElapsed;
+      starfield.material.uniforms.uTime.value = elapsed;
+
+      // Advance smooth attractor morphing cycle
+      advanceMorphState(dt);
+
+      // Update mouse interaction wake & temporary attractor parameter warp
+      updateMouseField(dt);
+
+      // Subtle slow camera elevation drift during auto-orbit
+      controls.update();
+      if (controls.autoRotate && !isOrbitDragging) {
+        const radius = camera.position.length();
+        const targetY = Math.sin(elapsed * 0.12) * 8.5 + 3.2;
+        camera.position.y += (targetY - camera.position.y) * dt * 0.35;
+        camera.position.setLength(radius);
+      }
+
+      // Dynamically soften AfterimagePass trail during fast camera drags so orbiting stays crisp
+      const camSpeed = camera.position.distanceTo(prevCamPos) / Math.max(dt, 0.001);
+      prevCamPos.copy(camera.position);
+      const desiredDamp = isOrbitDragging && camSpeed > 8.0
+        ? Math.min(targetTrailDamp, 0.58)
+        : targetTrailDamp;
+      afterimagePass.uniforms['damp'].value += (desiredDamp - afterimagePass.uniforms['damp'].value) * Math.min(1, dt * 6.0);
+
+      // Subtle starfield drift for depth parallax
+      starfield.rotation.y = elapsed * 0.008;
+
+      composer.render();
+    }
+
+    // Bake all 6 attractors asynchronously on next paint so the loader appears cleanly
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        for (let i = 0; i < ATTRACTOR_DEFS.length; i++) {
+          textures.push(bakeAttractorTexture(ATTRACTOR_DEFS[i]));
+        }
+        bindAttractors(0, 1);
+        elName.textContent = ATTRACTOR_DEFS[0].name;
+        elSub.textContent = ATTRACTOR_DEFS[0].eq;
+        elLoader.classList.add('done');
+        lastTime = performance.now();
+        requestAnimationFrame(animate);
+      }, 40);
+    });
+  </script>
+</body>
+</html>
