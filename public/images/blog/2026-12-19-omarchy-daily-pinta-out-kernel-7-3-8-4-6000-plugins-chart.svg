@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" width="880" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">37 new Omarchy marketplace plugins by category (Dec 18–19, 2026)</title>
+  <desc id="desc">Horizontal bar chart showing 37 new plugins added to the Omarchy plugin marketplace between Dec 18 11:05 UTC and Dec 19 11:05 UTC as total listings crossed 6,000 to 6,016: System (9), Widgets (6), Productivity (6), Hardware (5), Desktop (4), Developer Tools (3), Appearance (3), and Kids (1).</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1324"/>
+      <stop offset="100%" stop-color="#111d36"/>
+    </linearGradient>
+    <linearGradient id="barPrimary" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22b8cf"/>
+      <stop offset="100%" stop-color="#39e1ff"/>
+    </linearGradient>
+    <linearGradient id="barHighlight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38d9a9"/>
+      <stop offset="100%" stop-color="#63e6be"/>
+    </linearGradient>
+    <linearGradient id="barMuted" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4c6ef5"/>
+      <stop offset="100%" stop-color="#748ffc"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="480" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="878" height="478" rx="15" fill="none" stroke="#1f3154" stroke-width="2"/>
+
+  <text x="36" y="46" fill="#f1f5f9" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700">New Omarchy marketplace plugins by category</text>
+  <text x="36" y="72" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">37 new listings since Dec 18 06:05 ET · Total catalog now 6,016 (5,971 community + 45 built-in)</text>
+
+  <!-- Vertical grid lines (x=230 is 0, 58px per plugin, max 10 -> x=810) -->
+  <g stroke="#1e2f4d" stroke-width="1">
+    <line x1="230" y1="96" x2="230" y2="416"/>
+    <line x1="346" y1="96" x2="346" y2="416" stroke-dasharray="4 4"/>
+    <line x1="462" y1="96" x2="462" y2="416" stroke-dasharray="4 4"/>
+    <line x1="578" y1="96" x2="578" y2="416" stroke-dasharray="4 4"/>
+    <line x1="694" y1="96" x2="694" y2="416" stroke-dasharray="4 4"/>
+    <line x1="810" y1="96" x2="810" y2="416" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- Axis ticks -->
+  <g fill="#64748b" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" text-anchor="middle">
+    <text x="230" y="438">0</text>
+    <text x="346" y="438">2</text>
+    <text x="462" y="438">4</text>
+    <text x="578" y="438">6</text>
+    <text x="694" y="438">8</text>
+    <text x="810" y="438">10</text>
+  </g>
+
+  <!-- Rows (39px pitch starting y=104, bar height 24px) -->
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">
+    <!-- Row 1: System 9 -->
+    <text x="214" y="121" fill="#e2e8f0" text-anchor="end" font-weight="600">System</text>
+    <rect x="230" y="104" width="522" height="24" rx="6" fill="url(#barPrimary)"/>
+    <text x="764" y="121" fill="#39e1ff" font-weight="700">9</text>
+
+    <!-- Row 2: Widgets 6 -->
+    <text x="214" y="160" fill="#e2e8f0" text-anchor="end" font-weight="600">Widgets</text>
+    <rect x="230" y="143" width="348" height="24" rx="6" fill="url(#barHighlight)"/>
+    <text x="590" y="160" fill="#63e6be" font-weight="700">6</text>
+
+    <!-- Row 3: Productivity 6 -->
+    <text x="214" y="199" fill="#e2e8f0" text-anchor="end" font-weight="600">Productivity</text>
+    <rect x="230" y="182" width="348" height="24" rx="6" fill="url(#barPrimary)"/>
+    <text x="590" y="199" fill="#39e1ff" font-weight="700">6</text>
+
+    <!-- Row 4: Hardware 5 -->
+    <text x="214" y="238" fill="#e2e8f0" text-anchor="end" font-weight="600">Hardware</text>
+    <rect x="230" y="221" width="290" height="24" rx="6" fill="url(#barHighlight)"/>
+    <text x="532" y="238" fill="#63e6be" font-weight="700">5</text>
+
+    <!-- Row 5: Desktop 4 -->
+    <text x="214" y="277" fill="#cbd5e1" text-anchor="end">Desktop</text>
+    <rect x="230" y="260" width="232" height="24" rx="6" fill="url(#barMuted)"/>
+    <text x="474" y="277" fill="#91a7ff" font-weight="700">4</text>
+
+    <!-- Row 6: Developer Tools 3 -->
+    <text x="214" y="316" fill="#cbd5e1" text-anchor="end">Developer Tools</text>
+    <rect x="230" y="299" width="174" height="24" rx="6" fill="url(#barPrimary)"/>
+    <text x="416" y="316" fill="#39e1ff" font-weight="700">3</text>
+
+    <!-- Row 7: Appearance 3 -->
+    <text x="214" y="355" fill="#cbd5e1" text-anchor="end">Appearance</text>
+    <rect x="230" y="338" width="174" height="24" rx="6" fill="url(#barHighlight)"/>
+    <text x="416" y="355" fill="#63e6be" font-weight="700">3</text>
+
+    <!-- Row 8: Kids 1 -->
+    <text x="214" y="394" fill="#cbd5e1" text-anchor="end">Kids</text>
+    <rect x="230" y="377" width="58" height="24" rx="6" fill="url(#barMuted)"/>
+    <text x="300" y="394" fill="#91a7ff" font-weight="700">1</text>
+  </g>
+
+  <text x="36" y="464" fill="#64748b" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">Source: omacom/omarchy-plugin-marketplace site/catalog.json (listedAt 2026-12-18 11:05 UTC to 2026-12-19 11:05 UTC)</text>
+</svg>
