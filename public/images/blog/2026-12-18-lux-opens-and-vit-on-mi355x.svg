@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520">
+  <rect width="1100" height="520" fill="#f7f4ef"/>
+  <text x="40" y="46" font-family="Georgia, serif" font-size="24" fill="#1c1917">ViT-B/16 inferences per second, one GPU, concurrency 128</text>
+  <text x="40" y="74" font-family="Georgia, serif" font-size="15" fill="#44403c">Triton 2.74.0, batch size 1, zeros for input, median of three 15-second trials. December 18, 2026.</text>
+  <text x="40" y="150" font-family="Georgia, serif" font-size="16" fill="#1c1917">MI355X</text>
+  <rect x="160" y="128" width="505" height="28" fill="#9a3412"/>
+  <text x="675" y="148" font-family="Georgia, serif" font-size="14" fill="#1c1917">2,525</text>
+  <text x="40" y="210" font-family="Georgia, serif" font-size="16" fill="#1c1917">GB300</text>
+  <rect x="160" y="188" width="258" height="28" fill="#a8a29e"/>
+  <text x="428" y="208" font-family="Georgia, serif" font-size="14" fill="#1c1917">1,292</text>
+  <text x="40" y="270" font-family="Georgia, serif" font-size="16" fill="#1c1917">B200</text>
+  <rect x="160" y="248" width="240" height="28" fill="#78716c"/>
+  <text x="410" y="268" font-family="Georgia, serif" font-size="14" fill="#1c1917">1,199</text>
+  <text x="40" y="340" font-family="Georgia, serif" font-size="15" fill="#1c1917">The ratio is about 2.1 times the B200 and 1.95 times the GB300 at this one point.</text>
+  <text x="40" y="372" font-family="Georgia, serif" font-size="15" fill="#57534e">The hosts are not matched. The B200 run is a virtual machine. The GB300 is a Grace Arm box.</text>
+  <text x="40" y="404" font-family="Georgia, serif" font-size="15" fill="#57534e">Same shape at concurrency 8 and 32. One model, FP32, 224-pixel images. Not a general GPU ranking.</text>
+  <text x="40" y="470" font-family="Georgia, serif" font-size="14" fill="#57534e">Source: ROCm blog, Jandhyala, Poulad, Liu, Vaddadi, and Vadlamani.</text>
+</svg>
