@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#001F3F"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#ea580c"/>
+  <rect x="0" y="622" width="1200" height="8" fill="#C9A96E" opacity="0.25"/>
+
+  <!-- landscape frame, left -->
+  <rect x="96" y="170" width="420" height="236" fill="none" stroke="#C9A96E" stroke-width="5" opacity="0.55"/>
+
+  <!-- vertical crop inside the landscape frame -->
+  <rect x="222" y="170" width="142" height="236" fill="#ea580c" opacity="0.14"/>
+  <rect x="222" y="170" width="142" height="236" fill="none" stroke="#ea580c" stroke-width="7"/>
+
+  <!-- crop corner marks around the vertical frame -->
+  <rect x="206" y="154" width="30" height="7" fill="#ea580c"/>
+  <rect x="206" y="154" width="7" height="30" fill="#ea580c"/>
+  <rect x="350" y="154" width="30" height="7" fill="#ea580c"/>
+  <rect x="373" y="154" width="7" height="30" fill="#ea580c"/>
+  <rect x="206" y="415" width="30" height="7" fill="#ea580c"/>
+  <rect x="206" y="392" width="7" height="30" fill="#ea580c"/>
+  <rect x="350" y="415" width="30" height="7" fill="#ea580c"/>
+  <rect x="373" y="392" width="7" height="30" fill="#ea580c"/>
+
+  <!-- frame mark, top left -->
+  <rect x="96" y="72" width="26" height="6" fill="#C9A96E"/>
+  <rect x="96" y="72" width="6" height="26" fill="#C9A96E"/>
+
+  <!-- arrow to the tier ladder -->
+  <path d="M548,288 H636" fill="none" stroke="#C792EA" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+  <path d="M618,264 L646,288 L618,312" fill="none" stroke="#C792EA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+
+  <!-- three resolution tiers: 720p, 1080p, 4K as ascending steps -->
+  <rect x="690" y="378" width="92" height="46" rx="6" fill="#C9A96E" opacity="0.35"/>
+  <rect x="690" y="308" width="126" height="46" rx="6" fill="#C9A96E" opacity="0.55"/>
+  <rect x="690" y="238" width="176" height="46" rx="6" fill="#C9A96E" opacity="0.85"/>
+
+  <!-- tier dots, one per step -->
+  <circle cx="712" cy="401" r="7" fill="#001F3F"/>
+  <circle cx="712" cy="331" r="7" fill="#001F3F"/>
+  <circle cx="712" cy="261" r="7" fill="#001F3F"/>
+
+  <!-- violet accent bars on the right edge -->
+  <rect x="1016" y="238" width="12" height="46" fill="#C792EA" opacity="0.85"/>
+  <rect x="1044" y="238" width="12" height="46" fill="#C792EA" opacity="0.55"/>
+  <rect x="1072" y="238" width="12" height="46" fill="#C792EA" opacity="0.35"/>
+  <rect x="1100" y="238" width="12" height="46" fill="#C792EA" opacity="0.2"/>
+
+  <!-- baseline under the steps -->
+  <line x1="672" y1="448" x2="1120" y2="448" stroke="#C9A96E" stroke-width="4" opacity="0.45"/>
+
+  <!-- corner mark, bottom right -->
+  <rect x="1078" y="545" width="26" height="6" fill="#C9A96E"/>
+  <rect x="1098" y="545" width="6" height="26" fill="#C9A96E"/>
+</svg>
