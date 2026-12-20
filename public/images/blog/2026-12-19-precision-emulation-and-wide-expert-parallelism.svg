@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520">
+  <rect width="1100" height="520" fill="#f7f4ef"/>
+  <text x="40" y="46" font-family="Georgia, serif" font-size="24" fill="#1c1917">FP64 GEMM ceiling: native hardware vs. Ozaki II emulation, TFLOP/s</text>
+  <text x="40" y="74" font-family="Georgia, serif" font-size="15" fill="#44403c">Emulated figures are derived, not measured: INT8 peak divided by 16 GEMMs. December 18, 2026.</text>
+  <text x="40" y="122" font-family="Georgia, serif" font-size="16" fill="#1c1917">MI300X native</text>
+  <rect x="200" y="100" width="163" height="28" fill="#78716c"/>
+  <text x="373" y="120" font-family="Georgia, serif" font-size="14" fill="#1c1917">163</text>
+  <text x="40" y="162" font-family="Georgia, serif" font-size="16" fill="#1c1917">MI300X emulated</text>
+  <rect x="200" y="140" width="163" height="28" fill="#9a3412"/>
+  <text x="373" y="160" font-family="Georgia, serif" font-size="14" fill="#1c1917">163 (1.0x)</text>
+  <text x="40" y="212" font-family="Georgia, serif" font-size="16" fill="#1c1917">MI350X native</text>
+  <rect x="200" y="190" width="72" height="28" fill="#78716c"/>
+  <text x="282" y="210" font-family="Georgia, serif" font-size="14" fill="#1c1917">72.1</text>
+  <text x="40" y="252" font-family="Georgia, serif" font-size="16" fill="#1c1917">MI350X emulated</text>
+  <rect x="200" y="230" width="288" height="28" fill="#9a3412"/>
+  <text x="498" y="250" font-family="Georgia, serif" font-size="14" fill="#1c1917">288 (4.0x)</text>
+  <text x="40" y="302" font-family="Georgia, serif" font-size="16" fill="#1c1917">MI355X native</text>
+  <rect x="200" y="280" width="79" height="28" fill="#78716c"/>
+  <text x="289" y="300" font-family="Georgia, serif" font-size="14" fill="#1c1917">78.6</text>
+  <text x="40" y="342" font-family="Georgia, serif" font-size="16" fill="#1c1917">MI355X emulated</text>
+  <rect x="200" y="320" width="313" height="28" fill="#9a3412"/>
+  <text x="523" y="340" font-family="Georgia, serif" font-size="14" fill="#1c1917">313 (4.0x)</text>
+  <text x="40" y="400" font-family="Georgia, serif" font-size="15" fill="#1c1917">Measured, not ceilings: MI350X large GEMMs about 1.9x native DGEMM at full FP64 accuracy.</text>
+  <text x="40" y="430" font-family="Georgia, serif" font-size="15" fill="#57534e">hipBLASLt does not enable emulation on MI300X: native FP64 already matches the ceiling.</text>
+  <text x="40" y="470" font-family="Georgia, serif" font-size="14" fill="#57534e">Source: ROCm blog, Kiss, Ghysels, Elumalai, Johar, and Stephan.</text>
+</svg>
