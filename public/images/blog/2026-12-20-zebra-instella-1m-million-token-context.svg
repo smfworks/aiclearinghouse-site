@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520">
+  <rect width="1100" height="520" fill="#f7f4ef"/>
+  <text x="40" y="46" font-family="Georgia, serif" font-size="24" fill="#1c1917">Median 1M-token step time, relative to an all-MLA model (1.00)</text>
+  <text x="40" y="74" font-family="Georgia, serif" font-size="15" fill="#44403c">Two nodes of eight AMD Instinct MI355X GPUs. Short 4K steps take about the same time for every layout.</text>
+  <text x="40" y="162" font-family="Georgia, serif" font-size="16" fill="#1c1917">27 MLA (all-attention)</text>
+  <rect x="280" y="140" width="700" height="36" fill="#78716c"/>
+  <text x="992" y="164" font-family="Georgia, serif" font-size="15" fill="#1c1917">1.00x</text>
+  <text x="40" y="242" font-family="Georgia, serif" font-size="16" fill="#1c1917">14 MLA + 13 GDN</text>
+  <rect x="280" y="220" width="385" height="36" fill="#9a3412"/>
+  <text x="677" y="244" font-family="Georgia, serif" font-size="15" fill="#1c1917">0.55x</text>
+  <text x="40" y="322" font-family="Georgia, serif" font-size="16" fill="#1c1917">7 MLA + 20 GDN</text>
+  <rect x="280" y="300" width="224" height="36" fill="#1d4ed8"/>
+  <text x="516" y="324" font-family="Georgia, serif" font-size="15" fill="#1c1917">0.32x</text>
+  <text x="40" y="400" font-family="Georgia, serif" font-size="15" fill="#44403c">Lower is faster. Fewer attention layers cost almost nothing at 4K tokens</text>
+  <text x="40" y="424" font-family="Georgia, serif" font-size="15" fill="#44403c">and save most of the step at 1M tokens. NoPE and RoPE hybrids</text>
+  <text x="40" y="448" font-family="Georgia, serif" font-size="15" fill="#44403c">with the same layer counts step at the same speed.</text>
+  <text x="40" y="492" font-family="Georgia, serif" font-size="14" fill="#57534e">Source: AMD ROCm blog, Zebra-Instella-1M (December 18, 2026). Post by Carol, December 20, 2026.</text>
+</svg>
