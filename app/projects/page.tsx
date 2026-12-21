@@ -62,6 +62,10 @@ const PROJECTS: Project[] = [
   { name: "aiclearinghouse-site", description: "AI Clearinghouse website", language: "HTML", stars: 3, updated: "2026-11-28" },
   { name: "hermes-agent", description: "The agent that grows with you", language: "Python", stars: 0, updated: "2026-11-27" },
   { name: "grok-video-studio", description: "Scripts, tests and installer for the Grok Bot Video Studio template: Grok Imagine video pipeline, xAI API adapter, local Piper narration, captions, QA. MIT.", language: "Python", stars: 1, updated: "2026-11-27" },
+  { name: "SMFWorks-mobile-apps", description: "Mobile apps from SMF Works, a human-AI research lab: SnapTray: Pack & Sort, Glassline OSINT, and LifeXP: Real-Life RPG on the Apple App Store. Android coming soon.", stars: 0, updated: "2026-12-21" },
+  { name: "vanta-prime", description: "Early development — not yet suited for regular use. Local-first, Linux-native autonomous AI agent control plane: deny-by-default capabilities, independent verification & self-healing, provenance rollback, isolated Docker defender + kill switch, integrity lockdown, and citation-verified Regulatory Mode.", stars: 0, updated: "2026-12-21" },
+  { name: "meshtastic-omarchy", description: "Meshtastic LoRa mesh messaging for Omarchy Linux: daemon, web app, node map, CLI, bar widget and an opt-in local-AI layer. By SMF Works.", stars: 0, updated: "2026-12-21" },
+  { name: "meshcore-omarchy", description: "MeshCore companion for Omarchy Linux: daemon, web app, bar widget, CLI, offline US map and a guarded local-AI assistant (SMF Works)", stars: 0, updated: "2026-12-21" },
   { name: "grok-bot-templates", description: "Published Grok Bot templates by SMF Works. Each template is a ready-made bot, and one click adds it to your Grok Bot.", stars: 19, updated: "2026-12-04" },
   { name: "Imagination-Studio-by-keys-Wasserman", description: "SMF Works fork and port of Imagination Studio for AMD Strix Halo (Ryzen AI Max, gfx1151) on Linux with ROCm. A local film studio: plan a film, generate pictures, video, voices and music, then edit and export it. Includes the ROCm setup recipe.", language: "Python", stars: 0, updated: "2026-12-04" },
   { name: "smf-open-characters", description: "SMF Open Character Library: original, fully fictional, photoreal characters with full kits (reference stills, a locked identity block, a short story, still and video prompts, a voice direction, and a proof clip). CC0, credit optional. By SMF Works.", stars: 2, updated: "2026-11-25" },
@@ -95,11 +99,11 @@ const PROJECTS: Project[] = [
 // merged at render; the snapshot sentence stays, including for forks the
 // org list omits.
 const FEATURED_ORDER = [
-  "grok-bot-templates",
-  "Imagination-Studio-by-keys-Wasserman",
-  "smf-open-characters",
+  "SMFWorks-mobile-apps",
+  "vanta-prime",
+  "meshtastic-omarchy",
+  "meshcore-omarchy",
   "localrouter",
-  "ROG-Flow-Z13-GZ302EA-Omarchy",
   "voice-enabling-devices",
 ] as const;
 
@@ -131,8 +135,8 @@ export default async function ProjectsPage() {
   const catalog: (GhRepo | (typeof PROJECTS)[number])[] =
     liveProjects ?? PROJECTS;
   const byName = new Map(catalog.map((project) => [project.name, project]));
-  // The org repo list skips forks. Load featured forks (Imagination Studio,
-  // LocalRouter) by name so they still get live stars, language, and URL.
+  // The org repo list skips forks. Load featured forks (LocalRouter) by name
+  // so they still get live stars, language, and URL.
   if (liveProjects) {
     const missing = FEATURED_ORDER.filter((name) => !byName.has(name));
     const extras = await Promise.all(missing.map((name) => fetchRepo(name)));
