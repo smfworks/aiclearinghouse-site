@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Abstract scene of a robot arm over a moving belt beside a clock">
+  <rect width="1200" height="630" fill="#0A1628"/>
+  <g stroke="#12263F" stroke-width="1">
+    <path d="M0 70 H1200 M0 140 H1200 M0 210 H1200 M0 280 H1200 M0 350 H1200 M0 420 H1200 M0 490 H1200 M0 560 H1200"/>
+    <path d="M120 0 V630 M240 0 V630 M360 0 V630 M480 0 V630 M600 0 V630 M720 0 V630 M840 0 V630 M960 0 V630 M1080 0 V630"/>
+  </g>
+  <circle cx="1010" cy="120" r="190" fill="#E07A3D" opacity="0.08"/>
+  <circle cx="170" cy="540" r="170" fill="#E8B84A" opacity="0.07"/>
+
+  <!-- clock -->
+  <g transform="translate(330 300)">
+    <circle r="148" fill="#0F1F36" stroke="#E8B84A" stroke-width="10"/>
+    <circle r="122" fill="none" stroke="#12263F" stroke-width="2"/>
+    <g stroke="#E8B84A" stroke-width="5" stroke-linecap="round">
+      <path d="M0 -132 V-112"/>
+      <path d="M0 132 V112"/>
+      <path d="M-132 0 H-112"/>
+      <path d="M132 0 H112"/>
+      <path d="M93 -93 L79 -79"/>
+      <path d="M-93 93 L-79 79"/>
+      <path d="M93 93 L79 79"/>
+      <path d="M-93 -93 L-79 -79"/>
+    </g>
+    <circle r="10" fill="#E07A3D"/>
+    <path d="M0 0 L0 -88" stroke="#F4E6C4" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 0 L44 34" stroke="#E07A3D" stroke-width="4" stroke-linecap="round"/>
+    <path d="M36 -110 A118 118 0 0 1 108 -40" fill="none" stroke="#E07A3D" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+  </g>
+
+  <!-- robot arm -->
+  <g>
+    <rect x="560" y="356" width="120" height="34" rx="8" fill="#12263F" stroke="#E8B84A" stroke-width="4"/>
+    <path d="M620 356 L650 226" stroke="#E8B84A" stroke-width="18" stroke-linecap="round"/>
+    <path d="M650 226 L820 196" stroke="#E8B84A" stroke-width="14" stroke-linecap="round"/>
+    <path d="M820 196 L902 252" stroke="#E8B84A" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="650" cy="226" r="16" fill="#E07A3D" stroke="#0A1628" stroke-width="4"/>
+    <circle cx="820" cy="196" r="13" fill="#E07A3D" stroke="#0A1628" stroke-width="4"/>
+    <circle cx="902" cy="252" r="9" fill="#E8B84A"/>
+    <path d="M902 252 L880 282 M902 252 L926 280" stroke="#E8B84A" stroke-width="8" stroke-linecap="round"/>
+    <!-- reach window -->
+    <circle cx="902" cy="252" r="128" fill="none" stroke="#E07A3D" stroke-width="3" stroke-dasharray="10 10" opacity="0.65"/>
+    <path d="M758 168 A128 128 0 0 1 830 314" fill="none" stroke="#E07A3D" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- conveyor belt -->
+  <g>
+    <rect x="470" y="430" width="680" height="14" rx="7" fill="#E8B84A" opacity="0.9"/>
+    <rect x="470" y="470" width="680" height="14" rx="7" fill="#E8B84A" opacity="0.9"/>
+    <g fill="#E07A3D">
+      <circle cx="498" cy="457" r="17"/>
+      <circle cx="588" cy="457" r="17"/>
+      <circle cx="678" cy="457" r="17"/>
+      <circle cx="768" cy="457" r="17"/>
+      <circle cx="858" cy="457" r="17"/>
+      <circle cx="948" cy="457" r="17"/>
+      <circle cx="1038" cy="457" r="17"/>
+      <circle cx="1128" cy="457" r="17"/>
+    </g>
+    <g>
+      <rect x="520" y="410" width="26" height="16" rx="3" fill="#F4E6C4"/>
+      <circle cx="612" cy="418" r="9" fill="#E8B84A"/>
+      <path d="M660 426 L676 404 L692 426 Z" fill="#C46A2E"/>
+      <rect x="752" y="410" width="24" height="16" rx="3" fill="#E8B84A"/>
+      <circle cx="838" cy="418" r="9" fill="#F4E6C4"/>
+      <path d="M884 426 L898 404 L912 426 Z" fill="#E07A3D"/>
+      <rect x="968" y="410" width="24" height="16" rx="3" fill="#C46A2E"/>
+      <circle cx="1056" cy="418" r="9" fill="#E8B84A"/>
+    </g>
+    <!-- motion streaks -->
+    <g stroke="#E07A3D" stroke-width="3" stroke-linecap="round" opacity="0.5">
+      <path d="M486 408 H452"/>
+      <path d="M486 426 H462"/>
+      <path d="M760 396 H724"/>
+      <path d="M968 396 H936"/>
+    </g>
+    <!-- part that has left the reach arc -->
+    <circle cx="1042" cy="390" r="10" fill="none" stroke="#E07A3D" stroke-width="4" stroke-dasharray="5 5"/>
+    <path d="M1042 376 V336 M1028 350 L1042 336 L1056 350" fill="none" stroke="#E07A3D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  </g>
+
+  <!-- frame accents -->
+  <rect x="24" y="24" width="1152" height="582" rx="18" fill="none" stroke="#12263F" stroke-width="2"/>
+  <circle cx="1140" cy="560" r="8" fill="#E8B84A"/>
+  <circle cx="1108" cy="560" r="8" fill="#E07A3D"/>
+  <circle cx="1076" cy="560" r="8" fill="#C46A2E"/>
+</svg>
