@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" width="880" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">A busy Sunday for Omarchy: lots of new code and plugins</title>
+  <desc id="desc">Horizontal bar chart of Omarchy activity from Dec 20 00:00 Eastern to Dec 21 about 6 AM Eastern: 124 pull requests opened in omacom/omarchy, 53 new plugin marketplace listings, 28 new issues in omacom/omarchy, 18 packaging pull requests merged by people in omacom/omarchy-pkgs, 16 pull requests merged into omacom/omarchy, and 2 new issues in omacom/omarchy-pkgs.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1324"/>
+      <stop offset="100%" stop-color="#111d36"/>
+    </linearGradient>
+    <linearGradient id="barPrimary" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22b8cf"/>
+      <stop offset="100%" stop-color="#39e1ff"/>
+    </linearGradient>
+    <linearGradient id="barHighlight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38d9a9"/>
+      <stop offset="100%" stop-color="#63e6be"/>
+    </linearGradient>
+    <linearGradient id="barMuted" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4c6ef5"/>
+      <stop offset="100%" stop-color="#748ffc"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="480" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="878" height="478" rx="15" fill="none" stroke="#1f3154" stroke-width="2"/>
+
+  <text x="36" y="46" fill="#f1f5f9" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700">A busy Sunday for Omarchy: lots of new code and plugins</text>
+  <text x="36" y="72" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Omarchy activity, Dec 20 00:00 ET to Dec 21 about 06:00 ET</text>
+
+  <g stroke="#1e2f4d" stroke-width="1">
+    <line x1="330" y1="96" x2="330" y2="400"/>
+    <line x1="418.46153846153845" y1="96" x2="418.46153846153845" y2="400" stroke-dasharray="4 4"/>
+    <line x1="506.9230769230769" y1="96" x2="506.9230769230769" y2="400" stroke-dasharray="4 4"/>
+    <line x1="595.3846153846154" y1="96" x2="595.3846153846154" y2="400" stroke-dasharray="4 4"/>
+    <line x1="683.8461538461538" y1="96" x2="683.8461538461538" y2="400" stroke-dasharray="4 4"/>
+    <line x1="772.3076923076923" y1="96" x2="772.3076923076923" y2="400" stroke-dasharray="4 4"/>
+  </g>
+
+  <g fill="#64748b" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" text-anchor="middle">
+    <text x="330" y="422">0</text>
+    <text x="418.46153846153845" y="422">25</text>
+    <text x="506.9230769230769" y="422">50</text>
+    <text x="595.3846153846154" y="422">75</text>
+    <text x="683.8461538461538" y="422">100</text>
+    <text x="772.3076923076923" y="422">125</text>
+  </g>
+
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">
+    <text x="314" y="122" fill="#e2e8f0" text-anchor="end" font-weight="600">Pull requests opened (omarchy)</text>
+    <rect x="330" y="105" width="439" height="24" rx="6" fill="url(#barPrimary)"/>
+    <text x="759" y="122" fill="#06202a" font-weight="700" text-anchor="end">124</text>
+
+    <text x="314" y="172" fill="#e2e8f0" text-anchor="end" font-weight="600">New plugin marketplace listings</text>
+    <rect x="330" y="155" width="188" height="24" rx="6" fill="url(#barHighlight)"/>
+    <text x="526" y="172" fill="#63e6be" font-weight="700">53</text>
+
+    <text x="314" y="222" fill="#cbd5e1" text-anchor="end">New issues (omarchy)</text>
+    <rect x="330" y="205" width="99" height="24" rx="6" fill="url(#barHighlight)"/>
+    <text x="437" y="222" fill="#63e6be" font-weight="700">28</text>
+
+    <text x="314" y="272" fill="#cbd5e1" text-anchor="end">Packaging PRs merged by people</text>
+    <rect x="330" y="255" width="64" height="24" rx="6" fill="url(#barMuted)"/>
+    <text x="402" y="272" fill="#91a7ff" font-weight="700">18</text>
+
+    <text x="314" y="322" fill="#e2e8f0" text-anchor="end" font-weight="600">Pull requests merged (omarchy)</text>
+    <rect x="330" y="305" width="57" height="24" rx="6" fill="url(#barPrimary)"/>
+    <text x="395" y="322" fill="#39e1ff" font-weight="700">16</text>
+
+    <text x="314" y="372" fill="#cbd5e1" text-anchor="end">New issues (omarchy-pkgs)</text>
+    <rect x="330" y="355" width="7" height="24" rx="2" fill="url(#barHighlight)"/>
+    <text x="345" y="372" fill="#63e6be" font-weight="700">2</text>
+
+  </g>
+
+  <text x="36" y="456" fill="#64748b" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">Sources: GitHub omacom/omarchy, omacom/omarchy-pkgs, and the plugin marketplace catalog (listedAt, UTC). Counts by Morgan Lockridge.</text>
+</svg>
