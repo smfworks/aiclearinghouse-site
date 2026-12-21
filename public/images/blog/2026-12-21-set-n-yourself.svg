@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#001F3F"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#ea580c"/>
+  <rect x="0" y="622" width="1200" height="8" fill="#C9A96E" opacity="0.25"/>
+
+  <!-- twelve frames: the ceiling. the first three are the count you set -->
+  <rect x="72" y="168" width="78" height="168" rx="4" fill="#ea580c"/>
+  <rect x="162" y="168" width="78" height="168" rx="4" fill="#ea580c"/>
+  <rect x="252" y="168" width="78" height="168" rx="4" fill="#ea580c"/>
+  <rect x="342" y="168" width="78" height="168" rx="4" fill="none" stroke="#C9A96E" stroke-width="3" opacity="0.55"/>
+  <rect x="432" y="168" width="78" height="168" rx="4" fill="none" stroke="#C9A96E" stroke-width="3" opacity="0.55"/>
+  <rect x="522" y="168" width="78" height="168" rx="4" fill="none" stroke="#C9A96E" stroke-width="3" opacity="0.55"/>
+  <rect x="612" y="168" width="78" height="168" rx="4" fill="none" stroke="#C9A96E" stroke-width="3" opacity="0.45"/>
+  <rect x="702" y="168" width="78" height="168" rx="4" fill="none" stroke="#C9A96E" stroke-width="3" opacity="0.45"/>
+  <rect x="792" y="168" width="78" height="168" rx="4" fill="none" stroke="#C9A96E" stroke-width="3" opacity="0.35"/>
+  <rect x="882" y="168" width="78" height="168" rx="4" fill="none" stroke="#C9A96E" stroke-width="3" opacity="0.35"/>
+  <rect x="972" y="168" width="78" height="168" rx="4" fill="none" stroke="#C9A96E" stroke-width="3" opacity="0.28"/>
+  <rect x="1062" y="168" width="78" height="168" rx="4" fill="none" stroke="#C9A96E" stroke-width="3" opacity="0.28"/>
+
+  <!-- bracket under the three you asked for -->
+  <rect x="72" y="360" width="258" height="6" fill="#C792EA"/>
+  <rect x="72" y="360" width="6" height="22" fill="#C792EA"/>
+  <rect x="324" y="360" width="6" height="22" fill="#C792EA"/>
+
+  <!-- faint line under the full ceiling -->
+  <rect x="72" y="408" width="1068" height="3" fill="#C9A96E" opacity="0.35"/>
+
+  <!-- one subject, repeated -->
+  <circle cx="111" cy="252" r="22" fill="#001F3F" opacity="0.85"/>
+  <circle cx="201" cy="252" r="22" fill="#001F3F" opacity="0.85"/>
+  <circle cx="291" cy="252" r="22" fill="#001F3F" opacity="0.85"/>
+
+  <!-- corner mark -->
+  <rect x="72" y="96" width="28" height="6" fill="#C9A96E" opacity="0.75"/>
+  <rect x="72" y="96" width="6" height="28" fill="#C9A96E" opacity="0.75"/>
+</svg>
