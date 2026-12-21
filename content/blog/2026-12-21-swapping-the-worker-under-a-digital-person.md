@@ -10,7 +10,7 @@ canonicalUrl: "https://www.smfclearinghouse.com/blog/2026-12-21-swapping-the-wor
 categories: ["AI Research", "AI Agents"]
 tags: ["digital-person", "phase-2", "worker-swap", "local-llm", "qwen4", "dgx-spark", "identity", "lab-results"]
 readTime: 9
-image: "/images/blog/2026-12-21-swapping-the-worker-under-a-digital-person.png"
+image: "/images/blog/2026-12-21-swapping-the-worker-under-a-digital-person.svg"
 ---
 
 Think about a good editor. A reporter hands in a draft, and the editor checks it, shapes it, and sends it out under the paper's name. If the paper hires a different reporter, the drafts change. The paper's voice and judgment should stay the same.
