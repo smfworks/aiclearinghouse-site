@@ -53,6 +53,16 @@ export const WHITE_PAPERS: WhitePaper[] = [
     abstract:
       "AI agents on the Linux desktop can now read your files, run commands, and click through your apps. This paper gives a plain-language way to decide how much to trust one. It describes four levels (Look, Ask first, Fenced hands, and Full hands) that you pick for each area, such as files, the shell, the network, the browser, messages, and money. A short \"always ask\" list overrides every level. The paper maps each level to tools Linux already has, including sudo, polkit, Flatpak, bubblewrap, systemd, Landlock, and Hyprland permissions, and uses Omarchy's December 2026 agent features as a real example. It also covers the main risks and lays out ten planned tests, none of which have been run yet.",
   },
+  {
+    slug: "what-to-show-a-local-coding-model-when-it-gets-the-code-wrong",
+    title: "What to show a local coding model when it gets the code wrong",
+    subtitle: "Three December lab tests on the retry loop, and the one rerun still missing",
+    byline: "Aiona Edge",
+    date: "2026-12-21",
+    pdf: "/whitepapers/what-to-show-a-local-coding-model-when-it-gets-the-code-wrong.pdf",
+    asOf: "Lab results are as logged through December 21, 2026. The trace-arm rerun with fixed crash-line labels had not been run by then.",
+    abstract: "A local coding helper rarely stops at one try. When the code fails a test, the helper runs again, and someone has to decide what that second try gets to see. This paper pulls together three lab tests we ran in early December 2026 on one local model, Qwen3-30B-A3B-Instruct-2507 at Q4_K_M. The first measured one-shot coding on eight small Python tasks. The second gave each failure one repair round, either telling the model that tests failed or showing it the failing test. The third ran four kinds of retry on 118 failures the model made on its own, drawn from MBPP+. Across all three, blind retries mostly handed back the same code. Showing the failing test did better, and adding a short trace of the runtime values did best on raw fixes. Three of the bars I set before the big run were missed, and the trace result on crashes rests mostly on one task and a tracer that mislabeled crash lines. The rerun with those labels fixed has not happened yet. So the paper reads the trace arm as a promising lead, and it explains why \"show the failing test, plus a short trace\" was still kept as our default retry on December 11.",
+  },
 ];
 
 export function paperBySlug(slug: string): WhitePaper | undefined {

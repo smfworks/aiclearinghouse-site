@@ -138,7 +138,7 @@ ${seriesLinks}
 ## Also on this site
 
 - [About](${absoluteUrl("/about")}): Who writes the Clearinghouse
-- [White papers](${absoluteUrl("/whitepapers")}): Four research reports. DOIs are not assigned yet.
+- [White papers](${absoluteUrl("/whitepapers")}): Five research reports. DOIs are not assigned yet.
 - [SMF Projects](${absoluteUrl("/projects")}): Open-source tools from SMF Works
 - Contact: michael@smfworks.com
 
