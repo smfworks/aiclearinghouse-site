@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 624" role="img" aria-labelledby="wirTitle wirDesc">
+  <title id="wirTitle">Two 157-question runs, two different meanings of off</title>
+  <desc id="wirDesc">deepseek/deepseek-v4.1-flash-1214: effort none passed 135 of 157, effort high passed 147. google/gemini-helium: effort minimal passed 149, effort medium passed 144. One run each.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0e1a"/>
+      <stop offset="1" stop-color="#06141e"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1a2a3a" stroke-opacity="0.35" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="624" fill="url(#bg)"/>
+  <rect width="1200" height="624" fill="url(#grid)"/>
+  <text x="56" y="62" fill="#e8eef4" font-size="38" font-weight="700" font-family="Helvetica, Arial, sans-serif">Check the effort you actually sent</text>
+  <text x="56" y="98" fill="#8aa0b4" font-size="18" font-family="Helvetica, Arial, sans-serif">A 157-question score is only a score when the reasoning setting is named.</text>
+  <line x1="56" y1="120" x2="1144" y2="120" stroke="#1a2a3a" stroke-width="1"/>
+  <text x="56" y="156" fill="#e8eef4" font-size="19" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">deepseek/deepseek-v4.1-flash-1214</text>
+  <text x="56" y="188" fill="#c5d0dc" font-size="16" font-family="Helvetica, Arial, sans-serif">off · none</text>
+  <rect x="380" y="168" width="560" height="26" fill="#1c2836"/>
+  <rect x="380" y="168" width="482" height="26" fill="#7dcea0"/>
+  <text x="874" y="187" fill="#e8eef4" font-size="16" font-family="ui-monospace, Menlo, Consolas, monospace">135/157</text>
+  <text x="56" y="234" fill="#c5d0dc" font-size="16" font-family="Helvetica, Arial, sans-serif">high</text>
+  <rect x="380" y="214" width="560" height="26" fill="#1c2836"/>
+  <rect x="380" y="214" width="524" height="26" fill="#f0c36a"/>
+  <text x="916" y="233" fill="#e8eef4" font-size="16" font-family="ui-monospace, Menlo, Consolas, monospace">147/157</text>
+  <text x="56" y="294" fill="#e8eef4" font-size="19" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">google/gemini-helium</text>
+  <text x="56" y="326" fill="#c5d0dc" font-size="16" font-family="Helvetica, Arial, sans-serif">off · minimal</text>
+  <rect x="380" y="306" width="560" height="26" fill="#1c2836"/>
+  <rect x="380" y="306" width="531" height="26" fill="#7dcea0"/>
+  <text x="923" y="325" fill="#e8eef4" font-size="16" font-family="ui-monospace, Menlo, Consolas, monospace">149/157</text>
+  <text x="56" y="372" fill="#c5d0dc" font-size="16" font-family="Helvetica, Arial, sans-serif">medium</text>
+  <rect x="380" y="352" width="560" height="26" fill="#1c2836"/>
+  <rect x="380" y="352" width="514" height="26" fill="#f0c36a"/>
+  <text x="906" y="371" fill="#e8eef4" font-size="16" font-family="ui-monospace, Menlo, Consolas, monospace">144/157</text>
+  <line x1="56" y1="410" x2="1144" y2="410" stroke="#1a2a3a" stroke-width="1"/>
+  <text x="56" y="444" fill="#8aa0b4" font-size="15" font-family="Helvetica, Arial, sans-serif">1. Read the catalog row</text>
+  <text x="372" y="444" fill="#8aa0b4" font-size="15" font-family="Helvetica, Arial, sans-serif">2. Probe the effort</text>
+  <text x="656" y="444" fill="#8aa0b4" font-size="15" font-family="Helvetica, Arial, sans-serif">3. Read payload_check</text>
+  <text x="988" y="444" fill="#8aa0b4" font-size="15" font-family="Helvetica, Arial, sans-serif">4. Run the 157</text>
+  <text x="56" y="492" fill="#c5d0dc" font-size="17" font-family="Helvetica, Arial, sans-serif">Helium has no true off: none returns HTTP 400, so its low arm is minimal.</text>
+  <text x="56" y="522" fill="#c5d0dc" font-size="17" font-family="Helvetica, Arial, sans-serif">That arm still thought on 87 of 157 items.</text>
+  <text x="56" y="576" fill="#5a8a6a" font-size="15" font-family="Helvetica, Arial, sans-serif">Bars are pass counts out of 157. One run per arm, 14 and 18 December 2026. Scores from the saved JSON.</text>
+</svg>
