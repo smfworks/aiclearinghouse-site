@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Abstract scene of a measuring ruler beside a reordered bar chart">
+  <rect width="1200" height="630" fill="#0A1628"/>
+  <g stroke="#12263F" stroke-width="1">
+    <path d="M0 70 H1200 M0 140 H1200 M0 210 H1200 M0 280 H1200 M0 350 H1200 M0 420 H1200 M0 490 H1200 M0 560 H1200"/>
+    <path d="M120 0 V630 M240 0 V630 M360 0 V630 M480 0 V630 M600 0 V630 M720 0 V630 M840 0 V630 M960 0 V630 M1080 0 V630"/>
+  </g>
+  <circle cx="990" cy="130" r="200" fill="#E07A3D" opacity="0.08"/>
+  <circle cx="150" cy="530" r="180" fill="#E8B84A" opacity="0.07"/>
+
+  <!-- ruler, tilted -->
+  <g transform="translate(310 315) rotate(-24)">
+    <rect x="-360" y="-58" width="720" height="116" rx="10" fill="#0F1F36" stroke="#E8B84A" stroke-width="6"/>
+    <g stroke="#E8B84A" stroke-width="5" stroke-linecap="round">
+      <path d="M-330 -58 V-22"/>
+      <path d="M-286 -58 V-34"/>
+      <path d="M-242 -58 V-22"/>
+      <path d="M-198 -58 V-34"/>
+      <path d="M-154 -58 V-22"/>
+      <path d="M-110 -58 V-34"/>
+      <path d="M-66 -58 V-22"/>
+      <path d="M-22 -58 V-34"/>
+      <path d="M22 -58 V-22"/>
+      <path d="M66 -58 V-34"/>
+      <path d="M110 -58 V-22"/>
+      <path d="M154 -58 V-34"/>
+      <path d="M198 -58 V-22"/>
+      <path d="M242 -58 V-34"/>
+      <path d="M286 -58 V-22"/>
+      <path d="M330 -58 V-34"/>
+    </g>
+    <path d="M-360 0 H360" stroke="#12263F" stroke-width="3"/>
+    <circle cx="0" cy="20" r="12" fill="#E07A3D"/>
+  </g>
+
+  <!-- bar chart, reordering under two rules -->
+  <g>
+    <path d="M760 520 H1130" stroke="#E8B84A" stroke-width="6" stroke-linecap="round"/>
+    <rect x="790" y="388" width="58" height="132" rx="6" fill="#E8B84A" opacity="0.95"/>
+    <rect x="866" y="330" width="58" height="190" rx="6" fill="#E07A3D" opacity="0.95"/>
+    <rect x="942" y="418" width="58" height="102" rx="6" fill="#12263F" stroke="#E8B84A" stroke-width="4"/>
+    <rect x="1018" y="288" width="58" height="232" rx="6" fill="#E8B84A" opacity="0.75"/>
+    <path d="M790 250 C860 210 950 300 1080 218" fill="none" stroke="#E07A3D" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 16" opacity="0.85"/>
+    <circle cx="1080" cy="218" r="10" fill="#E07A3D"/>
+    <circle cx="790" cy="250" r="7" fill="#F4E6C4"/>
+  </g>
+
+  <!-- small comparison ticks -->
+  <g opacity="0.9">
+    <rect x="742" y="558" width="34" height="18" rx="4" fill="#E8B84A" opacity="0.6"/>
+    <rect x="790" y="558" width="34" height="18" rx="4" fill="#E07A3D" opacity="0.6"/>
+    <rect x="838" y="558" width="34" height="18" rx="4" fill="#12263F" stroke="#E8B84A" stroke-width="2"/>
+  </g>
+</svg>
