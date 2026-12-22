@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#001F3F"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#ea580c"/>
+  <rect x="0" y="622" width="1200" height="8" fill="#C9A96E" opacity="0.25"/>
+
+  <!-- the title plate: words placed on purpose -->
+  <rect x="270" y="112" width="660" height="152" rx="8" fill="#0A2A4A" stroke="#C9A96E" stroke-width="4"/>
+  <rect x="336" y="156" width="528" height="40" rx="4" fill="#ea580c"/>
+  <rect x="392" y="212" width="416" height="12" rx="6" fill="#C9A96E" opacity="0.45"/>
+
+  <!-- the caption the model adds unless you say otherwise: struck through -->
+  <rect x="420" y="318" width="360" height="22" rx="11" fill="#C792EA" opacity="0.55"/>
+  <line x1="398" y1="360" x2="802" y2="298" stroke="#ea580c" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="362" cy="329" r="7" fill="#C9A96E" opacity="0.7"/>
+  <circle cx="838" cy="329" r="7" fill="#C9A96E" opacity="0.7"/>
+
+  <!-- the hold: one segment of a timeline lit, the rest dark -->
+  <rect x="140" y="452" width="200" height="34" rx="4" fill="none" stroke="#C9A96E" stroke-width="3" opacity="0.4"/>
+  <rect x="380" y="452" width="200" height="34" rx="4" fill="#ea580c"/>
+  <rect x="620" y="452" width="200" height="34" rx="4" fill="none" stroke="#C9A96E" stroke-width="3" opacity="0.4"/>
+  <rect x="860" y="452" width="200" height="34" rx="4" fill="none" stroke="#C9A96E" stroke-width="3" opacity="0.25"/>
+  <line x1="380" y1="430" x2="380" y2="510" stroke="#C792EA" stroke-width="3" opacity="0.7"/>
+  <line x1="580" y1="430" x2="580" y2="510" stroke="#C792EA" stroke-width="3" opacity="0.7"/>
+
+  <!-- frame corner marks -->
+  <path d="M72 96 H132 M72 96 V156" stroke="#C9A96E" stroke-width="3" fill="none" opacity="0.6"/>
+  <path d="M1128 534 H1068 M1128 534 V474" stroke="#C9A96E" stroke-width="3" fill="none" opacity="0.6"/>
+</svg>
