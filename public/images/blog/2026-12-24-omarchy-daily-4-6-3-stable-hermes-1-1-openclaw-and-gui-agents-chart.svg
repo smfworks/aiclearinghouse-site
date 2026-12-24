@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">Omarchy ecosystem activity on Dec 23–24, 2026</title>
+  <desc id="chart-desc">Two horizontal bar panels. Left: new plugin listings by category, 96 listed in the window: Productivity 20, Widgets 17, System 17, Appearance 13, Hardware 10, Desktop 9, Developer Tools 9, Kids 1. Right: repository activity: Marketplace commits 245, omarchy-pkgs commits 202, omarchy-pkgs merged PRs 90, open omarchy PRs created 82, omarchy merged PRs 44, omarchy quattro commits 42, open omarchy issues 29.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#101a38"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1aa7c9"/>
+      <stop offset="100%" stop-color="#39e1ff"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d99a2b"/>
+      <stop offset="100%" stop-color="#ffc857"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="560" rx="16" fill="url(#bg)" stroke="#22345a" stroke-width="1.5"/>
+  <text x="40" y="56" fill="#f4f8ff" font-size="26" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">Omarchy ecosystem activity on Dec 23–24, 2026</text>
+  <text x="40" y="86" fill="#9fb3d1" font-size="15" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">Window: Dec 23 00:00 EST – Dec 24 06:00 EST  ·  Plugin Marketplace total: 6,182 plugins</text>
+  <rect x="24" y="118" width="440" height="372" rx="12" fill="#101b36" stroke="#22345a" stroke-width="1"/>
+  <text x="46" y="152" fill="#f4f8ff" font-size="15" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">New Plugin Listings by Category (96 listed in window)</text>
+  <line x1="46" y1="166" x2="442" y2="166" stroke="#22345a" stroke-width="1"/>
+  <text x="162" y="212" text-anchor="end" fill="#d6e2f5" font-size="14" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">Productivity</text>
+  <rect x="174" y="196" width="215" height="22" rx="5" fill="url(#cyan)"/>
+  <text x="397" y="212" fill="#ffffff" font-size="14" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">20</text>
+  <text x="162" y="250" text-anchor="end" fill="#d6e2f5" font-size="14" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">Widgets</text>
+  <rect x="174" y="234" width="183" height="22" rx="5" fill="url(#cyan)"/>
+  <text x="365" y="250" fill="#ffffff" font-size="14" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">17</text>
+  <text x="162" y="288" text-anchor="end" fill="#d6e2f5" font-size="14" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">System</text>
+  <rect x="174" y="272" width="183" height="22" rx="5" fill="url(#cyan)"/>
+  <text x="365" y="288" fill="#ffffff" font-size="14" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">17</text>
+  <text x="162" y="326" text-anchor="end" fill="#d6e2f5" font-size="14" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">Appearance</text>
+  <rect x="174" y="310" width="140" height="22" rx="5" fill="url(#cyan)"/>
+  <text x="322" y="326" fill="#ffffff" font-size="14" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">13</text>
+  <text x="162" y="364" text-anchor="end" fill="#d6e2f5" font-size="14" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">Hardware</text>
+  <rect x="174" y="348" width="108" height="22" rx="5" fill="url(#cyan)"/>
+  <text x="290" y="364" fill="#ffffff" font-size="14" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">10</text>
+  <text x="162" y="402" text-anchor="end" fill="#d6e2f5" font-size="14" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">Desktop</text>
+  <rect x="174" y="386" width="97" height="22" rx="5" fill="url(#cyan)"/>
+  <text x="279" y="402" fill="#ffffff" font-size="14" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">9</text>
+  <text x="162" y="440" text-anchor="end" fill="#d6e2f5" font-size="14" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">Developer Tools</text>
+  <rect x="174" y="424" width="97" height="22" rx="5" fill="url(#cyan)"/>
+  <text x="279" y="440" fill="#ffffff" font-size="14" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">9</text>
+  <text x="162" y="478" text-anchor="end" fill="#d6e2f5" font-size="14" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">Kids</text>
+  <rect x="174" y="462" width="11" height="22" rx="5" fill="url(#cyan)"/>
+  <text x="193" y="478" fill="#ffffff" font-size="14" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">1</text>
+  <rect x="480" y="118" width="456" height="372" rx="12" fill="#101b36" stroke="#22345a" stroke-width="1"/>
+  <text x="502" y="152" fill="#f4f8ff" font-size="15" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">Repository Activity (Dec 23–24 Window)</text>
+  <line x1="502" y1="166" x2="914" y2="166" stroke="#22345a" stroke-width="1"/>
+  <text x="673" y="212" text-anchor="end" fill="#d6e2f5" font-size="14" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">Marketplace commits</text>
+  <rect x="685" y="196" width="170" height="22" rx="5" fill="url(#amber)"/>
+  <text x="863" y="212" fill="#ffffff" font-size="14" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">245</text>
+  <text x="673" y="250" text-anchor="end" fill="#d6e2f5" font-size="14" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">omarchy-pkgs commits</text>
+  <rect x="685" y="234" width="140" height="22" rx="5" fill="url(#amber)"/>
+  <text x="833" y="250" fill="#ffffff" font-size="14" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">202</text>
+  <text x="673" y="288" text-anchor="end" fill="#d6e2f5" font-size="14" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">omarchy-pkgs merged PRs</text>
+  <rect x="685" y="272" width="62" height="22" rx="5" fill="url(#amber)"/>
+  <text x="755" y="288" fill="#ffffff" font-size="14" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">90</text>
+  <text x="673" y="326" text-anchor="end" fill="#d6e2f5" font-size="14" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">Open omarchy PRs created</text>
+  <rect x="685" y="310" width="57" height="22" rx="5" fill="url(#amber)"/>
+  <text x="750" y="326" fill="#ffffff" font-size="14" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">82</text>
+  <text x="673" y="364" text-anchor="end" fill="#d6e2f5" font-size="14" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">omarchy merged PRs</text>
+  <rect x="685" y="348" width="31" height="22" rx="5" fill="url(#amber)"/>
+  <text x="724" y="364" fill="#ffffff" font-size="14" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">44</text>
+  <text x="673" y="402" text-anchor="end" fill="#d6e2f5" font-size="14" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">omarchy quattro commits</text>
+  <rect x="685" y="386" width="29" height="22" rx="5" fill="url(#amber)"/>
+  <text x="722" y="402" fill="#ffffff" font-size="14" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">42</text>
+  <text x="673" y="440" text-anchor="end" fill="#d6e2f5" font-size="14" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">Open omarchy issues</text>
+  <rect x="685" y="424" width="20" height="22" rx="5" fill="url(#amber)"/>
+  <text x="713" y="440" fill="#ffffff" font-size="14" font-weight="700" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">29</text>
+  <text x="40" y="528" fill="#8ea3c4" font-size="13" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif">Sources: Omarchy Plugin Marketplace catalog, omacom/omarchy-plugin-marketplace, omacom/omarchy-pkgs, and omacom/omarchy on GitHub</text>
+</svg>
