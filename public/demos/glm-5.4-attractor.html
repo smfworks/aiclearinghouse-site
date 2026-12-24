@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strange Attractor Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#3d7bff;
+    --ink:rgba(236,240,252,.92);
+    --dim:rgba(236,240,252,.42);
+    --faint:rgba(236,240,252,.22);
+    --line:rgba(236,240,252,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#04060b}
+  body{font-family:'IBM Plex Mono',monospace;color:var(--ink)}
+  canvas{position:fixed;inset:0;display:block}
+
+  #hud{position:fixed;inset:0;pointer-events:none;user-select:none;z-index:10}
+  .mono{font-family:'IBM Plex Mono',monospace}
+
+  /* ---------- top-left : identity ---------- */
+  #ident{position:absolute;top:34px;left:38px;max-width:420px}
+  #overline{font-size:10px;letter-spacing:.34em;color:var(--dim);margin-bottom:10px}
+  #nameRow{display:flex;align-items:baseline;gap:16px}
+  #attrName{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:46px;
+            line-height:1;letter-spacing:-.01em;color:var(--ink)}
+  #attrName.swap{animation:nameIn .7s cubic-bezier(.22,.9,.24,1) both}
+  @keyframes nameIn{from{opacity:0;transform:translateY(10px);letter-spacing:.05em}
+                    to{opacity:1;transform:translateY(0);letter-spacing:-.01em}}
+  #attrIdx{font-size:11px;color:var(--dim);letter-spacing:.15em}
+  #nextLine{margin-top:12px;font-size:10px;letter-spacing:.22em;color:var(--dim)}
+  #nextLine b{color:var(--accent);font-weight:500}
+  #cycleTrack{margin-top:12px;width:230px;height:2px;background:rgba(236,240,252,.1);position:relative;overflow:hidden}
+  #cycleBar{position:absolute;inset:0;background:var(--accent);transform-origin:left;
+            transform:scaleX(0);transition:background .4s}
+  #cycleTrack.paused #cycleBar{opacity:.35}
+
+  /* ---------- top-right : telemetry ---------- */
+  #stats{position:absolute;top:36px;right:38px;text-align:right;font-size:10px;
+         letter-spacing:.18em;color:var(--dim);line-height:1.9}
+  #stats b{color:var(--ink);font-weight:500}
+
+  /* ---------- bottom-left : controls ---------- */
+  #controls{position:absolute;left:38px;bottom:34px;pointer-events:none}
+  .row{display:flex;align-items:center;gap:14px;margin-top:12px}
+  .lab{width:52px;font-size:10px;letter-spacing:.22em;color:var(--dim)}
+  .val{width:48px;font-size:10px;letter-spacing:.08em;color:var(--accent);text-align:right}
+  input[type=range]{pointer-events:auto;-webkit-appearance:none;appearance:none;width:150px;height:18px;
+    background:transparent;cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:2px;
+    background:linear-gradient(90deg,var(--accent) var(--p,50%),rgba(236,240,252,.13) var(--p,50%))}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:14px;margin-top:-6px;
+    background:var(--accent);border-radius:1px}
+  input[type=range]::-moz-range-track{height:2px;
+    background:linear-gradient(90deg,var(--accent) var(--p,50%),rgba(236,240,252,.13) var(--p,50%))}
+  input[type=range]::-moz-range-thumb{width:4px;height:14px;background:var(--accent);border:none;border-radius:1px}
+
+  .btn{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+       height:30px;padding:0 12px;background:transparent;border:1px solid var(--line);
+       color:var(--ink);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;
+       cursor:pointer;transition:border-color .25s,color .25s}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn svg{width:10px;height:10px;fill:currentColor;flex:none}
+
+  /* ---------- bottom-right : hints ---------- */
+  #corner{position:absolute;right:38px;bottom:34px;text-align:right}
+  #hints{font-size:10px;letter-spacing:.16em;color:var(--faint);line-height:2}
+  #hints em{font-style:normal;color:var(--dim)}
+  #starsBtn{margin-bottom:12px}
+
+  /* ---------- fallback ---------- */
+  #fatal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:99;
+         background:#04060b;color:var(--dim);font-size:12px;letter-spacing:.1em;text-align:center;padding:40px}
+  @media (max-width:640px){
+    #ident{top:22px;left:22px}
+    #attrName{font-size:32px}
+    #stats{display:none}
+    #controls{left:22px;bottom:22px}
+    #corner{right:22px;bottom:22px}
+    #hints{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="hud">
+  <div id="ident">
+    <div id="overline">STRANGE ATTRACTOR ENGINE</div>
+    <div id="nameRow">
+      <div id="attrName">Lorenz</div>
+      <div id="attrIdx">01 / 06</div>
+    </div>
+    <div id="nextLine">NEXT — <b id="nextName">Halvorsen</b></div>
+    <div id="cycleTrack"><div id="cycleBar"></div></div>
+  </div>
+
+  <div id="stats">
+    <div><b id="fpsVal">--</b> FPS</div>
+    <div><b id="pCount">--</b> PARTICLES</div>
+    <div>GPU SIMULATION</div>
+  </div>
+
+  <div id="controls">
+    <div class="row">
+      <span class="lab">MORPH</span>
+      <button class="btn" id="morphBtn">
+        <svg id="icPause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg>
+        <svg id="icPlay" viewBox="0 0 24 24" style="display:none"><path d="M7 4l13 8-13 8z"/></svg>
+        <span id="morphState">RUNNING</span>
+      </button>
+    </div>
+    <div class="row"><span class="lab">FLOW</span><input type="range" id="speed" min="0.2" max="2.4" step="0.01" value="1"><span class="val" id="speedVal">1.00×</span></div>
+    <div class="row"><span class="lab">BLOOM</span><input type="range" id="bloom" min="0" max="2.5" step="0.01" value="1.3"><span class="val" id="bloomVal">1.30</span></div>
+    <div class="row"><span class="lab">TRAILS</span><input type="range" id="trail" min="0.5" max="0.96" step="0.005" value="0.85"><span class="val" id="trailVal">0.85</span></div>
+  </div>
+
+  <div id="corner">
+    <button class="btn" id="starsBtn"><span id="starsState">STARS — ON</span></button>
+    <div id="hints">
+      <em>DRAG</em> ORBIT &nbsp;·&nbsp; <em>SCROLL</em> ZOOM<br>
+      <em>HOVER</em> ATTRACT &nbsp;·&nbsp; <em>HOLD</em> REPEL + PERTURB
+    </div>
+  </div>
+</div>
+
+<div id="fatal">This experience needs WebGL2 with floating-point render targets.<br>Please try a recent desktop browser.</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls }   from 'three/addons/controls/OrbitControls.js';
+import { GPUComputationRenderer } from 'three/addons/misc/GPUComputationRenderer.js';
+import { EffectComposer }  from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass }      from 'three/addons/postprocessing/RenderPass.js';
+import { AfterimagePass }  from 'three/addons/postprocessing/AfterimagePass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass }      from 'three/addons/postprocessing/OutputPass.js';
+
+/* ================================================================
+   CONFIG
+   ================================================================ */
+const SIM_SIZE   = 320;                 // 320 x 320 texels = 102,400 particles
+const COUNT      = SIM_SIZE * SIM_SIZE;
+const HOLD_TIME  = 6.0;                 // seconds spent settled on one attractor
+const MORPH_TIME = 4.2;                 // seconds spent blending into the next one
+const BASE_DT    = 0.0045;               // integration step (scaled by FLOW slider)
+const BOUND      = 6.5;                 // world-space containment radius
+
+/* ================================================================
+   ATTRACTOR CATALOGUE
+   Each attractor is normalized on the GPU to a common world scale
+   (see the shader wrappers), so morphing happens inside one shared
+   space. Order is curated for the color narrative:
+   cool blue -> teal -> electric purple -> magenta -> orange -> gold.
+   ================================================================ */
+const ATTRACTORS = [
+  { name:'Lorenz',    color:new THREE.Color(0x3d7bff) },
+  { name:'Halvorsen', color:new THREE.Color(0x19c8c2) },
+  { name:'Aizawa',    color:new THREE.Color(0x8a5cff) },
+  { name:'Thomas',    color:new THREE.Color(0xe14fd2) },
+  { name:'Chen-Lee',  color:new THREE.Color(0xff7a2f) },
+  { name:'Clifford',  color:new THREE.Color(0xffb347) },
+];
+const N_ATTR = ATTRACTORS.length;
+
+/* ================================================================
+   RENDERER / SCENE / CAMERA
+   ================================================================ */
+const renderer = new THREE.WebGLRenderer({ antialias:false, powerPreference:'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setClearColor(0x04060b, 1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.appendChild(renderer.domElement);
+
+const scene  = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(55, window.innerWidth/window.innerHeight, 0.1, 200);
+camera.position.set(4.2, 2.6, 8.2);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping   = true;
+controls.dampingFactor   = 0.06;
+controls.minDistance     = 3;
+controls.maxDistance     = 30;
+controls.autoRotate      = true;
+controls.autoRotateSpeed = 0.55;        // slow cinematic drift (eased on interaction)
+
+/* ================================================================
+   GPU SIMULATION  (ping-pong FBOs, one texel = one particle)
+   ================================================================ */
+const gpu = new GPUComputationRenderer(SIM_SIZE, SIM_SIZE, renderer);
+if (!renderer.capabilities.isWebGL2) gpu.setDataType(THREE.HalfFloatType);
+
+const posTex = gpu.createTexture();
+const data = posTex.image.data;
+for (let i = 0; i < COUNT; i++) {          // spawn in a small cloud near origin
+  data[i*4+0] = (Math.random()-0.5) * 2.0;
+  data[i*4+1] = (Math.random()-0.5) * 2.0;
+  data[i*4+2] = (Math.random()-0.5) * 2.0;
+  data[i*4+3] = 0;                          // smoothed speed
+}
+
+const simShader = /* glsl */`
+  /* --------------------------------------------------------------
+     SIMULATION FRAGMENT — one texel = one particle.
+     rgb : world position          a : smoothed speed (for coloring)
+
+     MORPHING CORE IDEA
+     ------------------
+     We never "switch" equations. The integrated velocity is
+
+         vel = (1 - uMorph) * Field_A(pos) + uMorph * Field_B(pos)
+
+     Both fields are evaluated at the particle's *current* position
+     and blended with an eased factor. Because the blend is a convex
+     mix of two continuous vector fields, the flow itself deforms
+     smoothly: particles drift out of attractor A's basin and are
+     captured by attractor B. No teleporting, no popping — the shape
+     melts from one strange attractor into the next.
+
+     Each classic system is wrapped into a shared world space:
+         q_local = p_world / scale + center
+         vel_world = scale * timeScale * f(q_local)
+     so all attractors occupy roughly the same volume and move at
+     comparable speeds.
+     -------------------------------------------------------------- */
+  uniform float uTime;
+  uniform float uDt;
+  uniform float uMorph;      // eased blend factor 0..1 (driven by CPU state machine)
+  uniform float uAttrA;      // current attractor id
+  uniform float uAttrB;      // target attractor id (only evaluated while morphing)
+  uniform float uChaos;      // 0..1 — temporary parameter perturbation from the mouse
+  uniform vec3  uMouse;      // interaction point in world space
+  uniform float uMouseActive;
+  uniform float uMouseSign;  // +1 attract (hover) / -1 repel (hold)
+
+  /* ---- classic fields, each with a chaos-perturbed parameter ---- */
+  vec3 fieldLorenz(vec3 q, float ch){
+    float sig = 10.0 + 4.0*ch;
+    float rho = 28.0 + 12.0*ch;
+    return vec3(sig*(q.y-q.x), q.x*(rho-q.z)-q.y, q.x*q.y - (8.0/3.0)*q.z);
+  }
+  vec3 fieldHalvorsen(vec3 q, float ch){
+    float a = 1.89 + 0.7*ch;
+    return vec3(-a*q.x - 4.0*q.y - 4.0*q.z - q.y*q.y,
+                -a*q.y - 4.0*q.z - 4.0*q.x - q.z*q.z,
+                -a*q.z - 4.0*q.x - 4.0*q.y - q.x*q.x);
+  }
+  vec3 fieldAizawa(vec3 q, float ch){
+    float b = 0.7 + 0.2*ch;
+    return vec3((q.z-b)*q.x - 3.5*q.y,
+                3.5*q.x + (q.z-b)*q.y,
+                0.6 + 0.95*q.z - q.z*q.z*q.z/3.0
+                - (q.x*q.x+q.y*q.y)*(1.0 + 0.25*q.z) + 0.1*q.z*q.x*q.x*q.x);
+  }
+  vec3 fieldThomas(vec3 q, float ch){
+    float b = 0.208 - 0.09*ch;
+    return vec3(sin(q.y)-b*q.x, sin(q.z)-b*q.y, sin(q.x)-b*q.z);
+  }
+  vec3 fieldChenLee(vec3 q, float ch){
+    float a = 5.0 + 2.0*ch;
+    float c = -0.38 - 0.12*ch;
+    return vec3(a*q.x - q.y*q.z, -10.0*q.y + q.x*q.z, c*q.z + q.x*q.y/3.0);
+  }
+  vec3 fieldClifford(vec3 q, float ch){
+    float a = -1.4 + 0.35*ch;
+    // Clifford is planar; the z-term folds it into a rippled sheet with
+    // gentle confinement so it reads as a true 3D object.
+    return vec3(sin(a*q.y) + cos(a*q.x),
+                sin(1.6*q.x) + 0.7*cos(1.6*q.y),
+                0.35*sin(1.7*q.x)*cos(1.4*q.y) - 0.25*q.z);
+  }
+
+  /* ---- world-space wrappers: q = pw/s + c ; vel = s*m*f(q) ---- */
+  vec3 velLorenz(vec3 pw, float ch){    vec3 q = pw*(1.0/0.115) + vec3(0.0,0.0,27.0); return 0.115      * fieldLorenz(q,ch); }
+  vec3 velHalvorsen(vec3 pw, float ch){ vec3 q = pw*(1.0/0.28);                         return 0.28*0.9   * fieldHalvorsen(q,ch); }
+  vec3 velAizawa(vec3 pw, float ch){    vec3 q = pw*(1.0/1.9)  + vec3(0.0,0.0,0.5);    return 1.9 *1.6   * fieldAizawa(q,ch); }
+  vec3 velThomas(vec3 pw, float ch){     vec3 q = pw*(1.0/0.8);                          return 0.8 *5.0   * fieldThomas(q,ch); }
+  vec3 velChenLee(vec3 pw, float ch){   vec3 q = pw*(1.0/0.10);                         return 0.10*0.7  * fieldChenLee(q,ch); }
+  vec3 velClifford(vec3 pw, float ch){  vec3 q = pw*(1.0/1.35);                         return 1.35*2.4  * fieldClifford(q,ch); }
+
+  // Uniform-based branch: coherent across the whole dispatch, so cheap.
+  vec3 attractorVel(float id, vec3 pw, float ch){
+    if      (id < 0.5) return velLorenz(pw, ch);
+    else if (id < 1.5) return velHalvorsen(pw, ch);
+    else if (id < 2.5) return velAizawa(pw, ch);
+    else if (id < 3.5) return velThomas(pw, ch);
+    else if (id < 4.5) return velChenLee(pw, ch);
+    else               return velClifford(pw, ch);
+  }
+
+  vec3 hash32(vec2 p){
+    vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.xxy + p3.yzz) * p3.zyx);
+  }
+
+  void main(){
+    vec2 uv = gl_FragCoord.xy / resolution.xy;
+    vec4 st = texture2D(texturePosition, uv);
+    vec3 pos = st.xyz;
+    float spd = st.w;
+
+    // --- blended attractor field (the morph itself) ---
+    vec3 vel = attractorVel(uAttrA, pos, uChaos);
+    if (uMorph > 0.0005){
+      vec3 velB = attractorVel(uAttrB, pos, uChaos);
+      vel = mix(vel, velB, uMorph);
+    }
+
+    // --- mouse force: radial pull/push around the cursor point ---
+    vec3 dm = uMouse - pos;
+    float dl = max(length(dm), 1e-4);
+    float infl = smoothstep(2.4, 0.0, dl) * uMouseActive;
+    float str = uMouseSign < 0.0 ? 7.0 : 3.5;
+    vel += (dm / dl) * infl * str * uMouseSign;
+
+    // --- integrate (first-order ODE: pos' = vel) ---
+    vel *= uDt;
+    pos += vel;
+
+    // smoothed world speed -> drives color temperature and point size
+    spd = mix(spd, length(vel) / max(uDt, 1e-5), 0.08);
+
+    // --- containment: NaN-safe. Respawn any particle ejected from
+    //     the basin back into a small cloud near the origin. ---
+    if (!(length(pos) < ${BOUND.toFixed(1)}) || !(spd < 1e6)){
+      pos = (hash32(uv * 143.7 + fract(uTime * 0.731)) - 0.5) * 1.4;
+      spd = 0.0;
+    }
+
+    gl_FragColor = vec4(pos, spd);
+  }
+`;
+
+const posVar = gpu.addVariable('texturePosition', simShader, posTex);
+gpu.setVariableDependencies(posVar, [posVar]);
+
+const initErr = gpu.init();
+if (initErr) {
+  document.getElementById('fatal').style.display = 'flex';
+  throw new Error(initErr);
+}
+
+const su = posVar.material.uniforms;
+su.uTime        = { value: 0 };
+su.uDt          = { value: BASE_DT };
+su.uMorph       = { value: 0 };
+su.uAttrA       = { value: 0 };
+su.uAttrB       = { value: 1 };
+su.uChaos       = { value: 0 };
+su.uMouse       = { value: new THREE.Vector3(999, 999, 999) };
+su.uMouseActive = { value: 0 };
+su.uMouseSign   = { value: 1 };
+
+/* ================================================================
+   PARTICLE RENDER OBJECT
+   ================================================================ */
+const refs = new Float32Array(COUNT * 2);
+for (let i = 0; i < COUNT; i++) {
+  refs[i*2+0] = ((i % SIM_SIZE) + 0.5) / SIM_SIZE;
+  refs[i*2+1] = (Math.floor(i / SIM_SIZE) + 0.5) / SIM_SIZE;
+}
+const pointsGeo = new THREE.BufferGeometry();
+pointsGeo.setAttribute('ref', new THREE.BufferAttribute(refs, 2));
+
+const pointsMat = new THREE.ShaderMaterial({
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  uniforms: {
+    uPosTex: { value: null },
+    uColA:   { value: ATTRACTORS[0].color },
+    uColB:   { value: ATTRACTORS[1].color },
+    uMorph:  { value: 0 },
+    uSize:   { value: 0.07 },
+    uPR:     { value: Math.min(window.devicePixelRatio, 2) },
+  },
+  vertexShader: /* glsl */`
+    uniform sampler2D uPosTex;
+    uniform float uSize;
+    uniform float uPR;
+    attribute vec2 ref;
+    varying float vSpd;
+    varying float vRand;
+    varying float vFade;
+    void main(){
+      vec4 st = texture2D(uPosTex, ref);
+      vSpd = st.w;
+      vRand = fract(sin(dot(ref, vec2(12.9898, 78.233))) * 43758.5453);
+      vec4 mv = modelViewMatrix * vec4(st.xyz, 1.0);
+      gl_Position = projectionMatrix * mv;
+      float s = vSpd / (vSpd + 1.6);                       // soft-normalized speed
+      float dist = -mv.z;
+      gl_PointSize = uPR * uSize * (0.75 + 0.5*vRand) * (1.0 + 1.7*s) * (320.0 / dist);
+      vFade = smoothstep(1.2, 2.2, dist) * (1.0 - smoothstep(12.0, 26.0, dist));
+    }
+  `,
+  fragmentShader: /* glsl */`
+    uniform vec3 uColA;
+    uniform vec3 uColB;
+    uniform float uMorph;
+    varying float vSpd;
+    varying float vRand;
+    varying float vFade;
+    void main(){
+      vec2 d = gl_PointCoord - 0.5;
+      float r = length(d) * 2.0;
+      if (r > 1.0) discard;
+      float alpha = pow(1.0 - r, 1.8);
+      // velocity -> temperature: slow particles keep the attractor's
+      // identity hue, fast ones ignite toward warm white.
+      float s = pow(vSpd / (vSpd + 1.6), 1.3);
+      vec3 base = mix(uColA, uColB, uMorph);               // hue morphs with the field
+      vec3 col  = mix(base * 0.45, mix(base, vec3(1.0, 0.93, 0.85), 0.6), s);
+      col *= 0.8 + 0.4 * vRand;
+      gl_FragColor = vec4(col, alpha * vFade * 0.55);
+    }
+  `,
+});
+const points = new THREE.Points(pointsGeo, pointsMat);
+points.frustumCulled = false;             // positions live in a texture, not in the geometry
+scene.add(points);
+
+/* ================================================================
+   FAINT STARFIELD (toggleable)
+   ================================================================ */
+const starGeo = new THREE.BufferGeometry();
+const starPos = new Float32Array(1100 * 3);
+const starDir = new THREE.Vector3();
+for (let i = 0; i < 1100; i++) {
+  starDir.set(Math.random()*2-1, Math.random()*2-1, Math.random()*2-1).normalize()
+         .multiplyScalar(34 + Math.random()*36);
+  starPos.set([starDir.x, starDir.y, starDir.z], i*3);
+}
+starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({
+  color: 0x8fa3d9, size: 0.35, sizeAttenuation: true,
+  transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending,
+}));
+scene.add(stars);
+
+/* ================================================================
+   POST-PROCESSING — trails, then bloom, then output transform
+   ================================================================ */
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const afterimagePass = new AfterimagePass(0.85);            // subtle motion trails
+composer.addPass(afterimagePass);
+const bloomPass = new UnrealBloomPass(
+  new THREE.Vector2(window.innerWidth, window.innerHeight), 1.3, 0.55, 0.0);
+composer.addPass(bloomPass);
+composer.addPass(new OutputPass());
+
+/* ================================================================
+   ATTRACTOR SWITCHING & MORPH STATE MACHINE
+   ------------------------------------------
+   Phases per attractor cycle:
+     HOLD  (HOLD_TIME)  : uMorph pinned to 0 — field A fully dominates.
+     MORPH (MORPH_TIME): uMorph eases 0 -> 1 with easeInOutCubic.
+                         Field B is gradually mixed in (see sim shader).
+                         On completion, B is promoted to A, the next
+                         target is queued, and the HUD re-labels.
+   Pausing freezes this machine only — particles keep flowing through
+   whatever blend is currently active, so pause never freezes the image.
+   ================================================================ */
+const easeInOutCubic = t => t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+
+const morph = { phase:'hold', t:0, a:0, b:1, k:0, running:true };
+
+function arriveAt(i){                                        // called when a morph completes
+  document.getElementById('attrName').classList.remove('swap');
+  void document.getElementById('attrName').offsetWidth;      // restart CSS animation
+  document.getElementById('attrName').textContent = ATTRACTORS[i].name;
+  document.getElementById('attrName').classList.add('swap');
+  document.getElementById('attrIdx').textContent =
+    String(i+1).padStart(2,'0') + ' / ' + String(N_ATTR).padStart(2,'0');
+  document.getElementById('nextName').textContent = ATTRACTORS[(i+1)%N_ATTR].name;
+  pointsMat.uniforms.uColA.value = ATTRACTORS[morph.a].color;
+  pointsMat.uniforms.uColB.value = ATTRACTORS[morph.b].color;
+}
+
+function stepMorph(dt){
+  if (!morph.running) return;
+  morph.t += dt;
+  if (morph.phase === 'hold'){
+    morph.k = 0;
+    if (morph.t >= HOLD_TIME){ morph.phase = 'morph'; morph.t = 0; }
+  } else {
+    morph.k = easeInOutCubic(Math.min(morph.t / MORPH_TIME, 1));
+    if (morph.t >= MORPH_TIME){
+      morph.a = morph.b;
+      morph.b = (morph.a + 1) % N_ATTR;
+      morph.k = 0;
+      morph.phase = 'hold';
+      morph.t = 0;
+      arriveAt(morph.a);
+    }
+  }
+  su.uMorph.value = morph.k;
+  su.uAttrA.value = morph.a;
+  su.uAttrB.value = morph.b;
+  pointsMat.uniforms.uMorph.value = morph.k;
+}
+
+/* ================================================================
+   MOUSE INTERACTION — attract / repel + temporary parameter chaos
+   ================================================================ */
+const raycaster = new THREE.Raycaster();
+const plane = new THREE.Plane();
+const camDir = new THREE.Vector3();
+const ndc = new THREE.Vector2(9, 9);
+const hitPoint = new THREE.Vector3(999, 999, 999);
+const mouseWorld = new THREE.Vector3(999, 999, 999);
+let pointerActive = 0, pointerHeld = false, chaos = 0;
+
+function trackPointer(e){
+  ndc.x = (e.clientX / window.innerWidth) * 2 - 1;
+  ndc.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  pointerActive = 1;
+}
+renderer.domElement.addEventListener('pointermove', trackPointer);
+renderer.domElement.addEventListener('pointerdown', e => { trackPointer(e); pointerHeld = true; });
+window.addEventListener('pointerup',    () => { pointerHeld = false; });
+renderer.domElement.addEventListener('pointerleave', () => { pointerActive = 0; });
+
+function stepInteraction(dt){
+  // project the cursor onto a plane through the origin facing the camera
+  camera.getWorldDirection(camDir);
+  plane.setFromNormalAndCoplanarPoint(camDir, new THREE.Vector3());
+  raycaster.setFromCamera(ndc, camera);
+  if (raycaster.ray.intersectPlane(plane, hitPoint)) {
+    mouseWorld.lerp(hitPoint, 1 - Math.exp(-dt * 9));
+  }
+  // chaos rises fast while held, decays slowly after release
+  const target = pointerHeld ? 1 : 0;
+  const rate = pointerHeld ? 6 : 1.3;
+  chaos += (target - chaos) * (1 - Math.exp(-dt * rate));
+
+  su.uMouse.value.copy(mouseWorld);
+  su.uMouseActive.value += (pointerActive - su.uMouseActive.value) * (1 - Math.exp(-dt * 6));
+  su.uMouseSign.value = pointerHeld ? -1 : 1;
+  su.uChaos.value = chaos;
+}
+
+/* ================================================================
+   UI WIRING
+   ================================================================ */
+const $ = id => document.getElementById(id);
+const accentCol = new THREE.Color();
+
+function paintRange(el){
+  const p = (el.value - el.min) / (el.max - el.min) * 100;
+  el.style.setProperty('--p', p + '%');
+}
+document.querySelectorAll('input[type=range]').forEach(paintRange);
+
+let flowSpeed = 1;
+$('speed').addEventListener('input', e => {
+  flowSpeed = +e.target.value;
+  $('speedVal').textContent = flowSpeed.toFixed(2) + '×';
+  paintRange(e.target);
+});
+$('bloom').addEventListener('input', e => {
+  bloomPass.strength = +e.target.value;
+  $('bloomVal').textContent = (+e.target.value).toFixed(2);
+  paintRange(e.target);
+});
+$('trail').addEventListener('input', e => {
+  afterimagePass.uniforms['damp'].value = +e.target.value;
+  $('trailVal').textContent = (+e.target.value).toFixed(2);
+  paintRange(e.target);
+});
+
+function setMorphRunning(on){
+  morph.running = on;
+  $('icPause').style.display = on ? '' : 'none';
+  $('icPlay').style.display  = on ? 'none' : '';
+  $('morphState').textContent = on ? 'RUNNING' : 'PAUSED';
+  $('cycleTrack').classList.toggle('paused', !on);
+}
+$('morphBtn').addEventListener('click', () => setMorphRunning(!morph.running));
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space' && e.target === document.body){
+    e.preventDefault();
+    setMorphRunning(!morph.running);
+  }
+});
+
+$('starsBtn').addEventListener('click', () => {
+  stars.visible = !stars.visible;
+  $('starsState').textContent = stars.visible ? 'STARS — ON' : 'STARS — OFF';
+});
+
+$('pCount').textContent = COUNT.toLocaleString('en-US');
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  composer.setSize(window.innerWidth, window.innerHeight);
+});
+
+/* ================================================================
+   PREWARM — run the sim before the first visible frame so the
+   Lorenz attractor is already fully formed on load.
+   ================================================================ */
+for (let i = 0; i < 120; i++) gpu.compute();
+
+/* ================================================================
+   MAIN LOOP
+   ================================================================ */
+let last = performance.now(), frames = 0, fpsTime = last;
+
+function tick(now){
+  requestAnimationFrame(tick);
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+
+  stepMorph(dt);
+  stepInteraction(dt);
+
+  // frame-rate-compensated step so 120 Hz displays don't run the sim 2x fast
+  su.uDt.value = BASE_DT * flowSpeed * THREE.MathUtils.clamp(dt / 0.01667, 0.5, 2.0);
+  su.uTime.value = now / 1000;
+
+  gpu.compute();
+  pointsMat.uniforms.uPosTex.value = gpu.getCurrentRenderTarget(posVar).texture;
+
+  // ease auto-orbit out while dragging, back in afterwards
+  const rotTarget = pointerHeld ? 0 : 0.55;
+  controls.autoRotateSpeed += (rotTarget - controls.autoRotateSpeed) * (1 - Math.exp(-dt * 2.5));
+  controls.update();
+
+  stars.rotation.y += dt * 0.004;
+  composer.render();
+
+  // HUD: cycle progress + accent hue following the blended attractor color
+  const prog = (morph.phase === 'hold' ? morph.t : HOLD_TIME + morph.t) / (HOLD_TIME + MORPH_TIME);
+  $('cycleBar').style.transform = 'scaleX(' + Math.min(prog, 1).toFixed(4) + ')';
+  accentCol.copy(ATTRACTORS[morph.a].color).lerp(ATTRACTORS[morph.b].color, morph.k);
+  document.documentElement.style.setProperty('--accent', '#' + accentCol.getHexString());
+
+  frames++;
+  if (now - fpsTime > 500){
+    $('fpsVal').textContent = Math.round(frames * 1000 / (now - fpsTime));
+    frames = 0; fpsTime = now;
+  }
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
