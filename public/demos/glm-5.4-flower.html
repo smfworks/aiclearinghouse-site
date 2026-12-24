@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flower of Life — a Living Particle Mandala</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;background:#04040a}
+  body{font-family:'Jost',sans-serif;color:#d9d3c4;-webkit-font-smoothing:antialiased}
+  #stage{position:fixed;inset:0}
+  canvas{display:block}
+
+  /* soft photographic vignette framing the void */
+  #vignette{position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at center,transparent 42%,rgba(0,0,6,.5) 100%)}
+
+  #masthead{position:fixed;top:28px;left:32px;pointer-events:none;user-select:none}
+  .overline{font-size:10px;font-weight:300;letter-spacing:.42em;text-transform:uppercase;
+    color:rgba(217,169,92,.85);margin-bottom:10px}
+  #masthead h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;
+    font-size:44px;line-height:1;color:#ece7d8;letter-spacing:.02em}
+  #masthead h1 .of{font-size:.55em;font-style:normal;opacity:.6;vertical-align:.12em}
+  .sub{margin-top:9px;font-size:11px;font-weight:300;letter-spacing:.16em;color:rgba(217,211,196,.5)}
+
+  #hud{position:fixed;top:26px;right:30px;text-align:right;user-select:none}
+  #hud .fps{display:flex;align-items:baseline;justify-content:flex-end;gap:6px}
+  #fps{font-size:26px;font-weight:200;color:#ece7d8;font-variant-numeric:tabular-nums}
+  #hud small{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(217,211,196,.45)}
+  #meta{margin-top:4px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(217,211,196,.38)}
+
+  /* current geometry phase, crossfading with the morph cycle */
+  #phase{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);
+    display:flex;align-items:center;gap:16px;pointer-events:none}
+  #phaseName{font-size:11px;font-weight:300;letter-spacing:.42em;text-transform:uppercase;
+    color:#d9d3c4;white-space:nowrap}
+  .rule{width:54px;height:1px;background:rgba(255,255,255,.18)}
+
+  #hint{position:fixed;left:32px;bottom:32px;font-size:10px;font-weight:300;
+    letter-spacing:.18em;color:rgba(217,211,196,.35);pointer-events:none}
+
+  #panel{position:fixed;right:28px;bottom:28px;width:252px;
+    background:rgba(10,10,18,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,.09)}
+  #panelHead{display:flex;justify-content:space-between;align-items:center;width:100%;
+    padding:13px 16px;background:none;border:0;color:#d9d3c4;cursor:pointer;font-family:inherit}
+  #panelHead span{font-size:10px;font-weight:400;letter-spacing:.34em;text-transform:uppercase;
+    color:rgba(217,211,196,.75)}
+  #panelHead svg{transition:transform .4s;color:rgba(217,211,196,.6)}
+  #panel.closed #panelHead svg{transform:rotate(180deg)}
+  #panelBody{max-height:320px;overflow:hidden;transition:max-height .45s ease,opacity .35s ease;padding:0 16px}
+  #panel.closed #panelBody{max-height:0;opacity:0}
+  .ctl{padding:11px 0 15px;border-top:1px solid rgba(255,255,255,.07)}
+  .ctl-top{display:flex;justify-content:space-between;margin-bottom:9px}
+  .ctl label{font-size:10.5px;font-weight:300;letter-spacing:.16em;text-transform:uppercase;
+    color:rgba(217,211,196,.65)}
+  .ctl output{font-size:11px;font-weight:300;color:#d9a95c;font-variant-numeric:tabular-nums}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;
+    background:rgba(255,255,255,.14);outline:none;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;
+    border-radius:50%;background:#e2b469;border:1px solid rgba(0,0,0,.5)}
+  input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;
+    background:#e2b469;border:1px solid rgba(0,0,0,.5)}
+
+  @media (max-width:720px){
+    #masthead{top:18px;left:18px} #masthead h1{font-size:30px}
+    #hint{display:none}
+    #panel{right:14px;bottom:14px;width:212px}
+    #hud{top:16px;right:16px}
+    #phase{bottom:20px}
+  }
+</style>
+</head>
+<body>
+
+<div id="stage"></div>
+<div id="vignette"></div>
+
+<header id="masthead">
+  <p class="overline">Sacred Geometry · Particle Study</p>
+  <h1>Flower <span class="of">of</span> Life</h1>
+  <p class="sub">a living mandala of <span id="countLabel">—</span> points of light</p>
+</header>
+
+<div id="hud">
+  <div class="fps"><span id="fps">—</span><small>fps</small></div>
+  <div id="meta">—</div>
+</div>
+
+<div id="phase"><span class="rule"></span><span id="phaseName">Seed of Life</span><span class="rule"></span></div>
+<p id="hint">drag to orbit · scroll to zoom · sweep the pointer through the form</p>
+
+<aside id="panel">
+  <button id="panelHead">
+    <span>Parameters</span>
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+      <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.2"/>
+    </svg>
+  </button>
+  <div id="panelBody">
+    <div class="ctl">
+      <div class="ctl-top"><label for="sMorph">Morph speed</label><output id="vMorph"></output></div>
+      <input id="sMorph" type="range" min="0" max="2" step="0.01" value="0.55">
+    </div>
+    <div class="ctl">
+      <div class="ctl-top"><label for="sBreath">Breathing</label><output id="vBreath"></output></div>
+      <input id="sBreath" type="range" min="0" max="1" step="0.01" value="0.55">
+    </div>
+    <div class="ctl">
+      <div class="ctl-top"><label for="sBloom">Bloom</label><output id="vBloom"></output></div>
+      <input id="sBloom" type="range" min="0" max="3" step="0.01" value="1.35">
+    </div>
+    <div class="ctl">
+      <div class="ctl-top"><label for="sRot">Rotation</label><output id="vRot"></output></div>
+      <input id="sRot" type="range" min="0" max="2" step="0.01" value="0.60">
+    </div>
+  </div>
+</aside>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls }   from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer }   from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass }       from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass }  from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { AfterimagePass }   from 'three/addons/postprocessing/AfterimagePass.js';
+import { OutputPass }       from 'three/addons/postprocessing/OutputPass.js';
+
+/* ================================================================
+   GEOMETRY GENERATION
+   ----------------------------------------------------------------
+   The Flower of Life lives on a hexagonal lattice: circles of radius r
+   whose centres sit at lattice points exactly r apart, so every circle
+   passes through the centres of its six neighbours.
+
+     ring 0            -> 1 circle  (the seed centre)
+     rings 0..1        -> 7 circles  (the SEED OF LIFE)
+     rings 0..2        -> 19 circles (the full FLOWER OF LIFE)
+     centre + 6 + 6    -> 13 circles (the FRUIT OF LIFE; connecting all
+                          13 centres yields METATRON'S CUBE)
+
+   Each particle stores one target position per state (A/B/C). Every
+   state is built from weighted "component samplers" (circles, lines,
+   core, halo); a stratified draw picks the component per particle so
+   proportions are exact for any particle count.
+   ================================================================ */
+
+const N = 82000;
+
+// cheap gaussian-ish noise (sum of uniforms)
+const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) * 0.9;
+
+// A circle in the XY plane with a fuzzy tube. Vertical thickness grows
+// toward the rim and a symmetric "lens" dome thickens the middle —
+// this is what lifts the flat drawing into a volumetric 3D mandala.
+function circleGen(cx, cy, r, tube, zSpread, dome, Rmax){
+  return () => {
+    const a  = Math.random() * Math.PI * 2;
+    const rr = r + gauss() * tube;
+    const x  = cx + Math.cos(a) * rr;
+    const y  = cy + Math.sin(a) * rr;
+    const d  = Math.hypot(x, y) / Rmax;
+    const z  = gauss() * zSpread * (0.35 + 0.65 * d)
+             + (Math.random() < 0.5 ? -1 : 1) * dome * (1 - d * d);
+    return [x, y, z];
+  };
+}
+
+// uniform sample along a 3D segment (Metatron lines, cube/octa edges)
+function lineGen(a, b, tube){
+  return () => {
+    const t = Math.random();
+    return [ a[0] + (b[0]-a[0]) * t + gauss() * tube,
+             a[1] + (b[1]-a[1]) * t + gauss() * tube,
+             a[2] + (b[2]-a[2]) * t + gauss() * tube ];
+  };
+}
+
+// dense-centre spherical cloud — the molten heart of the mandala
+function coreGen(r){
+  return () => {
+    const u = Math.random() * 2 - 1, a = Math.random() * Math.PI * 2;
+    const s = Math.sqrt(1 - u * u), rr = r * Math.pow(Math.random(), 0.65);
+    return [rr * s * Math.cos(a), rr * u, rr * s * Math.sin(a)];
+  };
+}
+
+// sparse ambient halo surrounding the whole structure
+function haloGen(r0, r1){
+  return () => {
+    const u = Math.random() * 2 - 1, a = Math.random() * Math.PI * 2;
+    const s = Math.sqrt(1 - u * u), rr = r0 + Math.random() * (r1 - r0);
+    return [rr * s * Math.cos(a), rr * u, rr * s * Math.sin(a)];
+  };
+}
+
+// hex-lattice circle centres, rings = 1 (seed) or 2 (full flower)
+function latticeCentres(rc, rings){
+  const pts = [[0, 0]];
+  for (let k = 0; k < 6; k++){
+    const a = k * Math.PI / 3;
+    pts.push([Math.cos(a) * rc, Math.sin(a) * rc]);               // ring 1, distance rc
+    if (rings > 1){
+      pts.push([Math.cos(a) * 2 * rc, Math.sin(a) * 2 * rc]);     // ring 2, distance 2rc
+      const b = a + Math.PI / 6;
+      pts.push([Math.cos(b) * Math.sqrt(3) * rc,                  // ring 2, distance √3·rc
+                Math.sin(b) * Math.sqrt(3) * rc]);
+    }
+  }
+  return pts;
+}
+
+// Fruit of Life: centre + 6 at distance d + 6 at distance √3·d (13 total)
+function fruitCentres(d){
+  const pts = [[0, 0]];
+  for (let k = 0; k < 6; k++){
+    const a = k * Math.PI / 3, b = a + Math.PI / 6;
+    pts.push([Math.cos(a) * d, Math.sin(a) * d]);
+    pts.push([Math.cos(b) * Math.sqrt(3) * d, Math.sin(b) * Math.sqrt(3) * d]);
+  }
+  return pts;
+}
+
+// exact-proportion sampling of a weighted component list
+function buildState(components){
+  const tot = components.reduce((s, c) => s + c.w, 0);
+  let acc = 0;
+  const cum = components.map(c => (acc += c.w) / tot);
+  const out = new Array(N);
+  for (let i = 0; i < N; i++){
+    const u = (i + 0.5) / N;
+    let k = 0;
+    while (k < cum.length - 1 && u > cum[k]) k++;
+    out[i] = components[k].gen();
+  }
+  return out;
+}
+
+/* ---- STATE A · Seed of Life — tight, luminous 7-circle core ---- */
+function stateSeed(){
+  const rc = 1.0, Rmax = 2.15;
+  const comps = [];
+  for (const [cx, cy] of latticeCentres(rc, 1))
+    comps.push({ w: 1.0, gen: circleGen(cx, cy, rc, 0.028, 0.05, 0.16, Rmax) });
+  comps.push({ w: 0.75, gen: coreGen(0.42) });
+  comps.push({ w: 1.0,  gen: circleGen(0, 0, 2.02, 0.022, 0.06, 0.05, Rmax) }); // boundary ring
+  comps.push({ w: 0.5,  gen: haloGen(3.1, 4.4) });
+  return buildState(comps);
+}
+
+/* ---- STATE B · full Flower of Life — 19 circles + outer rings ---- */
+function stateFlower(){
+  const rc = 0.72, Rmax = 2.95;
+  const comps = [];
+  for (const [cx, cy] of latticeCentres(rc, 2))
+    comps.push({ w: 0.55, gen: circleGen(cx, cy, rc, 0.02, 0.10, 0.20, Rmax) });
+  comps.push({ w: 0.9,  gen: circleGen(0, 0, 3 * rc, 0.028, 0.09, 0.06, Rmax) });
+  comps.push({ w: 0.85, gen: circleGen(0, 0, 4 * rc, 0.032, 0.10, 0.05, Rmax) });
+  comps.push({ w: 0.6,  gen: coreGen(0.5) });
+  comps.push({ w: 0.5,  gen: haloGen(3.1, 4.4) });
+  return buildState(comps);
+}
+
+/* ---- STATE C · Metatron's Cube — fruit circles + 78-line network
+      + a true-3D cube and octahedron inscribed in the same sphere ---- */
+function stateMetatron(){
+  const d = 1.05, Rmax = 2.5;
+  const comps = [];
+  const cs = fruitCentres(d);
+
+  for (const [cx, cy] of cs)                                     // 13 fruit circles
+    comps.push({ w: 0.42, gen: circleGen(cx, cy, d / 2, 0.018, 0.05, 0.05, Rmax) });
+
+  for (let i = 0; i < 13; i++)                                    // all 78 centre-to-centre lines
+    for (let j = i + 1; j < 13; j++)
+      comps.push({ w: 0.085, gen: lineGen([cs[i][0], cs[i][1], 0],
+                                          [cs[j][0], cs[j][1], 0], 0.014) });
+
+  const R = Math.sqrt(3) * d + d / 2;   // outer extent of the fruit pattern
+  const a = R / Math.sqrt(3);           // cube half-edge for vertex radius R
+  const V = [];
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1])
+    V.push([sx * a, sy * a, sz * a]);
+  for (let i = 0; i < 8; i++)                                    // 12 cube edges
+    for (let j = i + 1; j < 8; j++){
+      const diff = V[i].reduce((s, v, k) => s + (v !== V[j][k] ? 1 : 0), 0);
+      if (diff === 1) comps.push({ w: 0.30, gen: lineGen(V[i], V[j], 0.016) });
+    }
+
+  const O = [[R,0,0], [-R,0,0], [0,R,0], [0,-R,0], [0,0,R], [0,0,-R]];
+  for (let i = 0; i < 6; i++)                                    // 12 octahedron edges
+    for (let j = i + 1; j < 6; j++)
+      if (j !== (i ^ 1)) comps.push({ w: 0.28, gen: lineGen(O[i], O[j], 0.016) });
+
+  comps.push({ w: 0.5, gen: coreGen(0.35) });
+  comps.push({ w: 0.5, gen: haloGen(3.1, 4.4) });
+  return buildState(comps);
+}
+
+// Sort every state by (radius, angle) before pairing: particle i then keeps
+// a similar radius in all three states, so colours stay coherent and the
+// morph streams instead of scrambling.
+function radialSort(list){
+  return list.map(p => ({ p, r: Math.hypot(p[0], p[1], p[2]), a: Math.atan2(p[1], p[0]) }))
+            .sort((x, y) => x.r - y.r || x.a - y.a)
+            .map(o => o.p);
+}
+
+const listA = radialSort(stateSeed());
+const listB = radialSort(stateFlower());
+const listC = radialSort(stateMetatron());
+
+const posA = new Float32Array(N * 3), posB = new Float32Array(N * 3),
+      posC = new Float32Array(N * 3), phase = new Float32Array(N), size = new Float32Array(N);
+for (let i = 0; i < N; i++){
+  posA.set(listA[i], i * 3);
+  posB.set(listB[i], i * 3);
+  posC.set(listC[i], i * 3);
+  phase[i] = Math.random();
+  size[i]  = 0.6 + Math.pow(Math.random(), 3) * 2.0;   // few large "star" grains
+}
+
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(posA, 3)); // state A
+geo.setAttribute('aPosB',    new THREE.BufferAttribute(posB, 3)); // state B
+geo.setAttribute('aPosC',    new THREE.BufferAttribute(posC, 3)); // state C
+geo.setAttribute('aPhase',   new THREE.BufferAttribute(phase, 1));
+geo.setAttribute('aSize',    new THREE.BufferAttribute(size, 1));
+
+/* ================================================================
+   SHADERS — morphing, breathing and the pointer force field all run
+   per-particle on the GPU; the CPU only feeds uniforms.
+   ================================================================ */
+
+const vertexShader = /* glsl */`
+  uniform float uTime;
+  uniform float uMorph;
+  uniform float uBreathAmp;
+  uniform float uMaxR;
+  uniform float uIntro;
+  uniform float uSizeScale;
+  uniform vec3  uPointer;
+  uniform float uPointerStrength;
+
+  attribute vec3  aPosB;
+  attribute vec3  aPosC;
+  attribute float aPhase;
+  attribute float aSize;
+
+  varying vec3  vColor;
+  varying float vAlpha;
+
+  // radial palette: amber -> gold -> silver white -> indigo -> violet -> cyan
+  vec3 sacredPalette(float t){
+    vec3 c = vec3(1.00, 0.52, 0.16);
+    c = mix(c, vec3(1.00, 0.80, 0.38), smoothstep(0.00, 0.14, t));
+    c = mix(c, vec3(0.93, 0.94, 1.00), smoothstep(0.14, 0.34, t));
+    c = mix(c, vec3(0.30, 0.28, 0.85), smoothstep(0.34, 0.55, t));
+    c = mix(c, vec3(0.64, 0.34, 0.98), smoothstep(0.55, 0.76, t));
+    c = mix(c, vec3(0.30, 0.85, 1.00), smoothstep(0.76, 1.00, t));
+    return c;
+  }
+
+  void main(){
+    /* ---- MORPH: cyclic blend A -> B -> C -> A ----
+       uMorph sweeps 0..3; a per-particle phase offset staggers the
+       transition so particles stream between forms like a force field. */
+    float m   = mod(uMorph + aPhase * 0.22, 3.0);
+    float seg = floor(m);
+    float f   = m - seg;
+    f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);   // quintic ease: elegant settle
+
+    vec3 p0, p1;
+    if      (seg < 0.5){ p0 = position; p1 = aPosB; }
+    else if (seg < 1.5){ p0 = aPosB;    p1 = aPosC; }
+    else               { p0 = aPosC;    p1 = position; }
+    vec3 pos = mix(p0, p1, f);
+
+    // colour radius sampled BEFORE transient displacements,
+    // so the palette stays anchored to the geometry itself
+    float rn = clamp(length(pos) / uMaxR, 0.0, 1.0);
+
+    // mid-transition swell: travelling particles balloon outward and scatter
+    float burst = f * (1.0 - f) * 4.0;
+    pos += pos * burst * 0.10 * (0.4 + aPhase);
+    pos += vec3(sin(aPhase * 61.0 + uTime * 0.4),
+                cos(aPhase * 47.0 - uTime * 0.3),
+                sin(aPhase * 83.0 + uTime * 0.5)) * burst * 0.06;
+
+    /* ---- BREATHING: two incommensurate sines -> non-repeating organic
+       pulse, stronger at the rim so the mandala dilates radially ---- */
+    float breath = sin(uTime * 0.55) * 0.6 + sin(uTime * 0.21 + 1.7) * 0.4;
+    pos *= 1.0 + breath * uBreathAmp * (0.02 + 0.06 * rn);
+    pos *= 1.0 + 0.012 * uBreathAmp * sin(uTime * 1.3 + aPhase * 6.2831);
+
+    // slow trigonometric curl field — keeps the lattice quietly alive
+    pos += vec3(sin(pos.y * 1.8 + uTime * 0.35),
+                sin(pos.z * 1.6 + uTime * 0.28),
+                sin(pos.x * 2.0 + uTime * 0.42)) * 0.025;
+
+    // intro: converge in from a scattered shell
+    pos *= 1.0 + uIntro * (2.0 + 6.0 * aPhase);
+
+    /* ---- COLOUR: radius-keyed palette with a slow global drift ---- */
+    float ct    = clamp(rn + 0.05 * sin(uTime * 0.3 + rn * 5.0), 0.0, 1.0);
+    float pulse = 0.85 + 0.25 * sin(uTime * 0.9 + aPhase * 6.2831 + rn * 4.0);
+    vColor = sacredPalette(ct) * pulse * (1.5 - 0.8 * rn + burst * 0.6);
+    vAlpha = (0.62 + 0.38 * sin(uTime * 1.6 + aPhase * 43.0)) * (1.0 - uIntro * 0.85);
+
+    /* ---- POINTER FIELD: gaussian-falloff repulsion with a slight
+       tangential swirl, applied in world space (after rotation) ---- */
+    vec4 wp  = modelMatrix * vec4(pos, 1.0);
+    vec3 d   = wp.xyz - uPointer;
+    float d2 = dot(d, d);
+    float force = uPointerStrength * 0.75 * exp(-d2 * 1.6);
+    vec3 dir  = d / max(sqrt(d2), 1e-4);
+    vec3 tang = normalize(cross(dir, vec3(0.0, 0.4, 1.0)) + vec3(1e-3));
+    wp.xyz += (dir + 0.5 * tang) * force * (0.5 + aPhase);
+
+    vec4 mv = viewMatrix * wp;
+    gl_Position  = projectionMatrix * mv;
+    gl_PointSize = clamp(aSize * uSizeScale / max(-mv.z, 0.1), 0.0, 22.0);
+  }
+`;
+
+const fragmentShader = /* glsl */`
+  varying vec3  vColor;
+  varying float vAlpha;
+  void main(){
+    float d = length(gl_PointCoord - 0.5);
+    if (d > 0.5) discard;
+    float a = smoothstep(0.5, 0.04, d);
+    a *= a;
+    float nucleus = smoothstep(0.14, 0.0, d) * 0.8;   // hotter centre per grain
+    gl_FragColor = vec4(vColor * (1.0 + nucleus), a * vAlpha);
+  }
+`;
+
+/* ================================================================
+   SCENE / RENDERER
+   ================================================================ */
+
+const scene    = new THREE.Scene();
+const camera   = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 1.4, 6.8);
+
+const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.setSize(innerWidth, innerHeight);
+renderer.setClearColor(0x04040a, 1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.getElementById('stage').appendChild(renderer.domElement);
+
+const uniforms = {
+  uTime:           { value: 0 },
+  uMorph:          { value: 0 },
+  uBreathAmp:      { value: 0.55 },
+  uMaxR:           { value: 2.7 },
+  uIntro:          { value: 1 },
+  uSizeScale:      { value: 1 },
+  uPointer:        { value: new THREE.Vector3(0, 0, 999) },
+  uPointerStrength:{ value: 0 }
+};
+
+const points = new THREE.Points(geo, new THREE.ShaderMaterial({
+  uniforms, vertexShader, fragmentShader,
+  blending: THREE.AdditiveBlending,
+  transparent: true,
+  depthWrite: false,
+  depthTest: false
+}));
+points.frustumCulled = false;
+scene.add(points);
+
+// faint volumetric light at the heart of the mandala (canvas-generated)
+function glowTexture(){
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  grad.addColorStop(0.0, 'rgba(255,220,160,0.55)');
+  grad.addColorStop(0.35, 'rgba(140,110,220,0.16)');
+  grad.addColorStop(1.0, 'rgba(0,0,0,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, 256, 256);
+  return new THREE.CanvasTexture(c);
+}
+const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+  map: glowTexture(), blending: THREE.AdditiveBlending,
+  depthWrite: false, depthTest: false, opacity: 0.45
+}));
+glow.scale.setScalar(15);
+scene.add(glow);
+
+// orbit — slow automatic drift, fully inspectable
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.enablePan = false;
+controls.minDistance = 2.2;
+controls.maxDistance = 16;
+controls.autoRotate = true;
+
+/* ================================================================
+   POST — subtle afterimage trails feeding a strong, high-threshold bloom
+   ================================================================ */
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const afterimage = new AfterimagePass(0.9);   // low-key energy trails
+composer.addPass(afterimage);
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 1.35, 0.5, 0.85);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* ================================================================
+   POINTER FIELD — project the cursor onto a camera-facing plane through
+   the centre; the smoothed field gives graceful disturb-and-reform
+   ================================================================ */
+
+const ndc = new THREE.Vector2(9, 9);
+let lastMove = -1e4;
+addEventListener('pointermove', e => {
+  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  lastMove = performance.now();
+});
+const ray = new THREE.Raycaster();
+const plane = new THREE.Plane();
+const hit = new THREE.Vector3();
+const camDir = new THREE.Vector3();
+const pointerPos = new THREE.Vector3(0, 0, 999);
+let pointerStrength = 0;
+
+/* ================================================================
+   UI
+   ================================================================ */
+
+const params = { morph: 0.55, breath: 0.55, rot: 0.60 };
+const PHASES = ['Seed of Life', 'Flower of Life', "Metatron's Cube"];
+const fpsEl = document.getElementById('fps');
+const phaseEl = document.getElementById('phase');
+const phaseName = document.getElementById('phaseName');
+document.getElementById('countLabel').textContent = N.toLocaleString('en-US');
+document.getElementById('meta').textContent = N.toLocaleString('en-US') + ' particles';
+
+function bindSlider(id, outId, apply){
+  const el = document.getElementById(id), out = document.getElementById(outId);
+  const paint = () => {
+    const p = (el.value - el.min) / (el.max - el.min) * 100;
+    el.style.background = `linear-gradient(90deg, rgba(226,180,105,.9) ${p}%, rgba(255,255,255,.14) ${p}%)`;
+    out.textContent = (+el.value).toFixed(2);
+  };
+  el.addEventListener('input', () => { apply(+el.value); paint(); });
+  apply(+el.value); paint();
+}
+bindSlider('sMorph', 'vMorph', v => params.morph = v);
+bindSlider('sBreath', 'vBreath', v => params.breath = v);
+bindSlider('sBloom', 'vBloom', v => bloom.strength = v);
+bindSlider('sRot', 'vRot', v => {
+  params.rot = v;
+  controls.autoRotateSpeed = 0.5 * (0.25 + v);
+});
+
+const panel = document.getElementById('panel');
+document.getElementById('panelHead').addEventListener('click', () => panel.classList.toggle('closed'));
+
+function onResize(){
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+  uniforms.uSizeScale.value = renderer.getPixelRatio() * innerHeight * 0.010;
+}
+addEventListener('resize', onResize);
+onResize();
+
+/* ================================================================
+   MAIN LOOP
+   ================================================================ */
+
+const clock = new THREE.Clock();
+let morphAcc = 0, lastPhase = -1, fAcc = 0, fT = 0;
+
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t  = clock.elapsedTime;
+
+  // intro convergence (first ~4s)
+  uniforms.uIntro.value = Math.pow(Math.max(0, 1 - t / 4.2), 3);
+
+  // advance the morph cycle; speed slider scales the journey A->B->C->A
+  morphAcc = (morphAcc + dt * params.morph * 0.11) % 3;
+  uniforms.uMorph.value = morphAcc;
+  uniforms.uTime.value = t;
+  uniforms.uBreathAmp.value = params.breath;
+
+  // slow tumble on three axes
+  points.rotation.y += dt * params.rot * 0.16;
+  points.rotation.x += dt * params.rot * 0.05;
+  points.rotation.z += dt * params.rot * 0.023;
+
+  // eased pointer field: rises fast on movement, decays slowly at rest
+  const want = (performance.now() - lastMove < 900) ? 1 : 0;
+  pointerStrength += (want - pointerStrength) * (want > pointerStrength ? 0.10 : 0.02);
+  camera.getWorldDirection(camDir);
+  plane.setFromNormalAndCoplanarPoint(camDir, new THREE.Vector3());
+  ray.setFromCamera(ndc, camera);
+  if (ray.ray.intersectPlane(plane, hit)) pointerPos.lerp(hit, 0.18);
+  uniforms.uPointer.value.copy(pointerPos);
+  uniforms.uPointerStrength.value = pointerStrength;
+
+  controls.update();
+  composer.render();
+
+  // phase label crossfades in as each geometry settles
+  const near = Math.round(morphAcc) % 3;
+  const d = Math.abs(morphAcc - Math.round(morphAcc));
+  phaseEl.style.opacity = Math.pow(Math.max(0, 1 - d * 2.2), 1.4);
+  if (near !== lastPhase){ phaseName.textContent = PHASES[near]; lastPhase = near; }
+
+  // fps
+  fAcc++; fT += dt;
+  if (fT >= 0.5){ fpsEl.textContent = Math.round(fAcc / fT); fAcc = 0; fT = 0; }
+});
+</script>
+</body>
+</html>
