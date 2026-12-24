@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="0" x2="0" y2="22" stroke="#C9A96E" stroke-width="1" opacity="0.13"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#001F3F"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#ea580c"/>
+  <rect x="0" y="622" width="1200" height="8" fill="#C9A96E" opacity="0.25"/>
+
+  <!-- source: small frame, a face and a product block -->
+  <rect x="90" y="196" width="250" height="238" rx="6" fill="#0A2A4A" stroke="#C9A96E" stroke-width="3"/>
+  <circle cx="190" cy="292" r="46" fill="#ea580c"/>
+  <rect x="150" y="366" width="126" height="46" rx="4" fill="#C9A96E" opacity="0.6"/>
+
+  <!-- arrow out -->
+  <path d="M360 315 H470" stroke="#C9A96E" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  <path d="M452 292 L478 315 L452 338" stroke="#C9A96E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+
+  <!-- creative path: larger frame, detail redrawn, one element shifted -->
+  <rect x="500" y="92" width="330" height="196" rx="6" fill="#0A2A4A" stroke="#C9A96E" stroke-width="2" opacity="0.75"/>
+  <rect x="500" y="92" width="330" height="196" rx="6" fill="url(#grid)"/>
+  <circle cx="604" cy="176" r="44" fill="#ea580c"/>
+  <circle cx="612" cy="184" r="58" fill="none" stroke="#C792EA" stroke-width="3" stroke-dasharray="7 9" opacity="0.8"/>
+  <rect x="566" y="238" width="126" height="42" rx="4" fill="#C9A96E" opacity="0.5"/>
+  <rect x="574" y="246" width="126" height="42" rx="4" fill="none" stroke="#C792EA" stroke-width="3" stroke-dasharray="7 9" opacity="0.8"/>
+
+  <!-- precise path: same shapes carried up, exact outline -->
+  <rect x="500" y="336" width="470" height="200" rx="6" fill="#0A2A4A" stroke="#C9A96E" stroke-width="3"/>
+  <circle cx="642" cy="424" r="66" fill="#ea580c"/>
+  <circle cx="642" cy="424" r="78" fill="none" stroke="#C9A96E" stroke-width="2" opacity="0.7"/>
+  <rect x="580" y="462" width="176" height="56" rx="4" fill="#C9A96E" opacity="0.65"/>
+  <rect x="568" y="450" width="176" height="56" rx="4" fill="none" stroke="#C9A96E" stroke-width="2" opacity="0.4"/>
+
+  <!-- precise scale cap: three lit ticks -->
+  <rect x="836" y="450" width="40" height="24" rx="3" fill="#ea580c"/>
+  <rect x="880" y="450" width="40" height="24" rx="3" fill="#ea580c"/>
+  <rect x="836" y="480" width="40" height="24" rx="3" fill="#ea580c"/>
+  <rect x="880" y="480" width="40" height="24" rx="3" fill="none" stroke="#C9A96E" stroke-width="3" opacity="0.3"/>
+
+  <!-- corner marks -->
+  <path d="M64 84 H124 M64 84 V144" stroke="#C9A96E" stroke-width="3" fill="none" opacity="0.55"/>
+  <path d="M1050 456 H1110 M1110 456 V396" stroke="#C9A96E" stroke-width="3" fill="none" opacity="0.55"/>
+</svg>
