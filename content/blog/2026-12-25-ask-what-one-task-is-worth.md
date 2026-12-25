@@ -58,9 +58,9 @@ The reason is arithmetic. On τ-bench airline a fifth is ten tasks, and each one
 
 ## What it saves in runs and dollars
 
-On SWE-bench Verified, 35 submissions carried per-task costs in their released trajectories, all using the mini-SWE-agent scaffold. Across 259 occasions where one of them fell in a test split, the stopping rule at four points would have paid $42.70 of the $195.10 a full evaluation cost, saving about $152 per agent. It spent 21.9% of the money on 18.0% of the tasks. At three points it spent 32.3% of the tasks and 39.9% of the bill; at two points, 38.9% and 48.9%.
+On SWE-bench Verified, 35 submissions carried per-task costs in their released trajectories, all using the mini-SWE-agent scaffold. Across 259 occasions where one of them fell in a test split, the stopping rule at four points would have paid $42.70 of the $195.10 a complete evaluation cost, saving about $152 per agent. It spent 21.9% of the money on 18.0% of the tasks. At three points it spent 32.3% of the tasks and 39.9% of the bill; at two points, 38.9% and 48.9%.
 
-When a benchmark calls for several attempts per task, the authors make one pass through every task and then choose which tasks deserve another run. On Terminal-Bench 2.0, 214 runs brought the error to 0.81 points, against 0.87 for 267 runs of three uniform passes. On Toolathlon, 216 runs against 270, with 0.55 against 0.56 points. For the 14 Toolathlon models with public cost records they estimate a 25.4% saving in dollars. The dollar figures come from 35 SWE-bench submissions on one scaffold, mini-SWE-agent, and the authors say they can't promise a saving carries to another.
+When a benchmark calls for several attempts per task, the authors make one pass through every task and then choose which tasks deserve another run. On Terminal-Bench 2.0, 214 runs brought the error to 0.81 points, against 0.87 for 267 runs of three uniform passes. On Toolathlon, 216 runs against 270, with 0.55 against 0.56 points. For the 14 Toolathlon models with public cost records they estimate a 25.4% saving in dollars. They put a price on the saving at the recorded rates and say they can't promise a saving in dollars.
 
 ## Where it breaks
 
