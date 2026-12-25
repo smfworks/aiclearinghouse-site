@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 590" width="960" height="590" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090f1e"/>
+      <stop offset="100%" stop-color="#0f1a33"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="590" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="958" height="588" rx="15" fill="none" stroke="#1e3058" stroke-width="2"/>
+  <rect x="36" y="34" width="6" height="52" rx="3" fill="#39e1ff"/>
+  <text x="56" y="56" fill="#f8fafc" font-size="25" font-weight="700">Omarchy Core Merged PRs by Focus Area (41 Total)</text>
+  <text x="56" y="82" fill="#94a3b8" font-size="15">omacom/omarchy window: Dec 24, 2026 00:00 ET to Dec 25, 2026 06:00 ET</text>
+  
+  <line x1="255" y1="112" x2="255" y2="486" stroke="#1e2d4f" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="255" y="506" fill="#94a3b8" font-size="13" text-anchor="middle">0</text>
+
+  <line x1="393" y1="112" x2="393" y2="486" stroke="#1e2d4f" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="393" y="506" fill="#94a3b8" font-size="13" text-anchor="middle">3</text>
+
+  <line x1="530" y1="112" x2="530" y2="486" stroke="#1e2d4f" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="530" y="506" fill="#94a3b8" font-size="13" text-anchor="middle">6</text>
+
+  <line x1="668" y1="112" x2="668" y2="486" stroke="#1e2d4f" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="668" y="506" fill="#94a3b8" font-size="13" text-anchor="middle">9</text>
+
+  <line x1="805" y1="112" x2="805" y2="486" stroke="#1e2d4f" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="805" y="506" fill="#94a3b8" font-size="13" text-anchor="middle">12</text>
+  
+  <g>
+    <text x="239" y="144" fill="#e2e8f0" font-size="15" font-weight="500" text-anchor="end">Translations</text>
+    <rect x="255" y="122" width="550" height="34" rx="6" fill="#16223d"/>
+    <rect x="255" y="122" width="550" height="34" rx="6" fill="#4f7cac"/>
+    <text x="817" y="144" fill="#f8fafc" font-size="14" font-weight="700">12 PRs (29%)</text>
+  </g>
+
+  <g>
+    <text x="239" y="190" fill="#e2e8f0" font-size="15" font-weight="500" text-anchor="end">Installs &amp; Notifications</text>
+    <rect x="255" y="168" width="550" height="34" rx="6" fill="#16223d"/>
+    <rect x="255" y="168" width="458" height="34" rx="6" fill="#39e1ff"/>
+    <text x="725" y="190" fill="#f8fafc" font-size="14" font-weight="700">10 PRs (24%)</text>
+  </g>
+
+  <g>
+    <text x="239" y="236" fill="#e2e8f0" font-size="15" font-weight="500" text-anchor="end">Themes, Screensavers &amp; UI</text>
+    <rect x="255" y="214" width="550" height="34" rx="6" fill="#16223d"/>
+    <rect x="255" y="214" width="229" height="34" rx="6" fill="#60f5b8"/>
+    <text x="496" y="236" fill="#f8fafc" font-size="14" font-weight="700">5 PRs (12%)</text>
+  </g>
+
+  <g>
+    <text x="239" y="282" fill="#e2e8f0" font-size="15" font-weight="500" text-anchor="end">Security, Boot &amp; Channels</text>
+    <rect x="255" y="260" width="550" height="34" rx="6" fill="#16223d"/>
+    <rect x="255" y="260" width="183" height="34" rx="6" fill="#fbbf24"/>
+    <text x="450" y="282" fill="#f8fafc" font-size="14" font-weight="700">4 PRs (10%)</text>
+  </g>
+
+  <g>
+    <text x="239" y="328" fill="#e2e8f0" font-size="15" font-weight="500" text-anchor="end">Hardware &amp; Cameras</text>
+    <rect x="255" y="306" width="550" height="34" rx="6" fill="#16223d"/>
+    <rect x="255" y="306" width="138" height="34" rx="6" fill="#a78bfa"/>
+    <text x="405" y="328" fill="#f8fafc" font-size="14" font-weight="700">3 PRs (7%)</text>
+  </g>
+
+  <g>
+    <text x="239" y="374" fill="#e2e8f0" font-size="15" font-weight="500" text-anchor="end">Tailscale &amp; Phone</text>
+    <rect x="255" y="352" width="550" height="34" rx="6" fill="#16223d"/>
+    <rect x="255" y="352" width="138" height="34" rx="6" fill="#f472b6"/>
+    <text x="405" y="374" fill="#f8fafc" font-size="14" font-weight="700">3 PRs (7%)</text>
+  </g>
+
+  <g>
+    <text x="239" y="420" fill="#e2e8f0" font-size="15" font-weight="500" text-anchor="end">Agents &amp; Local Models</text>
+    <rect x="255" y="398" width="550" height="34" rx="6" fill="#16223d"/>
+    <rect x="255" y="398" width="92" height="34" rx="6" fill="#38bdf8"/>
+    <text x="359" y="420" fill="#f8fafc" font-size="14" font-weight="700">2 PRs (5%)</text>
+  </g>
+
+  <g>
+    <text x="239" y="466" fill="#e2e8f0" font-size="15" font-weight="500" text-anchor="end">Games &amp; Testing</text>
+    <rect x="255" y="444" width="550" height="34" rx="6" fill="#16223d"/>
+    <rect x="255" y="444" width="92" height="34" rx="6" fill="#94a3b8"/>
+    <text x="359" y="466" fill="#f8fafc" font-size="14" font-weight="700">2 PRs (5%)</text>
+  </g>
+  <text x="56" y="558" fill="#64748b" font-size="13">Source: GitHub omacom/omarchy merged pull requests (verified Dec 25, 2026) · SMF Clearinghouse</text>
+</svg>
