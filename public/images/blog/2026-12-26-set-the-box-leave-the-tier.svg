@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<rect width="1200" height="630" fill="#001F3F"/>
+<g stroke="#C9A96E" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round">
+<line x1="120" y1="150" x2="120" y2="180"/>
+<line x1="120" y1="300" x2="120" y2="330"/>
+<line x1="120" y1="450" x2="120" y2="480"/>
+<line x1="1080" y1="150" x2="1080" y2="180"/>
+<line x1="1080" y1="300" x2="1080" y2="330"/>
+<line x1="1080" y1="450" x2="1080" y2="480"/>
+</g>
+<rect x="410" y="125" width="380" height="380" fill="none" stroke="#C9A96E" stroke-opacity="0.55" stroke-width="6" stroke-dasharray="14 18" stroke-linecap="round"/>
+<rect x="464" y="145" width="272" height="340" fill="none" stroke="#ea580c" stroke-width="12" rx="4"/>
+<g stroke="#C9A96E" stroke-opacity="0.8" stroke-width="6" stroke-linecap="round">
+<line x1="452" y1="133" x2="452" y2="163"/>
+<line x1="748" y1="133" x2="748" y2="163"/>
+<line x1="452" y1="467" x2="452" y2="497"/>
+<line x1="748" y1="467" x2="748" y2="497"/>
+</g>
+<rect x="520" y="235" width="160" height="160" fill="none" stroke="#C792EA" stroke-opacity="0.75" stroke-width="5" stroke-dasharray="20 24" stroke-linecap="round"/>
+<line x1="578" y1="315" x2="622" y2="315" stroke="#C9A96E" stroke-width="6" stroke-linecap="round"/>
+<line x1="600" y1="293" x2="600" y2="337" stroke="#C9A96E" stroke-width="6" stroke-linecap="round"/>
+<rect x="470" y="558" width="90" height="9" rx="4.5" fill="#ea580c"/>
+<rect x="580" y="558" width="60" height="9" rx="4.5" fill="#C9A96E" fill-opacity="0.55"/>
+<rect x="660" y="558" width="70" height="9" rx="4.5" fill="#C792EA" fill-opacity="0.7"/>
+</svg>
