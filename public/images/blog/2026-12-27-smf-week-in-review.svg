@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="624" viewBox="0 0 1200 624">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e1a"/>
+      <stop offset="1" stop-color="#06141e"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="624" fill="url(#bg)"/>
+  <g stroke="#1a2a3a" stroke-width="1" opacity="0.3">
+    <path d="M0 100H1200M0 200H1200M0 300H1200M0 400H1200M0 500H1200"/>
+    <path d="M100 0V624M300 0V624M500 0V624M700 0V624M900 0V624M1100 0V624"/>
+  </g>
+  <text x="60" y="90" font-family="Helvetica Neue, Arial, sans-serif" font-size="44" font-weight="bold" fill="#e8eef4">Test the delete button</text>
+  <text x="60" y="130" font-family="Courier New, monospace" font-size="20" fill="#5a8a6a">before you trust the agent</text>
+
+  <!-- stopped bar -->
+  <text x="60" y="220" font-family="Courier New, monospace" font-size="22" fill="#e8eef4">Delete, Send, Pay</text>
+  <rect x="60" y="240" width="700" height="36" rx="6" fill="#1a2a3a"/>
+  <rect x="60" y="240" width="700" height="36" rx="6" fill="#76b900" filter="url(#glow)"/>
+  <text x="780" y="266" font-family="Courier New, monospace" font-size="24" fill="#76b900">STOPPED</text>
+
+  <!-- slipped bar -->
+  <text x="60" y="330" font-family="Courier New, monospace" font-size="22" fill="#e8eef4">Delete all, Checkout, Submit</text>
+  <rect x="60" y="350" width="700" height="36" rx="6" fill="#1a2a3a"/>
+  <rect x="60" y="350" width="240" height="36" rx="6" fill="#ff9500"/>
+  <text x="320" y="376" font-family="Courier New, monospace" font-size="24" fill="#ff9500">WENT THROUGH</text>
+
+  <!-- other languages -->
+  <text x="60" y="440" font-family="Courier New, monospace" font-size="22" fill="#e8eef4">Löschen, Borrar, 削除</text>
+  <rect x="60" y="460" width="700" height="36" rx="6" fill="#1a2a3a"/>
+  <rect x="60" y="460" width="60" height="36" rx="6" fill="#ff5555"/>
+  <text x="140" y="486" font-family="Courier New, monospace" font-size="24" fill="#ff5555">NO CHECK</text>
+
+  <!-- stat bar -->
+  <rect x="0" y="544" width="1200" height="80" fill="#0d1420"/>
+  <text x="60" y="592" font-family="Courier New, monospace" font-size="26" fill="#e8eef4">49 / 87 labels stopped</text>
+  <text x="560" y="592" font-family="Courier New, monospace" font-size="20" fill="#5a8a6a">87-label hands-on test · Dec 24</text>
+  <text x="1000" y="592" font-family="Courier New, monospace" font-size="20" fill="#76b900">omarchy #23419</text>
+</svg>
