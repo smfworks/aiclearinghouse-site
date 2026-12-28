@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="900" height="440" rx="16" fill="#0b1426"/>
+<text x="40" y="48" font-size="24" font-weight="700" fill="#39e1ff">What shipped, Dec 27 to 6 AM ET Dec 28, 2026</text>
+<text x="284" y="120" text-anchor="end" font-size="18" fill="#e6edf7">Core Omarchy changes (people)</text><rect x="300" y="98" width="274" height="36" rx="6" fill="#39e1ff"/><text x="584" y="123" font-size="20" font-weight="700" fill="#ffffff">46</text>
+<text x="284" y="200" text-anchor="end" font-size="18" fill="#e6edf7">Translation updates</text><rect x="300" y="178" width="65" height="36" rx="6" fill="#5c7cfa"/><text x="375" y="203" font-size="20" font-weight="700" fill="#ffffff">11</text>
+<text x="284" y="280" text-anchor="end" font-size="18" fill="#e6edf7">Package repo changes</text><rect x="300" y="258" width="452" height="36" rx="6" fill="#ff9f43"/><text x="762" y="283" font-size="20" font-weight="700" fill="#ffffff">76</text>
+<text x="284" y="360" text-anchor="end" font-size="18" fill="#e6edf7">New marketplace plugins</text><rect x="300" y="338" width="208" height="36" rx="6" fill="#c56cf0"/><text x="518" y="363" font-size="20" font-weight="700" fill="#ffffff">35</text>
+<text x="40" y="418" font-size="14" fill="#8ea3c2">Source: merged GitHub pull requests and Plugin Marketplace listings (listedAt).</text>
+</svg>
