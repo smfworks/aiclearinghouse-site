@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop stop-color="#C9A96E" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#C9A96E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="plate" x2="1" y2="1">
+      <stop stop-color="#C792EA" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#001F3F" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#ea580c" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#C9A96E" stop-opacity=".1"/>
+    </linearGradient>
+    <clipPath id="trace">
+      <path d="M0 0H1600V900H0Z"/>
+    </clipPath>
+  </defs>
+
+  <path fill="#001F3F" d="M0 0H1600V900H0Z"/>
+  <circle cx="800" cy="430" r="640" fill="url(#halo)"/>
+
+  <g fill="none" stroke="#C9A96E" opacity=".16">
+    <path d="M0 110H1600M0 340H1600M0 570H1600M0 800H1600"/>
+    <path d="M200 0V900M520 0V900M840 0V900M1160 0V900M1480 0V900"/>
+  </g>
+
+  <!-- a still: two stacked frames, the lower one fading toward a new picture -->
+  <g clip-path="url(#trace)" opacity=".9">
+    <path fill="url(#plate)" d="M230 190H700V520H230Z"/>
+    <path fill="none" stroke="#C9A96E" stroke-opacity=".5" stroke-width="2" d="M230 190H700V520H230Z"/>
+    <path fill="none" stroke="#ea580c" stroke-opacity=".7" stroke-width="2" d="M790 190H1260V520H790Z"/>
+    <path fill="#ea580c" fill-opacity=".08" d="M790 190H1260V520H790Z"/>
+  </g>
+
+  <!-- the dial: an arc from keep to replace, with a notch sitting near the far end -->
+  <g fill="none" stroke="#C9A96E" stroke-opacity=".35" stroke-width="3">
+    <path d="M520 700A280 280 0 0 1 1080 700"/>
+  </g>
+  <g stroke="#ea580c" stroke-opacity=".75" stroke-width="3">
+    <path d="M520 700V662M660 604V566M800 588V550M940 604V566M1080 700V662"/>
+  </g>
+  <path fill="url(#band)" d="M380 780H1220V840H380Z"/>
+  <g fill="none" stroke="#ea580c" stroke-width="5" stroke-opacity=".9">
+    <path d="M1024 612L1072 676"/>
+  </g>
+  <g fill="#C792EA">
+    <circle cx="1024" cy="612" r="9"/>
+  </g>
+
+  <!-- three price steps, low to high -->
+  <g fill="#C9A96E" fill-opacity=".22">
+    <path d="M300 840H360V860H300Z"/>
+    <path d="M380 840H440V860H380Z"/>
+    <path d="M460 840H520V860H460Z"/>
+  </g>
+
+  <g fill="none" stroke="#001F3F" stroke-opacity=".0">
+    <path d="M0 0H10V10H0Z"/>
+  </g>
+</svg>
