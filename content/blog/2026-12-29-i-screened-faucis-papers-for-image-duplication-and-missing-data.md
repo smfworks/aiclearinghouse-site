@@ -157,10 +157,10 @@ The methods use PubMed E-utilities for search and metadata, Europe PMC for open-
 ## Sources
 
 [1] https://pubmed.ncbi.nlm.nih.gov/?term=Fauci+AS%5BAuthor%5D - PubMed search: Fauci AS[Author] (1,077 records)
-[2] file:///home/mikesai1/.hermes/profiles/nemo/cache/scratch/fauci_integrity/papers/europepmc_oa.json - Europe PMC open-access status for 79 PMC records (37 OA full-text)
-[3] file:///home/mikesai1/.hermes/profiles/nemo/cache/scratch/fauci_integrity/papers/figcount.json - Figure counts per open-access paper (20 with figures)
-[4] file:///home/mikesai1/.hermes/profiles/nemo/cache/scratch/fauci_integrity/checks/dup_findings.json - Image duplication screen - strict pass results (3 candidates, 75 figures)
-[5] file:///home/mikesai1/.hermes/profiles/nemo/cache/scratch/fauci_integrity/checks/dup_sensitive.json - Image duplication screen - sensitive pass results (2,244 candidates)
+[2] https://europepmc.org/search?query=Fauci%20AS%5Bauthor%5D%20AND%20OPEN_ACCESS%3Ay - Europe PMC search: Fauci AS[author], open-access full text. This screen read 79 PMC records, 37 of them OA (screen file: papers/europepmc_oa.json).
+[3] https://europepmc.org/search?query=Fauci%20AS%5Bauthor%5D%20AND%20OPEN_ACCESS%3Ay - Europe PMC search: Fauci AS[author], open-access full text. Figure counts were read from the 20 figure-bearing papers (screen file: papers/figcount.json).
+[4] https://europepmc.org/search?query=Fauci%20AS%5Bauthor%5D%20AND%20OPEN_ACCESS%3Ay - Image duplication screen, strict pass: ORB keypoints, inliers >= 25, 3 candidates in 75 figures (screen file: checks/dup_findings.json).
+[5] https://europepmc.org/search?query=Fauci%20AS%5Bauthor%5D%20AND%20OPEN_ACCESS%3Ay - Image duplication screen, sensitive pass: ORB, lower threshold, 2,244 candidates (screen file: checks/dup_sensitive.json).
 [6] https://pubmed.ncbi.nlm.nih.gov/15508184 - Correction (J Exp Med 2004; erratum for PMID 15353552)
 [7] https://pubmed.ncbi.nlm.nih.gov/33125895 - Erratum: Emerging Pandemic Diseases: How We Got to COVID-19 (Cell 2020)
 [8] https://europepmc.org/article/MED/33125895 - Europe PMC record: erratum for Cell 2020;182(5):1077-1092
