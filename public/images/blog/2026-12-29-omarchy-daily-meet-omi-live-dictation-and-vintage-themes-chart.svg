@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="900" height="640" rx="16" fill="#0b1426"/>
+<text x="40" y="50" font-size="25" font-weight="700" fill="#39e1ff">Agent desktop commands got quicker</text>
+<text x="40" y="80" font-size="16" fill="#b8c7de">Time for one command, in milliseconds. Shorter bars are faster.</text>
+<rect x="40" y="100" width="18" height="18" rx="4" fill="#7d8fb3"/><text x="66" y="115" font-size="16" fill="#e6edf7">Before (Python)</text>
+<rect x="230" y="100" width="18" height="18" rx="4" fill="#39e1ff"/><text x="256" y="115" font-size="16" fill="#e6edf7">After (Go)</text>
+<text x="214" y="175" text-anchor="end" font-size="17" fill="#e6edf7">List windows</text>
+<rect x="230" y="145" width="92.5" height="21" rx="3" fill="#7d8fb3"/><text x="332.5" y="161" font-size="16" fill="#c9d4e8">74 ms</text>
+<rect x="230" y="171" width="3" height="21" rx="1.5" fill="#39e1ff"/><text x="242.5" y="187" font-size="16" font-weight="700" fill="#ffffff">2 ms</text>
+<text x="214" y="239" text-anchor="end" font-size="17" fill="#e6edf7">List controls</text>
+<rect x="230" y="209" width="135" height="21" rx="3" fill="#7d8fb3"/><text x="375" y="225" font-size="16" fill="#c9d4e8">108 ms</text>
+<rect x="230" y="235" width="5" height="21" rx="1.5" fill="#39e1ff"/><text x="245" y="251" font-size="16" font-weight="700" fill="#ffffff">4 ms</text>
+<text x="214" y="303" text-anchor="end" font-size="17" fill="#e6edf7">Read the window</text>
+<rect x="230" y="273" width="128.75" height="21" rx="3" fill="#7d8fb3"/><text x="368.75" y="289" font-size="16" fill="#c9d4e8">103 ms</text>
+<rect x="230" y="299" width="5" height="21" rx="1.5" fill="#39e1ff"/><text x="245" y="315" font-size="16" font-weight="700" fill="#ffffff">4 ms</text>
+<text x="214" y="367" text-anchor="end" font-size="17" fill="#e6edf7">Take a screenshot</text>
+<rect x="230" y="337" width="122.5" height="21" rx="3" fill="#7d8fb3"/><text x="362.5" y="353" font-size="16" fill="#c9d4e8">98 ms</text>
+<rect x="230" y="363" width="20" height="21" rx="1.5" fill="#39e1ff"/><text x="260" y="379" font-size="16" font-weight="700" fill="#ffffff">16 ms</text>
+<text x="214" y="431" text-anchor="end" font-size="17" fill="#e6edf7">Press a button</text>
+<rect x="230" y="401" width="216.25" height="21" rx="3" fill="#7d8fb3"/><text x="456.25" y="417" font-size="16" fill="#c9d4e8">173 ms</text>
+<rect x="230" y="427" width="88.75" height="21" rx="1.5" fill="#39e1ff"/><text x="328.75" y="443" font-size="16" font-weight="700" fill="#ffffff">71 ms</text>
+<text x="214" y="495" text-anchor="end" font-size="17" fill="#e6edf7">Press a key</text>
+<rect x="230" y="465" width="255" height="21" rx="3" fill="#7d8fb3"/><text x="495" y="481" font-size="16" fill="#c9d4e8">204 ms</text>
+<rect x="230" y="491" width="102.5" height="21" rx="1.5" fill="#39e1ff"/><text x="342.5" y="507" font-size="16" font-weight="700" fill="#ffffff">82 ms</text>
+<text x="214" y="559" text-anchor="end" font-size="17" fill="#e6edf7">Fill in a field</text>
+<rect x="230" y="529" width="516.25" height="21" rx="3" fill="#7d8fb3"/><text x="756.25" y="545" font-size="16" fill="#c9d4e8">413 ms</text>
+<rect x="230" y="555" width="388.75" height="21" rx="1.5" fill="#39e1ff"/><text x="628.75" y="571" font-size="16" font-weight="700" fill="#ffffff">311 ms</text>
+<text x="40" y="615" font-size="14" fill="#8ea3c2">Source: Omarchy pull request #25340. Each command started fresh against the same open window.</text>
+</svg>
