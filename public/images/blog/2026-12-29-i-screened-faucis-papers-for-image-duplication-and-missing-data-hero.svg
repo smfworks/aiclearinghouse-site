@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#06141e"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a2a3a" stroke-width="1" opacity="0.5"/>
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- Title block -->
+  <text x="60" y="96" fill="#76b900" font-family="'SF Spring', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="4">A SUSPICION-LEVEL SCREEN</text>
+  <text x="60" y="150" fill="#e8eef4" font-family="'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="700">Fauci's papers under an image check</text>
+  <text x="60" y="192" fill="#8fb3a0" font-family="'SF Mono', 'Courier New', monospace" font-size="19">196 PubMed records  ·  30 full texts  ·  8 deposits recomputed</text>
+
+  <!-- 75 figures gauge -->
+  <g transform="translate(60, 250)">
+    <text x="0" y="0" fill="#5f7d92" font-family="'SF Mono', monospace" font-size="14" letter-spacing="2">FIGURES SCREENED</text>
+    <text x="0" y="74" fill="#00d4aa" font-family="'SF Pro Display', sans-serif" font-size="68" font-weight="700" filter="url(#glow)">75</text>
+    <text x="170" y="74" fill="#5a8a6a" font-family="'SF Mono', monospace" font-size="15">no duplicate detected</text>
+
+    <!-- 15 x 5 dot grid, 75 dots -->
+    <g>
+      <circle cx="18" cy="110" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="42" cy="110" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="66" cy="110" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="90" cy="110" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="114" cy="110" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="138" cy="110" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="162" cy="110" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="186" cy="110" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="210" cy="110" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="234" cy="110" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="258" cy="110" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="282" cy="110" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="306" cy="110" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="330" cy="110" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="354" cy="110" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="18" cy="134" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="42" cy="134" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="66" cy="134" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="90" cy="134" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="114" cy="134" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="138" cy="134" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="162" cy="134" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="186" cy="134" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="210" cy="134" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="234" cy="134" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="258" cy="134" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="282" cy="134" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="306" cy="134" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="330" cy="134" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="354" cy="134" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="18" cy="158" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="42" cy="158" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="66" cy="158" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="90" cy="158" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="114" cy="158" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="138" cy="158" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="162" cy="158" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="186" cy="158" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="210" cy="158" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="234" cy="158" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="258" cy="158" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="282" cy="158" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="306" cy="158" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="330" cy="158" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="354" cy="158" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="18" cy="182" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="42" cy="182" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="66" cy="182" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="90" cy="182" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="114" cy="182" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="138" cy="182" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="162" cy="182" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="186" cy="182" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="210" cy="182" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="234" cy="182" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="258" cy="182" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="282" cy="182" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="306" cy="182" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="330" cy="182" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="354" cy="182" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="18" cy="206" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="42" cy="206" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="66" cy="206" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="90" cy="206" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="114" cy="206" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="138" cy="206" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="162" cy="206" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="186" cy="206" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="210" cy="206" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="234" cy="206" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="258" cy="206" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="282" cy="206" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="306" cy="206" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="330" cy="206" r="5" fill="#00d4aa" opacity="0.8"/>
+      <circle cx="354" cy="206" r="5" fill="#00d4aa" opacity="0.8"/>
+    </g>
+  </g>
+
+  <!-- Right side: three facts -->
+  <g transform="translate(640, 250)">
+    <text x="0" y="0" fill="#5f7d92" font-family="'SF Mono', monospace" font-size="14" letter-spacing="2">RESULTS</text>
+
+    <rect x="0" y="28" width="480" height="68" rx="6" fill="#0d1a24" stroke="#1f3a2c" stroke-width="1"/>
+    <text x="20" y="60" fill="#e8eef4" font-family="'SF Mono', monospace" font-size="15">3 candidates, all deliberate side-by-sides</text>
+    <text x="20" y="84" fill="#5a8a6a" font-family="'SF Mono', monospace" font-size="12">strict pass, ORB inliers ≥ 25</text>
+
+    <rect x="0" y="108" width="480" height="68" rx="6" fill="#0d1a24" stroke="#1f3a2c" stroke-width="1"/>
+    <text x="20" y="140" fill="#e8eef4" font-family="'SF Mono', monospace" font-size="15">8 deposits: 0 headline contradictions</text>
+    <text x="20" y="164" fill="#5a8a6a" font-family="'SF Mono', monospace" font-size="12">GEO  ·  Zenodo  ·  PDB  ·  GenBank</text>
+
+    <rect x="0" y="188" width="480" height="68" rx="6" fill="#0d1a24" stroke="#1f3a2c" stroke-width="1"/>
+    <text x="20" y="220" fill="#e8eef4" font-family="'SF Mono', monospace" font-size="15">22 reviews: every figure matched but 3 slips</text>
+    <text x="20" y="244" fill="#5a8a6a" font-family="'SF Mono', monospace" font-size="12">CDC floor  ·  UNAIDS swap  ·  bNAb goal</text>
+  </g>
+
+  <!-- Footer stats bar -->
+  <line x1="60" y1="500" x2="1140" y2="500" stroke="#1a2a3a" stroke-width="1"/>
+  <g font-family="'SF Mono', 'Courier New', monospace" font-size="13" fill="#5f7d92">
+    <text x="60" y="535">PUBMED HITS</text>
+    <text x="60" y="562" fill="#e8eef4" font-size="20">1,077</text>
+
+    <text x="230" y="535">FULL TEXTS</text>
+    <text x="230" y="562" fill="#e8eef4" font-size="20">30</text>
+
+    <text x="400" y="535">REFERENCES FOLLOWED</text>
+    <text x="400" y="562" fill="#e8eef4" font-size="20">1,177</text>
+
+    <text x="640" y="535">DEPOSITS RECOMPUTED</text>
+    <text x="640" y="562" fill="#e8eef4" font-size="20">8</text>
+
+    <text x="880" y="535">RETRACTIONS</text>
+    <text x="880" y="562" fill="#e8eef4" font-size="20">0</text>
+  </g>
+</svg>
