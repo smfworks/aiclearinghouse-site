@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <radialGradient id="halo" cx=".5" cy=".45" r=".55">
+      <stop stop-color="#C9A96E" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#C9A96E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#C792EA" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#001F3F" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#ea580c" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#C9A96E" stop-opacity=".08"/>
+    </linearGradient>
+    <radialGradient id="core" cx=".5" cy=".5" r=".5">
+      <stop stop-color="#C792EA" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#C792EA" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame">
+      <path d="M0 0H1600V900H0Z"/>
+    </clipPath>
+  </defs>
+
+  <path fill="#001F3F" d="M0 0H1600V900H0Z"/>
+  <circle cx="800" cy="400" r="620" fill="url(#halo)"/>
+
+  <!-- scene grid: a place with depth -->
+  <g fill="none" stroke="#C9A96E" opacity=".14">
+    <path d="M0 120H1600M0 300H1600M0 480H1600M0 660H1600M0 840H1600"/>
+    <path d="M160 0V900M480 0V900M800 0V900M1120 0V900M1440 0V900"/>
+  </g>
+
+  <!-- the world: a loose cloud of soft splats, densest at the centre -->
+  <circle cx="800" cy="410" r="300" fill="url(#core)" opacity=".22"/>
+  <g fill="#C792EA">
+    <circle cx="800" cy="400" r="16" opacity=".8"/>
+    <circle cx="690" cy="330" r="11" opacity=".6"/>
+    <circle cx="930" cy="350" r="10" opacity=".55"/>
+    <circle cx="740" cy="300" r="7" opacity=".5"/>
+    <circle cx="880" cy="300" r="8" opacity=".45"/>
+    <circle cx="640" cy="430" r="9" opacity=".4"/>
+    <circle cx="960" cy="450" r="9" opacity=".38"/>
+    <circle cx="770" cy="470" r="6" opacity=".5"/>
+    <circle cx="850" cy="500" r="6" opacity=".42"/>
+    <circle cx="600" cy="330" r="4" opacity=".3"/>
+    <circle cx="1000" cy="340" r="5" opacity=".3"/>
+    <circle cx="720" cy="540" r="4" opacity=".28"/>
+    <circle cx="890" cy="560" r="5" opacity=".26"/>
+  </g>
+
+  <!-- the camera moves: paths stepping away from the first view -->
+  <g fill="none" stroke="#C9A96E" stroke-opacity=".55" stroke-width="3">
+    <path d="M800 400L560 250"/>
+    <path d="M800 400L1040 260"/>
+    <path d="M800 400L630 560"/>
+    <path d="M800 400L980 570"/>
+  </g>
+  <g fill="#C9A96E" fill-opacity=".7">
+    <circle cx="560" cy="250" r="7"/>
+    <circle cx="1040" cy="260" r="7"/>
+    <circle cx="630" cy="560" r="7"/>
+    <circle cx="980" cy="570" r="7"/>
+  </g>
+
+  <!-- first view: a bright corner of the frame -->
+  <g fill="none" stroke="#ea580c" stroke-opacity=".85" stroke-width="4">
+    <path d="M240 210H470V390H240Z"/>
+  </g>
+  <path fill="#ea580c" fill-opacity=".1" d="M240 210H470V390H240Z"/>
+
+  <!-- the mover: one bright arc from the first view into the scene -->
+  <g fill="none" stroke="url(#band)" stroke-width="6" opacity=".95">
+    <path d="M470 330C600 330 700 360 800 400"/>
+  </g>
+
+  <!-- depth floor -->
+  <path fill="url(#floor)" d="M0 660H1600V900H0Z"/>
+
+  <!-- width bar: a narrow one and a wider one, the wider stretched not finer -->
+  <g>
+    <rect x="380" y="760" width="360" height="22" fill="#C9A96E" fill-opacity=".34"/>
+    <rect x="380" y="800" width="720" height="22" fill="none" stroke="#C9A96E" stroke-opacity=".4" stroke-width="2"/>
+    <rect x="380" y="800" width="720" height="22" fill="#C9A96E" fill-opacity=".12"/>
+  </g>
+
+  <!-- tier marks: three prices, low to high -->
+  <g fill="#ea580c">
+    <rect x="1200" y="760" width="44" height="22" opacity=".9"/>
+    <rect x="1258" y="760" width="44" height="22" opacity=".5"/>
+    <rect x="1316" y="760" width="44" height="22" opacity=".24"/>
+  </g>
+</svg>
