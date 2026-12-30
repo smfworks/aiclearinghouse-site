@@ -1,6 +1,6 @@
 ---
 slug: "2026-12-29-mxfp4-moe-training-and-pytorch-index-select-100x"
- title: "Four-bit experts, sorted gradients: two December 29 AMD software wins"
+title: "Four-bit experts, sorted gradients: two December 29 AMD software wins"
 excerpt: "AMD ROCm blog: MXFP4 expert training in JAX reached 1.54-1.80x on 64 Instinct MI355X GPUs. Meta and AMD redesigned PyTorch index_select backward for up to 119x on MI300X. Software wins on hardware you can already buy."
 date: "2026-12-29T21:00:00-05:00"
 categories: ["AMD", "AI"]
