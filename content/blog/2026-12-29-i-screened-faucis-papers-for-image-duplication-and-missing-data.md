@@ -59,17 +59,17 @@ The rule I followed: where a dataset or structure is deposited, does it agree wi
 
 No cohort dataset is deposited; the paper points to tables and SI figures inside the article itself [9]. Every stated count and percentage reconciles from the denominator given. 95 of 100 patients (95.0%) positive. 85 of 100 (85%) IgG over 0.4 OD. 47 of 100 (47.0%) never heparin-treated. 48 of 100 (48.0%) thrombocytopenic. 30 of 100 (30%) thrombotic. 68 of 73 (93.1%) anti-PF4 positive among the never-UFH. 18 of 28 (64.3%) positive in severe acute respiratory disease [9]. That all holds.
 
-One reporting tension stands out. The paper reports COVID-19 sera induced significantly lower platelet activation than HIT sera, then notes one patient with 82.9% and 90.7% activation who may have had authentic HIT. Excluding that single outlier makes the platelet-activation correlation with anti-PF4 antibodies "not correlated" rather than significant [9]. The paper says so itself [10]. The mechanism claim rests on one patient [10]. Before you can recompute it you need the case-level dataset [unverified].
+One reporting tension stands out. The paper reports COVID-19 sera induced significantly lower platelet activation than HIT sera, then notes one patient with 82.9% and 90.7% activation who may have had authentic HIT (p 5 of 10). Excluding that single outlier makes the platelet-activation correlation with anti-PF4 antibodies "not correlated" rather than significant (p 5 of 10) [9]. The paper says so itself (p 1 of 10) [9]. The mechanism claim rests on one patient (p 5 of 10) [9]. Before you can recompute it you need the case-level dataset [unverified].
 
 ### PMC9282446: early B cell signatures
 
 The deposit is real and matches the study population [10][11]. Zenodo 5730466 holds a 3,181,216-row single-cell CSV and 177 FCS files [11]. Subject and timepoint maps name 21 people, VAC-001 through VAC-721, matching the paper's "21 participants." Ten timepoints are recorded, v1D0 through v2D28 [11].
 
-Applying the paper's plasmablast gate to the deposited intensities yields a coherent plasmablast population. In that gate, 99.4% of cells carry a detectable IgA, IgG or IgM isotype on the deposited scale [10][11]. That is consistent in direction with the paper's "over 95%" [12]. The paper's "over 84% of dose-1 plasmablasts are not spike-reactive" could not be matched without the gating thresholds, which live in SI Appendix Fig. S2 and Table S3, not in the CSV [10]. The recomputation is a sanity check, not an exact reproduction [unverified].
+Applying the paper's plasmablast gate to the deposited intensities yields a coherent plasmablast population. In that gate, 99.4% of cells carry a detectable IgA, IgG or IgM isotype on the deposited scale [10][11]. That is consistent in direction with the paper's "over 95%" (p 2 of 11) [10]. The paper's "over 84% of dose-1 plasmablasts are not spike-reactive" could not be matched without the gating thresholds, which live in SI Appendix Fig. S2 and Table S3, not in the CSV (p 7 of 11) [10]. The recomputation is a sanity check, not an exact reproduction [unverified].
 
 ### PMC7035625: defective HIV-1 proviruses
 
-All 31 GenBank accessions MN887608–MN887638 exist and were re-fetched in full [12][13]. The clone P36-5 (MN887624.1) is annotated as a 7,335-bp provirus with a "nonfunctional envelope glycoprotein due to mutation" and no vpr or vpu gene [14]. The paper calls it a "6.5-kb provirus" carrying a "2.4-kb internal deletion" [15].
+All 31 GenBank accessions MN887608–MN887638 exist and were re-fetched in full [12][13]. The clone P36-5 (MN887624.1) is annotated as a 7,335-bp provirus with a "nonfunctional envelope glycoprotein due to mutation" and no vpr or vpu gene [14]. The paper calls it a "6.5-kb provirus" carrying a "2.4-kb internal deletion" (p 3707) [15].
 
 Comparing against the intact clone FI_1_3 (MN887608.1, 8,858 bp), the envelope shrinks from 2,573 bp to 1,137 bp, a loss of about 1,436 bp [13][14]. Those two numbers are not equal, but the deposited record is a partial PCR product [14]. The discrepancy is a documentation gap to check against the authors' own coordinates, not a finding [unverified].
 
@@ -77,23 +77,23 @@ Comparing against the intact clone FI_1_3 (MN887608.1, 8,858 bp), the envelope s
 
 This is the best-supported deposit of the set [16]. Three PDB structures parse as real coordinates with expected chains: VRC01 FR3-03, N6 FR3-03 and CH31 scFv on BG505 SOSIP.664 [17][18][19]. The SI xlsx datasets list per-virus neutralization values [11].
 
-The paper's "208 HIV-1 Envs" reconciles exactly with the deposit: 210 rows = 208 HIV-1 Envs plus two non-HIV controls [16]. Neutralization-breadth comparisons are at least consistent with the deposited tables.
+The paper's "208 HIV-1 Envs" reconciles exactly with the deposit: 210 rows = 208 HIV-1 Envs plus two non-HIV controls (p 4; the figure caption on p 7) [16]. Neutralization-breadth comparisons are at least consistent with the deposited tables.
 
 ### PMC10629519: VLP mRNA vaccine neutralization breadth
 
-The deposit is a supplementary PDF only; no raw data file [20]. The paper's claim that "arm 2 had more than twice the AUC of arm 1" is arithmetically true on its own numbers: 22,399 vs 10,534, a ratio of 2.13 [20]. But the 95% CIs overlap heavily. Arm 2 is 3,874–40,925, arm 1 is 1,552–19,516, and arm 3 is 2,313–34,890 [20]. The paper itself concedes day-127 and day-222 differences did not reach significance. So "more than twice" is a point estimate, not a separated comparison [20].
+The deposit is a supplementary PDF only; no raw data file [20]. The paper's claim that "arm 2 had more than twice the AUC of arm 1" is arithmetically true on its own numbers: 22,399 vs 10,534, a ratio of 2.13 (p 2 of 8) [20]. But the 95% CIs overlap heavily. Arm 2 is 3,874–40,925, arm 1 is 1,552–19,516, and arm 3 is 2,313–34,890 (p 2 of 8) [20]. The paper itself concedes day-127 and day-222 differences did not reach significance (p 2 of 8). So "more than twice" is a point estimate, not a separated comparison [20].
 
 ### PMC6533011: delayed vaginal SHIV infection
 
-The paper reports a significant delay for the combination arm, log-rank p = 0.016 against a Bonferroni threshold of 0.017 [21]. It also reports that VRC01 plus anti-α4β7 "did not significantly delay acquisition compared to VRC01 alone (log-rank p = 0.601)" [21]. Poisson exact tests were all non-significant: 0.202, 0.335, 0.804 [21].
+The paper reports a significant delay for the combination arm, log-rank p = 0.016 against a Bonferroni threshold of 0.017 (p 5; figure caption p 4) [21]. It also reports that VRC01 plus anti-α4β7 "did not significantly delay acquisition compared to VRC01 alone (log-rank p = 0.601)" (p 5) [21]. Poisson exact tests were all non-significant: 0.202, 0.335, 0.804 (p 5) [21].
 
-The paper's own S2 Fig, an intention-to-treat analysis including two animals excluded for low VRC01 peak, says no comparison was significant after Bonferroni correction [21]. The significance therefore hinges on excluding two animals and on a p-value that clears the corrected threshold by 0.001 [21]. The paper states the exclusion rationale openly, so this is a tension to flag, not a contradiction.
+The paper's own S2 Fig, an intention-to-treat analysis including two animals excluded for low VRC01 peak, says no comparison was significant after Bonferroni correction (p 16) [21]. The significance therefore hinges on excluding two animals and on a p-value that clears the corrected threshold by 0.001 (p 5, p 16) [21]. The paper states the exclusion rationale openly, so this is a tension to flag, not a contradiction.
 
 ### PMC10032498: MAdCAM-1 costimulation and HIV transcription
 
 The deposit is GEO GSE221434: 6 donors × 8 treatment labels × 2 days = 96 samples [22][23]. That matches the paper's "6 healthy donors were subjected to 8 different treatments" [22][23]. The deposited normalized matrix reproduces the direction of the reported changes but not their magnitude against the CD3-antibody-alone baseline [22][23].
 
-ITGAE (CD103) came out 1.34× (MAdCAM+RA) and 1.38× (MAdCAM only) against the paper's "~3-fold." CD69 came out 1.46× and 1.52× against the paper's "~5-fold" [22][23]. Baseline choice matters: against CD3+RA instead, ITGAE is 2.27× [22][23]. The direction agrees and the fold-change depends on the baseline used.
+ITGAE (CD103) came out 1.34× (MAdCAM+RA) and 1.38× (MAdCAM only) against the paper's "~3-fold" (p 3 of 23) [22][23]. CD69 came out 1.46× and 1.52× against the paper's "~5-fold" (p 3 of 23) [22][23]. Baseline choice matters: against CD3+RA instead, ITGAE is 2.27× [22][23]. The direction agrees and the fold-change depends on the baseline used.
 
 ### PMC6160318: MAdCAM costimulation through integrin α4β7
 
@@ -103,7 +103,7 @@ The SI zip includes a supplement PDF (Nawaz et al.). No raw dataset file; data "
 
 Three of the eight papers have machine-readable datasets on disk that reproduce the stated study population and directions of change [23][11][17]. No deposit contradicts a headline conclusion outright.
 
-Four reporting tensions are worth flagging. PMCID 9704720's platelet-activation correlation rests on one patient's exclusion. PMC10629519's AUC confidence intervals overlap. PMC6533011's significance depends on excluding two animals and clearing a corrected threshold by 0.001. PMC10032498's fold-changes depend on the baseline used. PMC7035625's deposited P36-5 length does not match the text [15][14]. None of these is proven manipulation. All are things a careful reader should check against the authors' own coordinates [unverified].
+Four reporting tensions are worth flagging. PMCID 9704720's platelet-activation correlation rests on one patient's exclusion (p 5 of 10). PMC10629519's AUC confidence intervals overlap (p 2 of 8). PMC6533011's significance depends on excluding two animals and clearing a corrected threshold by 0.001 (p 5). PMC10032498's fold-changes depend on the baseline used (p 3 of 23). PMC7035625's deposited P36-5 length does not match the text (p 3707) [15][14]. None of these is proven manipulation. All are things a careful reader should check against the authors' own coordinates [unverified].
 
 ## The other 22 papers, and the data they cite
 
