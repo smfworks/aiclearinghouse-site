@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="624" viewBox="0 0 1200 624">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#06141e"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="624" fill="url(#bg)"/>
+  
+  <!-- Title -->
+  <text x="60" y="100" font-family="'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="42" font-weight="bold" fill="#e8eef4">MiniCPM-V 4.7</text>
+  <text x="60" y="145" font-family="'SF Mono', 'Courier New', monospace" font-size="20" fill="#5a8a6a">Multimodal Deep Dive — 29/29 Tests Passed</text>
+  
+  <!-- Score bars -->
+  <text x="60" y="220" font-family="'SF Mono', 'Courier New', monospace" font-size="16" fill="#e8eef4">Test Results (29 tests, 5 categories)</text>
+  <rect x="60" y="235" width="500" height="24" rx="4" fill="#1a2a3a"/>
+  <rect x="60" y="235" width="500" height="24" rx="4" fill="#76b900" filter="url(#glow)"/>
+  <text x="575" y="253" font-family="'SF Mono', 'Courier New', monospace" font-size="18" font-weight="bold" fill="#76b900">100%</text>
+  
+  <!-- Category breakdown -->
+  <text x="60" y="300" font-family="'SF Mono', 'Courier New', monospace" font-size="14" fill="#5a8a6a">Image 10/10  •  Video 4/4  •  Reasoning 5/5  •  Coding 5/5  •  Writing 5/5</text>
+  
+  <!-- Hardware warning -->
+  <text x="60" y="360" font-family="'SF Mono', 'Courier New', monospace" font-size="16" fill="#ff9500">⚠ AMD Hardware Limitation</text>
+  <text x="60" y="385" font-family="'SF Mono', 'Courier New', monospace" font-size="14" fill="#e8eef4">GMKtec EVO-X2 cannot cap GPU at 2200 MHz</text>
+  <text x="60" y="410" font-family="'SF Mono', 'Courier New', monospace" font-size="14" fill="#e8eef4">Low power: 12.6 tok/s (stable)  |  High power: 55 tok/s (thermal shutdown)</text>
+  
+  <!-- Stats bar -->
+  <rect x="0" y="540" width="1200" height="84" fill="#0d1520"/>
+  <text x="60" y="575" font-family="'SF Mono', 'Courier New', monospace" font-size="14" fill="#5a8a6a">MODEL</text>
+  <text x="60" y="598" font-family="'SF Mono', 'Courier New', monospace" font-size="16" fill="#e8eef4">MiniCPM-V 4.7 35B-A3B</text>
+  <text x="350" y="575" font-family="'SF Mono', 'Courier New', monospace" font-size="14" fill="#5a8a6a">HARDWARE</text>
+  <text x="350" y="598" font-family="'SF Mono', 'Courier New', monospace" font-size="16" fill="#e8eef4">GMKtec EVO-X2 (Strix Halo)</text>
+  <text x="680" y="575" font-family="'SF Mono', 'Courier New', monospace" font-size="14" fill="#5a8a6a">ENDPOINT</text>
+  <text x="680" y="598" font-family="'SF Mono', 'Courier New', monospace" font-size="16" fill="#e8eef4">omarchy-3:8080</text>
+  <text x="900" y="575" font-family="'SF Mono', 'Courier New', monospace" font-size="14" fill="#5a8a6a">DATE</text>
+  <text x="900" y="598" font-family="'SF Mono', 'Courier New', monospace" font-size="16" fill="#e8eef4">2026-12-31</text>
+</svg>
