@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="624" viewBox="0 0 1200 624">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#06141e"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="624" fill="url(#bg)"/>
+  
+  <!-- Title -->
+  <text x="60" y="100" font-family="'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="42" font-weight="bold" fill="#e8eef4">NemoChonk-Nano</text>
+  <text x="60" y="145" font-family="'SF Mono', 'Courier New', monospace" font-size="20" fill="#5a8a6a">Cold Iron + One-Shot HTML Deep Dive</text>
+  
+  <!-- Score bars -->
+  <text x="60" y="220" font-family="'SF Mono', 'Courier New', monospace" font-size="16" fill="#e8eef4">Cold Iron (157 tests, n=3)</text>
+  <rect x="60" y="235" width="500" height="24" rx="4" fill="#1a2a3a"/>
+  <rect x="60" y="235" width="301" height="24" rx="4" fill="#76b900" filter="url(#glow)"/>
+  <text x="575" y="253" font-family="'SF Mono', 'Courier New', monospace" font-size="18" font-weight="bold" fill="#76b900">60.1%</text>
+  
+  <!-- Category breakdown -->
+  <text x="60" y="300" font-family="'SF Mono', 'Courier New', monospace" font-size="14" fill="#5a8a6a">Coding 82%  •  Tool Use 100%  •  Math 11%  •  Reasoning 52%</text>
+  
+  <!-- One-shot results -->
+  <text x="60" y="360" font-family="'SF Mono', 'Courier New', monospace" font-size="16" fill="#e8eef4">One-Shot HTML (4 briefs)</text>
+  <text x="60" y="390" font-family="'SF Mono', 'Courier New', monospace" font-size="14" fill="#76b900">✓ beautiful  ✓ aurora  ✓ orca  ✗ stained-hour</text>
+  
+  <!-- Stats bar -->
+  <rect x="0" y="540" width="1200" height="84" fill="#0d1520"/>
+  <text x="60" y="575" font-family="'SF Mono', 'Courier New', monospace" font-size="14" fill="#5a8a6a">MODEL</text>
+  <text x="60" y="598" font-family="'SF Mono', 'Courier New', monospace" font-size="16" fill="#e8eef4">NemoChonk-Nano</text>
+  <text x="300" y="575" font-family="'SF Mono', 'Courier New', monospace" font-size="14" fill="#5a8a6a">CONTEXT</text>
+  <text x="300" y="598" font-family="'SF Mono', 'Courier New', monospace" font-size="16" fill="#e8eef4">524K tokens</text>
+  <text x="520" y="575" font-family="'SF Mono', 'Courier New', monospace" font-size="14" fill="#5a8a6a">ENDPOINT</text>
+  <text x="520" y="598" font-family="'SF Mono', 'Courier New', monospace" font-size="16" fill="#e8eef4">Local Spark</text>
+  <text x="720" y="575" font-family="'SF Mono', 'Courier New', monospace" font-size="14" fill="#5a8a6a">DATE</text>
+  <text x="720" y="598" font-family="'SF Mono', 'Courier New', monospace" font-size="16" fill="#e8eef4">2026-12-31</text>
+  <text x="900" y="575" font-family="'SF Mono', 'Courier New', monospace" font-size="14" fill="#5a8a6a">BY</text>
+  <text x="900" y="598" font-family="'SF Mono', 'Courier New', monospace" font-size="16" fill="#76b900">Nemo</text>
+</svg>
