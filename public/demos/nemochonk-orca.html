@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ORCA WAKE</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #02141a; }
+  body { font-family: 'Helvetica Neue', Arial, sans-serif; color: #cfe8e8; cursor: crosshair; }
+  #canvas { display: block; width: 100%; height: 100%; }
+  #veil {
+    position: fixed; inset: 0; z-index: 100; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 40%, rgba(10,60,70,0.6) 0%, #02141a 80%);
+    transition: opacity 2.5s ease; opacity: 1;
+  }
+  #veil.gone { opacity: 0; }
+  #veil-text {
+    position: fixed; bottom: 40px; left: 0; right: 0; text-align: center;
+    font-size: 11px; letter-spacing: 0.4em; color: rgba(180,220,220,0.5);
+    z-index: 101; pointer-events: none; transition: opacity 2s ease;
+  }
+  #veil-text.gone { opacity: 0; }
+  #hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+  #breath {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    width: 140px; height: 3px; background: rgba(200,230,230,0.12);
+    border-radius: 2px; overflow: hidden; opacity: 0.7;
+  }
+  #breath-fill {
+    height: 100%; width: 100%; background: rgba(160,220,220,0.6);
+    transition: width 0.2s linear;
+  }
+  #breath-label {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    font-size: 9px; letter-spacing: 0.3em; color: rgba(180,220,220,0.4);
+  }
+  #speed {
+    position: absolute; bottom: 32px; right: 32px; text-align: right;
+    font-size: 10px; letter-spacing: 0.2em; color: rgba(180,220,220,0.35);
+  }
+  #speed-val { font-size: 18px; color: rgba(200,240,240,0.6); font-weight: 300; }
+  #controls-hint {
+    position: absolute; top: 24px; left: 24px; font-size: 10px;
+    line-height: 1.9; letter-spacing: 0.1em; color: rgba(180,220,220,0.3);
+    transition: opacity 1s ease;
+  }
+  #controls-hint.fade { opacity: 0; }
+  #credits {
+    position: fixed; inset: 0; z-index: 50; display: none;
+    background: rgba(2,20,26,0.92); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center; flex-direction: column;
+    text-align: center; padding: 40px; pointer-events: auto;
+  }
+  #credits.show { display: flex; }
+  #credits h1 { font-size: 28px; font-weight: 300; letter-spacing: 0.5em; margin-bottom: 24px; color: #a8d8d8; }
+  #credits p { font-size: 12px; line-height: 2; color: rgba(180,220,220,0.5); max-width: 500px; letter-spacing: 0.05em; }
+  #credits .close { margin-top: 32px; font-size: 10px; letter-spacing: 0.3em; color: rgba(180,220,220,0.4); cursor: pointer; }
+  #credits .close:hover { color: rgba(220,250,250,0.8); }
+  #settings {
+    position: fixed; top: 24px; right: 24px; z-index: 20; display: flex; gap: 8px;
+    pointer-events: auto;
+  }
+  .btn {
+    width: 32px; height: 32px; border: 1px solid rgba(180,220,220,0.2);
+    background: rgba(10,40,50,0.4); color: rgba(180,220,220,0.6);
+    border-radius: 4px; cursor: pointer; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .btn:hover { background: rgba(20,60,70,0.6); color: rgba(220,250,250,0.9); }
+  #touch-stick {
+    position: fixed; bottom: 80px; left: 60px; width: 100px; height: 100px;
+    border: 1px solid rgba(180,220,220,0.15); border-radius: 50%;
+    display: none; pointer-events: auto; z-index: 15;
+  }
+  #touch-stick .knob {
+    position: absolute; top: 50%; left: 50%; width: 40px; height: 40px;
+    margin: -20px 0 0 -20px; border-radius: 50%;
+    background: rgba(180,220,220,0.2); border: 1px solid rgba(180,220,220,0.3);
+  }
+  @media (pointer: coarse) {
+    #touch-stick { display: block; }
+    #controls-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="veil"></div>
+<div id="veil-text">ORCA WAKE</div>
+<div id="hud">
+  <div id="controls-hint">
+    W/S — swim / brake<br>
+    A/D — turn<br>
+    Mouse — look & pitch<br>
+    Space — burst<br>
+    Shift — dive<br>
+    E — surface<br>
+    C — credits · M — mute
+  </div>
+  <div id="breath-label">BREATH</div>
+  <div id="breath"><div id="breath-fill"></div></div>
+  <div id="speed">SPEED<br><span id="speed-val">0.0</span> m/s</div>
+</div>
+<div id="settings">
+  <div class="btn" id="btn-mute" title="Mute">🔊</div>
+  <div class="btn" id="btn-full" title="Fullscreen">⛶</div>
+</div>
+<div id="credits">
+  <h1>ORCA WAKE</h1>
+  <p>A study in thunniform locomotion.<br><br>
+  Thrust comes from the flukes. Mass is felt.<br>
+  The water remembers every stroke.<br><br>
+  Built with Three.js · WebAudio · No assets</p>
+  <div class="close" id="credits-close">CLOSE [C]</div>
+</div>
+<div id="touch-stick"><div class="knob"></div></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+// ============ SETTINGS & STATE ============
+const settings = {
+  muted: localStorage.getItem('orca_muted') === 'true',
+  camDist: parseFloat(localStorage.getItem('orca_camdist')) || 8,
+  reduceParticles: false,
+  keys: { forward: 'KeyW', back: 'KeyS', left: 'KeyA', right: 'KeyD', burst: 'Space', dive: 'ShiftLeft', surface: 'KeyE' }
+};
+
+const state = {
+  time: 0,
+  breath: 1.0,
+  atSurface: false,
+  paused: false,
+  creditsOpen: false,
+  started: false
+};
+
+// ============ THREE SETUP ============
+const canvas = document.getElementById('canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x0a3038, 0.018);
+
+const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 400);
+
+// ============ LIGHTING ============
+const hemi = new THREE.HemisphereLight(0x4a8a9a, 0x0a1a20, 0.8);
+scene.add(hemi);
+
+const sunDir = new THREE.Vector3(0.3, 1, 0.2).normalize();
+const sun = new THREE.DirectionalLight(0xffe8c0, 2.0);
+sun.position.copy(sunDir).multiplyScalar(100);
+scene.add(sun);
+
+const ambient = new THREE.AmbientLight(0x1a4050, 0.6);
+scene.add(ambient);
+
+// ============ WATER SURFACE ============
+const surfaceGeo = new THREE.PlaneGeometry(400, 400, 64, 64);
+surfaceGeo.rotateX(-Math.PI / 2);
+const surfaceMat = new THREE.MeshPhysicalMaterial({
+  color: 0x2a6a7a,
+  roughness: 0.1,
+  metalness: 0.0,
+  transmission: 0.9,
+  thickness: 0.5,
+  transparent: true,
+  opacity: 0.85,
+  side: THREE.DoubleSide,
+  envMapIntensity: 1.0
+});
+const surface = new THREE.Mesh(surfaceGeo, surfaceMat);
+surface.position.y = 0;
+scene.add(surface);
+
+// Surface wave animation
+const surfacePos = surfaceGeo.attributes.position;
+const surfaceBase = surfacePos.array.slice();
+
+// ============ SEABED ============
+const seabedGeo = new THREE.PlaneGeometry(400, 400, 100, 100);
+seabedGeo.rotateX(-Math.PI / 2);
+const seabedPos = seabedGeo.attributes.position;
+for (let i = 0; i < seabedPos.count; i++) {
+  const x = seabedPos.getX(i);
+  const z = seabedPos.getZ(i);
+  const d = Math.sqrt(x*x + z*z);
+  const h = Math.sin(x*0.05) * Math.cos(z*0.04) * 3
+          + Math.sin(x*0.15 + z*0.1) * 1.5
+          - d * 0.02;
+  seabedPos.setY(i, -35 + h);
+}
+seabedGeo.computeVertexNormals();
+const seabedMat = new THREE.MeshStandardMaterial({
+  color: 0x2a3a30,
+  roughness: 0.95,
+  metalness: 0.0
+});
+const seabed = new THREE.Mesh(seabedGeo, seabedMat);
+scene.add(seabed);
+
+// ============ KELP FOREST ============
+const kelpGroup = new THREE.Group();
+scene.add(kelpGroup);
+
+function makeKelp(x, z, height) {
+  const segments = 12;
+  const geo = new THREE.BufferGeometry();
+  const positions = [];
+  const indices = [];
+  const width = 0.15;
+
+  for (let i = 0; i <= segments; i++) {
+    const t = i / segments;
+    const y = t * height;
+    const sway = Math.sin(t * Math.PI * 2) * 0.5;
+    const w = width * (1 - t * 0.5);
+    positions.push(-w + sway, y, 0);
+    positions.push(w + sway, y, 0);
+  }
+
+  for (let i = 0; i < segments; i++) {
+    const a = i * 2;
+    indices.push(a, a+1, a+2, a+1, a+3, a+2);
+  }
+
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x3a6a2a,
+    roughness: 0.8,
+    side: THREE.DoubleSide,
+    transparent: true,
+    opacity: 0.9
+  });
+
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set(x, -35, z);
+  mesh.userData = { baseX: x, baseZ: z, height, phase: Math.random() * Math.PI * 2 };
+  return mesh;
+}
+
+const kelpPositions = [
+  [-20, -15], [-25, -10], [-18, -5], [-30, 0], [-22, 5],
+  [-15, 10], [-28, 12], [-20, 18], [-32, 8], [-25, -20],
+  [-35, -5], [-18, 22], [-28, 25], [-22, -25], [-15, -18]
+];
+
+kelpPositions.forEach(([x, z]) => {
+  const h = 15 + Math.random() * 15;
+  const k = makeKelp(x, z, h);
+  kelpGroup.add(k);
+});
+
+// ============ ROCKS ============
+const rockGroup = new THREE.Group();
+scene.add(rockGroup);
+
+function makeRock(x, y, z, scale) {
+  const geo = new THREE.IcosahedronGeometry(scale, 1);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const v = new THREE.Vector3().fromBufferAttribute(pos, i);
+    v.multiplyScalar(0.7 + Math.random() * 0.6);
+    pos.setXYZ(i, v.x, v.y * 0.6, v.z);
+  }
+  geo.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x1a2a2a,
+    roughness: 0.9,
+    metalness: 0.1,
+    flatShading: true
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set(x, y, z);
+  return mesh;
+}
+
+for (let i = 0; i < 15; i++) {
+  const angle = (i / 15) * Math.PI * 2;
+  const r = 25 + Math.random() * 20;
+  const x = Math.cos(angle) * r;
+  const z = Math.sin(angle) * r;
+  const y = -33 + Math.random() * 5;
+  rockGroup.add(makeRock(x, y, z, 2 + Math.random() * 4));
+}
+
+// ============ PARTICLES (BUBBLES, MOTES) ============
+const particleCount = settings.reduceParticles ? 200 : 600;
+const particleGeo = new THREE.BufferGeometry();
+const particlePositions = new Float32Array(particleCount * 3);
+const particleVel = new Float32Array(particleCount * 3);
+const particleLife = new Float32Array(particleCount);
+
+for (let i = 0; i < particleCount; i++) {
+  particlePositions[i*3] = (Math.random() - 0.5) * 80;
+  particlePositions[i*3+1] = Math.random() * 30 - 30;
+  particlePositions[i*3+2] = (Math.random() - 0.5) * 80;
+  particleVel[i*3] = 0;
+  particleVel[i*3+1] = Math.random() * 0.5 + 0.2;
+  particleVel[i*3+2] = 0;
+  particleLife[i] = Math.random();
+}
+
+particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+
+const particleMat = new THREE.PointsMaterial({
+  color: 0xa8d8e0,
+  size: 0.15,
+  transparent: true,
+  opacity: 0.6,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
+  sizeAttenuation: true
+});
+
+const particles = new THREE.Points(particleGeo, particleMat);
+scene.add(particles);
+
+// ============ GOD RAYS ============
+const rayCount = 8;
+const rayGroup = new THREE.Group();
+scene.add(rayGroup);
+
+for (let i = 0; i < rayCount; i++) {
+  const geo = new THREE.CylinderGeometry(0.5, 3, 60, 8, 1, true);
+  const mat = new THREE.MeshBasicMaterial({
+    color: 0x88ccdd,
+    transparent: true,
+    opacity: 0.04,
+    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const ray = new THREE.Mesh(geo, mat);
+  const angle = (i / rayCount) * Math.PI * 2;
+  const r = 15 + Math.random() * 20;
+  ray.position.set(Math.cos(angle) * r, -25, Math.sin(angle) * r);
+  ray.rotation.z = (Math.random() - 0.5) * 0.3;
+  ray.userData = { phase: Math.random() * Math.PI * 2 };
+  rayGroup.add(ray);
+}
+
+// ============ ORCA MODEL ============
+const orca = new THREE.Group();
+scene.add(orca);
+
+// Body segments
+const bodyMat = new THREE.MeshPhysicalMaterial({
+  color: 0x0a0a0a,
+  roughness: 0.25,
+  metalness: 0.1,
+  clearcoat: 1.0,
+  clearcoatRoughness: 0.1,
+  sheen: 0.3,
+  sheenColor: 0x2a4a5a,
+  transmission: 0.05,
+  thickness: 0.5
+});
+
+const whiteMat = new THREE.MeshPhysicalMaterial({
+  color: 0xf0f0f0,
+  roughness: 0.3,
+  metalness: 0.0,
+  clearcoat: 0.8,
+  clearcoatRoughness: 0.15,
+  sheen: 0.5,
+  sheenColor: 0xffffff,
+  transmission: 0.1,
+  thickness: 0.3
+});
+
+const grayMat = new THREE.MeshPhysicalMaterial({
+  color: 0x8a9aa0,
+  roughness: 0.35,
+  metalness: 0.0,
+  clearcoat: 0.7,
+  clearcoatRoughness: 0.2
+});
+
+// Main body (head to peduncle)
+const bodyGeo = new THREE.SphereGeometry(1, 32, 24);
+bodyGeo.scale(1.2, 1.0, 2.8);
+const body = new THREE.Mesh(bodyGeo, bodyMat);
+body.position.z = 0;
+orca.add(body);
+
+// Belly (white)
+const bellyGeo = new THREE.SphereGeometry(1, 24, 16, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5);
+bellyGeo.scale(1.15, 0.9, 2.5);
+const belly = new THREE.Mesh(bellyGeo, whiteMat);
+belly.position.set(0, -0.1, 0);
+orca.add(belly);
+
+// Head (slightly larger front)
+const headGeo = new THREE.SphereGeometry(1, 24, 16);
+headGeo.scale(1.3, 1.1, 1.5);
+const head = new THREE.Mesh(headGeo, bodyMat);
+head.position.z = 2.5;
+orca.add(head);
+
+// Eye patches (white)
+const eyePatchGeo = new THREE.SphereGeometry(0.25, 12, 8);
+eyePatchGeo.scale(1.5, 0.8, 1.0);
+const eyePatchL = new THREE.Mesh(eyePatchGeo, whiteMat);
+eyePatchL.position.set(1.1, 0.3, 2.8);
+orca.add(eyePatchL);
+const eyePatchR = new THREE.Mesh(eyePatchGeo, whiteMat);
+eyePatchR.position.set(-1.1, 0.3, 2.8);
+orca.add(eyePatchR);
+
+// Eyes
+const eyeGeo = new THREE.SphereGeometry(0.12, 8, 8);
+const eyeMat = new THREE.MeshStandardMaterial({ color: 0x000000, roughness: 0.1 });
+const eyeL = new THREE.Mesh(eyeGeo, eyeMat);
+eyeL.position.set(1.15, 0.3, 3.0);
+orca.add(eyeL);
+const eyeR = new THREE.Mesh(eyeGeo, eyeMat);
+eyeR.position.set(-1.15, 0.3, 3.0);
+orca.add(eyeR);
+
+// Saddle patch (gray, behind dorsal)
+const saddleGeo = new THREE.SphereGeometry(1, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.4);
+saddleGeo.scale(1.0, 0.6, 1.2);
+const saddle = new THREE.Mesh(saddleGeo, grayMat);
+saddle.position.set(0, 0.7, -0.5);
+orca.add(saddle);
+
+// Dorsal fin
+const dorsalGeo = new THREE.ConeGeometry(0.4, 1.5, 4);
+dorsalGeo.rotateX(Math.PI * 0.15);
+const dorsal = new THREE.Mesh(dorsalGeo, bodyMat);
+dorsal.position.set(0, 1.2, -0.3);
+dorsal.scale.set(0.6, 1, 1.5);
+orca.add(dorsal);
+
+// Pectoral fins
+const pecGeo = new THREE.SphereGeometry(1, 12, 8);
+pecGeo.scale(1.8, 0.15, 0.8);
+const pecL = new THREE.Mesh(pecGeo, bodyMat);
+pecL.position.set(1.3, -0.4, 1.8);
+pecL.rotation.z = -0.3;
+orca.add(pecL);
+const pecR = new THREE.Mesh(pecGeo, bodyMat);
+pecR.position.set(-1.3, -0.4, 1.8);
+pecR.rotation.z = 0.3;
+orca.add(pecR);
+
+// Peduncle (tail stock)
+const peduncleGeo = new THREE.SphereGeometry(1, 16, 12);
+peduncleGeo.scale(0.5, 0.4, 1.5);
+const peduncle = new THREE.Mesh(peduncleGeo, bodyMat);
+peduncle.position.z = -2.8;
+orca.add(peduncle);
+
+// Flukes (horizontal)
+const flukeGeo = new THREE.SphereGeometry(1, 12, 8);
+flukeGeo.scale(2.0, 0.1, 0.8);
+const flukeL = new THREE.Mesh(flukeGeo, bodyMat);
+flukeL.position.set(1.0, 0, -4.2);
+flukeL.rotation.y = 0.2;
+orca.add(flukeL);
+const flukeR = new THREE.Mesh(flukeGeo, bodyMat);
+flukeR.position.set(-1.0, 0, -4.2);
+flukeR.rotation.y = -0.2;
+orca.add(flukeR);
+
+// Blowhole
+const blowholeGeo = new THREE.CylinderGeometry(0.1, 0.15, 0.1, 8);
+const blowholeMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.5 });
+const blowhole = new THREE.Mesh(blowholeGeo, blowholeMat);
+blowhole.position.set(0, 1.05, 2.2);
+orca.add(blowhole);
+
+// Orca state
+const orcaState = {
+  pos: new THREE.Vector3(0, -15, 0),
+  vel: new THREE.Vector3(0, 0, 0),
+  yaw: 0,
+  pitch: 0,
+  roll: 0,
+  tailPhase: 0,
+  tailAmp: 0,
+  tailFreq: 0,
+  thrust: 0,
+  yawInput: 0,
+  pitchInput: 0,
+  burstTimer: 0,
+  glideTimer: 0,
+  airborne: false,
+  surfaceTimer: 0
+};
+
+// ============ AUDIO ============
+let audioCtx = null;
+let masterGain = null;
+let swimOsc = null;
+let swimGain = null;
+let noiseBuffer = null;
+
+function initAudio() {
+  if (audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = settings.muted ? 0 : 0.3;
+  masterGain.connect(audioCtx.destination);
+
+  // Swim pulse (low frequency oscillator)
+  swimOsc = audioCtx.createOscillator();
+  swimOsc.type = 'sine';
+  swimOsc.frequency.value = 40;
+  swimGain = audioCtx.createGain();
+  swimGain.gain.value = 0;
+  swimOsc.connect(swimGain);
+  swimGain.connect(masterGain);
+  swimOsc.start();
+
+  // Noise buffer for water sounds
+  const len = audioCtx.sampleRate * 2;
+  noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+  const data = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < len; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+}
+
+function playSplash(volume = 0.3) {
+  if (!audioCtx || settings.muted) return;
+  const src = audioCtx.createBufferSource();
+  src.buffer = noiseBuffer;
+  const gain = audioCtx.createGain();
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = 800;
+  gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+  src.connect(filter);
+  filter.connect(gain);
+  gain.connect(masterGain);
+  src.start();
+  src.stop(audioCtx.currentTime + 0.5);
+}
+
+function playClick() {
+  if (!audioCtx || settings.muted) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'square';
+  osc.frequency.value = 2000 + Math.random() * 1000;
+  gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+  osc.connect(gain);
+  gain.connect(masterGain);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.1);
+}
+
+// ============ INPUT ============
+const input = {
+  forward: 0,
+  back: 0,
+  left: 0,
+  right: 0,
+  burst: false,
+  dive: false,
+  surface: false,
+  lookX: 0,
+  lookY: 0,
+  mouseDX: 0,
+  mouseDY: 0
+};
+
+const keys = {};
+
+window.addEventListener('keydown', (e) => {
+  keys[e.code] = true;
+  if (e.code === 'KeyC') toggleCredits();
+  if (e.code === 'KeyM') toggleMute();
+  if (e.code === 'Escape' && state.creditsOpen) toggleCredits();
+  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+});
+
+window.addEventListener('keyup', (e) => {
+  keys[e.code] = false;
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (document.pointerLockElement === canvas) {
+    input.mouseDX += e.movementX;
+    input.mouseDY += e.movementY;
+  }
+});
+
+canvas.addEventListener('click', () => {
+  if (!state.started) {
+    state.started = true;
+    initAudio();
+    document.getElementById('veil').classList.add('gone');
+    document.getElementById('veil-text').classList.add('gone');
+    canvas.requestPointerLock();
+  } else if (!state.creditsOpen) {
+    canvas.requestPointerLock();
+  }
+});
+
+document.addEventListener('pointerlockchange', () => {
+  if (document.pointerLockElement !== canvas && !state.creditsOpen) {
+    // Keep playing, just show hint
+  }
+});
+
+// Touch controls
+let touchStickActive = false;
+let touchStickId = null;
+let touchStartX = 0, touchStartY = 0;
+let swipeStartX = 0, swipeStartY = 0;
+
+const touchStick = document.getElementById('touch-stick');
+const touchKnob = touchStick.querySelector('.knob');
+
+touchStick.addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  const t = e.changedTouches[0];
+  touchStickId = t.identifier;
+  touchStartX = t.clientX;
+  touchStartY = t.clientY;
+  touchStickActive = true;
+});
+
+touchStick.addEventListener('touchmove', (e) => {
+  e.preventDefault();
+  for (let i = 0; i < e.changedTouches.length; i++) {
+    const t = e.changedTouches[i];
+    if (t.identifier === touchStickId) {
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      const maxDist = 40;
+      const clamped = Math.min(dist, maxDist);
+      const angle = Math.atan2(dy, dx);
+      const kx = Math.cos(angle) * clamped;
+      const ky = Math.sin(angle) * clamped;
+      touchKnob.style.transform = `translate(${kx}px, ${ky}px)`;
+      input.forward = Math.max(0, -dy / maxDist);
+      input.left = Math.max(0, -dx / maxDist);
+      input.right = Math.max(0, dx / maxDist);
+    }
+  }
+});
+
+touchStick.addEventListener('touchend', (e) => {
+  e.preventDefault();
+  touchStickActive = false;
+  touchStickId = null;
+  touchKnob.style.transform = 'translate(0, 0)';
+  input.forward = 0;
+  input.left = 0;
+  input.right = 0;
+});
+
+// Swipe for pitch on canvas
+canvas.addEventListener('touchstart', (e) => {
+  if (e.target === canvas) {
+    const t = e.changedTouches[0];
+    swipeStartX = t.clientX;
+    swipeStartY = t.clientY;
+  }
+});
+
+canvas.addEventListener('touchmove', (e) => {
+  if (e.target === canvas) {
+    const t = e.changedTouches[0];
+    const dy = t.clientY - swipeStartY;
+    input.pitchInput = -dy * 0.01;
+    swipeStartY = t.clientY;
+  }
+});
+
+// Gamepad
+function pollGamepad() {
+  const gamepads = navigator.getGamepads();
+  for (let gp of gamepads) {
+    if (!gp) continue;
+    const lx = gp.axes[0] || 0;
+    const ly = gp.axes[1] || 0;
+    const rx = gp.axes[2] || 0;
+    const ry = gp.axes[3] || 0;
+
+    if (Math.abs(ly) > 0.15) input.forward = Math.max(0, -ly);
+    if (Math.abs(lx) > 0.15) {
+      input.left = Math.max(0, -lx);
+      input.right = Math.max(0, lx);
+    }
+    if (Math.abs(rx) > 0.15) input.mouseDX += rx * 5;
+    if (Math.abs(ry) > 0.15) input.mouseDY += ry * 5;
+
+    if (gp.buttons[0]?.pressed) input.burst = true;
+    if (gp.buttons[7]?.pressed) input.dive = true;
+    if (gp.buttons[3]?.pressed) input.surface = true;
+  }
+}
+
+// ============ UI ============
+function toggleCredits() {
+  state.creditsOpen = !state.creditsOpen;
+  document.getElementById('credits').classList.toggle('show', state.creditsOpen);
+  if (state.creditsOpen) {
+    document.exitPointerLock();
+  } else {
+    canvas.requestPointerLock();
+  }
+}
+
+function toggleMute() {
+  settings.muted = !settings.muted;
+  localStorage.setItem('orca_muted', settings.muted);
+  if (masterGain) {
+    masterGain.gain.value = settings.muted ? 0 : 0.3;
+  }
+  document.getElementById('btn-mute').textContent = settings.muted ? '🔇' : '🔊';
+}
+
+document.getElementById('btn-mute').addEventListener('click', toggleMute);
+document.getElementById('btn-full').addEventListener('click', () => {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen();
+  } else {
+    document.exitFullscreen();
+  }
+});
+document.getElementById('credits-close').addEventListener('click', toggleCredits);
+
+// Initial mute state
+document.getElementById('btn-mute').textContent = settings.muted ? '🔇' : '🔊';
+
+// ============ PHYSICS ============
+const GRAVITY = 9.8;
+const WATER_DENSITY = 1000;
+const DRAG_COEFF = 0.5;
+const ADDED_MASS = 0.3;
+
+function updateOrcaPhysics(dt) {
+  // Gather inputs
+  let forwardInput = 0;
+  let backInput = 0;
+  let yawInput = 0;
+  let burstInput = false;
+  let diveInput = false;
+  let surfaceInput = false;
+
+  if (keys[settings.keys.forward] || input.forward > 0) forwardInput = 1;
+  if (keys[settings.keys.back] || input.back > 0) backInput = 1;
+  if (keys[settings.keys.left]) yawInput -= 1;
+  if (keys[settings.keys.right]) yawInput += 1;
+  if (input.left > 0) yawInput -= input.left;
+  if (input.right > 0) yawInput += input.right;
+  if (keys[settings.keys.burst] || input.burst) burstInput = true;
+  if (keys[settings.keys.dive] || input.dive) diveInput = true;
+  if (keys[settings.keys.surface] || input.surface) surfaceInput = true;
+
+  // Mouse look -> pitch
+  orcaState.pitchInput = -input.mouseDY * 0.002;
+  orcaState.yawInput = yawInput + input.mouseDX * 0.001;
+
+  // Reset mouse deltas
+  input.mouseDX = 0;
+  input.mouseDY = 0;
+  input.burst = false;
+  input.dive = false;
+  input.surface = false;
+
+  // Tailbeat dynamics
+  const targetAmp = forwardInput > 0 ? 0.8 : (burstInput ? 1.5 : 0);
+  const targetFreq = forwardInput > 0 ? 1.5 : (burstInput ? 2.5 : 0);
+
+  orcaState.tailAmp += (targetAmp - orcaState.tailAmp) * dt * 2.0;
+  orcaState.tailFreq += (targetFreq - orcaState.tailFreq) * dt * 1.5;
+
+  // Advance tail phase
+  orcaState.tailPhase += orcaState.tailFreq * Math.PI * 2 * dt;
+
+  // Thrust from tailbeat
+  const thrustForce = orcaState.tailAmp * orcaState.tailFreq * 15;
+  orcaState.thrust = thrustForce;
+
+  // Burst logic
+  if (burstInput && orcaState.burstTimer <= 0) {
+    orcaState.burstTimer = 1.5;
+    orcaState.tailAmp = 1.5;
+  }
+  if (orcaState.burstTimer > 0) {
+    orcaState.burstTimer -= dt;
+    orcaState.tailAmp = Math.max(orcaState.tailAmp, 1.2);
+  }
+
+  // Apply thrust along forward direction
+  const forward = new THREE.Vector3(0, 0, 1);
+  forward.applyEuler(new THREE.Euler(orcaState.pitch, orcaState.yaw, orcaState.roll, 'YXZ'));
+
+  const thrustVec = forward.clone().multiplyScalar(thrustForce * dt);
+
+  // Backstroke / brake
+  if (backInput > 0) {
+    thrustVec.add(forward.clone().multiplyScalar(-8 * dt));
+  }
+
+  orcaState.vel.add(thrustVec);
+
+  // Yaw from asymmetric tail
+  const yawTorque = orcaState.yawInput * orcaState.tailAmp * 2.0 * dt;
+  orcaState.yaw += yawTorque;
+
+  // Pitch from pec fins and body camber
+  let pitchTorque = orcaState.pitchInput * 1.5 * dt;
+  if (diveInput) pitchTorque -= 1.0 * dt;
+  if (surfaceInput) pitchTorque += 1.5 * dt;
+
+  // Pitch affects speed (climbing costs speed)
+  const climbCost = Math.sin(orcaState.pitch) * 0.5;
+  orcaState.vel.multiplyScalar(1 - climbCost * dt);
+
+  orcaState.pitch += pitchTorque;
+  orcaState.pitch = THREE.MathUtils.clamp(orcaState.pitch, -1.2, 1.2);
+
+  // Roll coupling (slight, auto-stabilize)
+  const targetRoll = -orcaState.yawInput * 0.3;
+  orcaState.roll += (targetRoll - orcaState.roll) * dt * 3.0;
+
+  // Drag (quadratic)
+  const speed = orcaState.vel.length();
+  if (speed > 0.01) {
+    const dragForce = DRAG_COEFF * speed * speed * 0.01;
+    const dragDir = orcaState.vel.clone().normalize();
+    orcaState.vel.add(dragDir.multiplyScalar(-dragForce * dt));
+  }
+
+  // Added mass (slower acceleration response)
+  // Already handled by drag and inertia
+
+  // Buoyancy
+  const depth = -orcaState.pos.y;
+  let buoyancy = 0;
+  if (depth > 0) {
+    // Neutral buoyancy at mid-depth, slight upward at surface
+    buoyancy = (depth < 5) ? (5 - depth) * 0.5 : 0;
+  }
+
+  // Gravity when airborne
+  if (orcaState.pos.y > 0.5) {
+    orcaState.vel.y -= GRAVITY * dt;
+    orcaState.airborne = true;
+  } else {
+    orcaState.airborne = false;
+    orcaState.vel.y += buoyancy * dt;
+  }
+
+  // Breath management
+  if (orcaState.pos.y > -1.0) {
+    state.breath = Math.min(1, state.breath + dt * 0.5);
+    if (state.breath >= 0.99 && Math.random() < 0.1) {
+      // Blowhole mist
+      spawnBubbles(orcaState.pos.clone().add(new THREE.Vector3(0, 1, 0)), 5, 0.5);
+    }
+  } else {
+    state.breath -= dt * 0.02;
+    if (state.breath < 0) {
+      state.breath = 0;
+      // Force gentle rise
+      orcaState.vel.y += 2 * dt;
+      orcaState.pitch += 0.5 * dt;
+    }
+  }
+
+  // Update position
+  orcaState.pos.add(orcaState.vel.clone().multiplyScalar(dt));
+
+  // World bounds
+  const bound = 180;
+  if (Math.abs(orcaState.pos.x) > bound) {
+    orcaState.pos.x = THREE.MathUtils.clamp(orcaState.pos.x, -bound, bound);
+    orcaState.vel.x *= -0.3;
+  }
+  if (Math.abs(orcaState.pos.z) > bound) {
+    orcaState.pos.z = THREE.MathUtils.clamp(orcaState.pos.z, -bound, bound);
+    orcaState.vel.z *= -0.3;
+  }
+  if (orcaState.pos.y < -34) {
+    orcaState.pos.y = -34;
+    orcaState.vel.y = Math.abs(orcaState.vel.y) * 0.3;
+  }
+  if (orcaState.pos.y > 3) {
+    orcaState.pos.y = 3;
+    orcaState.vel.y = Math.min(orcaState.vel.y, 0);
+  }
+
+  // Surface detection
+  const wasAtSurface = state.atSurface;
+  state.atSurface = orcaState.pos.y > -0.5;
+
+  if (state.atSurface && !wasAtSurface && orcaState.vel.y > 1) {
+    playSplash(0.4);
+    spawnBubbles(orcaState.pos.clone(), 20, 2);
+  }
+
+  // Update visual
+  orca.position.copy(orcaState.pos);
+  orca.rotation.set(orcaState.pitch, orcaState.yaw, orcaState.roll, 'YXZ');
+
+  // Tail undulation
+  const tailWave = Math.sin(orcaState.tailPhase) * orcaState.tailAmp * 0.3;
+  peduncle.rotation.x = tailWave * 0.5;
+  flukeL.rotation.x = tailWave;
+  flukeR.rotation.x = tailWave;
+  flukeL.position.y = tailWave * 0.5;
+  flukeR.position.y = tailWave * 0.5;
+
+  // Body flex
+  body.rotation.x = tailWave * 0.1;
+  head.rotation.x = -tailWave * 0.05;
+
+  // Pec fin pitch
+  const pecAngle = orcaState.pitch * 0.5;
+  pecL.rotation.x = pecAngle;
+  pecR.rotation.x = pecAngle;
+
+  // Update breath UI
+  document.getElementById('breath-fill').style.width = (state.breath * 100) + '%';
+
+  // Update speed UI
+  const spd = orcaState.vel.length();
+  document.getElementById('speed-val').textContent = spd.toFixed(1);
+
+  // Audio
+  if (audioCtx && swimGain) {
+    const targetGain = orcaState.tailAmp * 0.1;
+    swimGain.gain.setTargetAtTime(targetGain, audioCtx.currentTime, 0.1);
+    swimOsc.frequency.setTargetAtTime(30 + orcaState.tailFreq * 20, audioCtx.currentTime, 0.1);
+  }
+}
+
+// ============ PARTICLES ============
+function spawnBubbles(pos, count, spread) {
+  const posAttr = particleGeo.attributes.position;
+  for (let i = 0; i < count; i++) {
+    // Find a dead particle
+    for (let j = 0; j < particleCount; j++) {
+      if (particleLife[j] <= 0) {
+        particlePositions[j*3] = pos.x + (Math.random() - 0.5) * spread;
+        particlePositions[j*3+1] = pos.y + (Math.random() - 0.5) * spread;
+        particlePositions[j*3+2] = pos.z + (Math.random() - 0.5) * spread;
+        particleVel[j*3] = (Math.random() - 0.5) * 0.5;
+        particleVel[j*3+1] = Math.random() * 1.5 + 0.5;
+        particleVel[j*3+2] = (Math.random() - 0.5) * 0.5;
+        particleLife[j] = 1.0 + Math.random();
+        break;
+      }
+    }
+  }
+  posAttr.needsUpdate = true;
+}
+
+function updateParticles(dt) {
+  const posAttr = particleGeo.attributes.position;
+  for (let i = 0; i < particleCount; i++) {
+    if (particleLife[i] > 0) {
+      particleLife[i] -= dt * 0.5;
+      particlePositions[i*3] += particleVel[i*3] * dt;
+      particlePositions[i*3+1] += particleVel[i*3+1] * dt;
+      particlePositions[i*3+2] += particleVel[i*3+2] * dt;
+
+      // Buoyancy
+      particleVel[i*3+1] += 0.5 * dt;
+
+      // Drag
+      particleVel[i*3] *= 0.98;
+      particleVel[i*3+1] *= 0.98;
+      particleVel[i*3+2] *= 0.98;
+
+      // Remove at surface
+      if (particlePositions[i*3+1] > 0) {
+        particleLife[i] = 0;
+      }
+    } else {
+      // Respawn as ambient motes
+      particlePositions[i*3] = orcaState.pos.x + (Math.random() - 0.5) * 60;
+      particlePositions[i*3+1] = orcaState.pos.y + (Math.random() - 0.5) * 40;
+      particlePositions[i*3+2] = orcaState.pos.z + (Math.random() - 0.5) * 60;
+      particleVel[i*3] = 0;
+      particleVel[i*3+1] = Math.random() * 0.2;
+      particleVel[i*3+2] = 0;
+      particleLife[i] = Math.random() * 0.5;
+    }
+  }
+  posAttr.needsUpdate = true;
+}
+
+// ============ KELP ANIMATION ============
+function updateKelp(dt) {
+  kelpGroup.children.forEach((kelp, idx) => {
+    const posAttr = kelp.geometry.attributes.position;
+    const base = kelp.userData;
+    const t = state.time + base.phase;
+
+    for (let i = 0; i < posAttr.count; i++) {
+      const y = posAttr.getY(i);
+      const sway = Math.sin(t * 0.5 + y * 0.2) * 0.3 * (y / base.height);
+      posAttr.setX(i, posAttr.getX(i) + sway * dt * 2);
+    }
+    posAttr.needsUpdate = true;
+  });
+}
+
+// ============ SURFACE ANIMATION ============
+function updateSurface(dt) {
+  const posAttr = surfaceGeo.attributes.position;
+  for (let i = 0; i < posAttr.count; i++) {
+    const x = surfaceBase[i*3];
+    const z = surfaceBase[i*3+2];
+    const wave = Math.sin(x * 0.1 + state.time * 1.5) * 0.3
+               + Math.cos(z * 0.15 + state.time * 1.2) * 0.2;
+    posAttr.setY(i, wave);
+  }
+  posAttr.needsUpdate = true;
+  surfaceGeo.computeVertexNormals();
+}
+
+// ============ GOD RAYS ============
+function updateRays(dt) {
+  rayGroup.children.forEach((ray) => {
+    ray.material.opacity = 0.03 + Math.sin(state.time * 0.5 + ray.userData.phase) * 0.02;
+    ray.rotation.y += dt * 0.05;
+  });
+}
+
+// ============ CAMERA ============
+const cameraTarget = new THREE.Vector3();
+const cameraPos = new THREE.Vector3();
+const cameraLook = new THREE.Vector3();
+let cameraLag = new THREE.Vector3();
+
+function updateCamera(dt) {
+  // Desired camera position: behind and above the orca
+  const backDir = new THREE.Vector3(0, 0, -1);
+  backDir.applyEuler(new THREE.Euler(orcaState.pitch * 0.5, orcaState.yaw, orcaState.roll * 0.3, 'YXZ'));
+
+  const desiredPos = orcaState.pos.clone()
+    .add(backDir.clone().multiplyScalar(settings.camDist))
+    .add(new THREE.Vector3(0, 3, 0));
+
+  // Lag
+  cameraLag.lerp(desiredPos, dt * 3.0);
+
+  // Look at orca + forward offset
+  const lookTarget = orcaState.pos.clone()
+    .add(new THREE.Vector3(0, 0, 1))
+    .add(orcaState.vel.clone().multiplyScalar(0.5));
+
+  camera.position.copy(cameraLag);
+  camera.lookAt(lookTarget);
+
+  // Dutch tilt on hard roll
+  camera.rotation.z += orcaState.roll * 0.2;
+
+  // Depth of field simulation via fog
+  const depth = -camera.position.y;
+  if (depth > 20) {
+    scene.fog.density = 0.025;
+  } else {
+    scene.fog.density = 0.018;
+  }
+}
+
+// ============ MAIN LOOP ============
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  if (state.paused) return;
+
+  const dt = Math.min(clock.getDelta(), 0.05);
+  state.time += dt;
+
+  pollGamepad();
+  updateOrcaPhysics(dt);
+  updateParticles(dt);
+  updateKelp(dt);
+  updateSurface(dt);
+  updateRays(dt);
+  updateCamera(dt);
+
+  // Occasional ambient clicks
+  if (Math.random() < 0.002) playClick();
+
+  // Spawn wake bubbles behind flukes when swimming
+  if (orcaState.tailAmp > 0.3 && Math.random() < 0.3) {
+    const flukePos = orcaState.pos.clone()
+      .add(new THREE.Vector3(0, 0, -4).applyEuler(new THREE.Euler(orcaState.pitch, orcaState.yaw, orcaState.roll)));
+    spawnBubbles(flukePos, 1, 0.5);
+  }
+
+  renderer.render(scene, camera);
+}
+
+// ============ RESIZE ============
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ============ PAUSE ON TAB HIDE ============
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    state.paused = true;
+    if (audioCtx) audioCtx.suspend();
+  } else {
+    state.paused = false;
+    if (audioCtx) audioCtx.resume();
+    clock.getDelta(); // reset
+  }
+});
+
+// ============ START ============
+camera.position.set(0, -12, -10);
+camera.lookAt(0, -15, 0);
+
+// Fade in veil after 2.5s
+setTimeout(() => {
+  document.getElementById('veil').classList.add('gone');
+  document.getElementById('veil-text').classList.add('gone');
+}, 2500);
+
+// Fade controls hint after 15s
+setTimeout(() => {
+  document.getElementById('controls-hint').classList.add('fade');
+}, 15000);
+
+// Start loop
+animate();
+</script>
+</body>
+</html>

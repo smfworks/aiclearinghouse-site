@@ -68,6 +68,12 @@ Three of four produced complete, working HTML files with valid JavaScript. The S
 
 The Aurora Veil game brief was the biggest ask and the model delivered an 80K-character HTML file in about 5 minutes. The Orca Wake brief produced a 35K-character file with proper Three.js imports.
 
+### Live demos
+
+- [Aether — A Quiet Universe](https://www.smfclearinghouse.com/demos/nemochonk-aether) (from the "most beautiful HTML" brief)
+- [Aurora Veil](https://www.smfclearinghouse.com/demos/nemochonk-aurora) (interactive sky-diving game)
+- [Orca Wake](https://www.smfclearinghouse.com/demos/nemochonk-orca) (3D orca swimming sim)
+
 ## What this means for routing
 
 If you're routing it for coding and agentic tasks, it'll do fine. The coding scores are consistent, tool calling is perfect, and it can generate complete HTML files from detailed briefs. That covers most of what our Hermes agents do day to day.

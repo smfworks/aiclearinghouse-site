@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aether — A Quiet Universe</title>
+<meta name="description" content="A small, luminous experiment in calm. One HTML file, made of light and stardust." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05060f;
+    --ink:#eef1ff;
+    --muted:#9aa3c7;
+    --line:rgba(255,255,255,.09);
+    --glass:rgba(255,255,255,.045);
+    --accent:#8ab4ff;
+    --accent2:#c9a7ff;
+    --accent3:#7df9e4;
+    --mx:0; --my:0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  ::selection{background:rgba(138,180,255,.35);color:#fff}
+
+  /* ---------- background layers ---------- */
+  #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .blob{
+    position:absolute;border-radius:50%;
+    filter:blur(100px);opacity:.32;
+    will-change:transform;
+  }
+  .blob.b1{width:55vw;height:55vw;left:-12vw;top:-18vw;
+    background:radial-gradient(circle at 30% 30%,#2b4bff,transparent 65%);
+    animation:drift1 26s ease-in-out infinite alternate}
+  .blob.b2{width:48vw;height:48vw;right:-10vw;top:8vh;
+    background:radial-gradient(circle at 60% 40%,#9b4bff,transparent 65%);
+    animation:drift2 32s ease-in-out infinite alternate}
+  .blob.b3{width:60vw;height:60vw;left:20vw;bottom:-30vw;
+    background:radial-gradient(circle at 50% 50%,#0fd6c0,transparent 65%);
+    opacity:.18;animation:drift3 38s ease-in-out infinite alternate}
+  @keyframes drift1{to{transform:translate(14vw,10vh) scale(1.15)}}
+  @keyframes drift2{to{transform:translate(-12vw,14vh) scale(.9)}}
+  @keyframes drift3{to{transform:translate(-16vw,-10vh) scale(1.2)}}
+
+  #glow{
+    position:fixed;width:520px;height:520px;left:0;top:0;z-index:2;
+    pointer-events:none;mix-blend-mode:screen;opacity:.5;
+    background:radial-gradient(circle,rgba(138,180,255,.14),transparent 60%);
+    transform:translate(-1000px,-1000px);
+  }
+
+  .page{position:relative;z-index:1}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;top:18px;left:50%;transform:translateX(-50%);
+    z-index:10;width:min(1120px,calc(100% - 32px));
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 18px;border-radius:18px;
+    border:1px solid transparent;transition:.4s ease;
+  }
+  nav.scrolled{
+    background:rgba(10,12,26,.55);
+    border-color:var(--line);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    box-shadow:0 12px 40px rgba(0,0,0,.35);
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.22em;font-size:13px;text-decoration:none;color:var(--ink)}
+  .logo svg{width:20px;height:20px;filter:drop-shadow(0 0 8px rgba(138,180,255,.8))}
+  .links{display:flex;gap:26px;align-items:center}
+  .links a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .25s}
+  .links a:hover{color:var(--ink)}
+  .nav-cta{
+    border:1px solid var(--line);background:var(--glass);color:var(--ink);
+    padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;
+    cursor:pointer;font-family:inherit;transition:.3s;
+  }
+  .nav-cta:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25)}
+  @media(max-width:720px){.links a:not(.nav-cta){display:none}}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:100svh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:140px 24px 80px;position:relative;
+  }
+  .orb{
+    position:absolute;top:50%;left:50%;
+    width:min(560px,80vw);aspect-ratio:1;border-radius:50%;
+    transform:translate(-50%,-58%);
+    background:
+      radial-gradient(circle at 35% 30%,rgba(201,167,255,.28),transparent 45%),
+      radial-gradient(circle at 65% 70%,rgba(125,249,228,.18),transparent 50%),
+      radial-gradient(circle at 50% 50%,rgba(43,75,255,.22),transparent 70%);
+    filter:blur(2px);
+    animation:float 9s ease-in-out infinite;
+    pointer-events:none;
+  }
+  .orb::before{
+    content:"";position:absolute;inset:-2px;border-radius:50%;
+    background:conic-gradient(from 0deg,transparent,rgba(138,180,255,.5),transparent 30%,rgba(201,167,255,.4),transparent 60%);
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+            mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+    animation:spin 14s linear infinite;opacity:.7;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes float{0%,100%{transform:translate(-50%,-58%) translateY(0)}50%{transform:translate(-50%,-58%) translateY(-18px)}}
+
+  .hero-inner{position:relative;max-width:900px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--muted);border:1px solid var(--line);
+    background:var(--glass);backdrop-filter:blur(10px);
+    padding:8px 16px;border-radius:999px;margin-bottom:28px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent3);box-shadow:0 0 12px var(--accent3);animation:pulse 2.4s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+  h1{
+    font-size:clamp(2.6rem,7.5vw,5.6rem);
+    font-weight:600;line-height:1.05;letter-spacing:-.03em;
+    margin-bottom:26px;
+  }
+  h1 em{
+    font-family:"Instrument Serif",Georgia,serif;font-weight:400;
+    background:linear-gradient(100deg,#8ab4ff,#c9a7ff 45%,#7df9e4);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    padding-right:.08em;
+  }
+  .sub{color:var(--muted);font-size:clamp(1rem,2vw,1.15rem);max-width:560px;margin:0 auto 40px;font-weight:300}
+  .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;
+    padding:14px 28px;border-radius:999px;border:1px solid transparent;
+    transition:transform .25s,box-shadow .25s,background .25s;
+    text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary{
+    color:#0a0c1a;
+    background:linear-gradient(100deg,#a8c6ff,#d9c2ff 50%,#9df5e6);
+    box-shadow:0 8px 30px rgba(138,180,255,.25);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 44px rgba(138,180,255,.4)}
+  .btn-ghost{color:var(--ink);background:var(--glass);border-color:var(--line);backdrop-filter:blur(10px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+  .scroll-hint{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    color:var(--muted);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+  }
+  .scroll-hint::after{content:"";width:1px;height:36px;background:linear-gradient(var(--muted),transparent);animation:drop 2s infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- sections ---------- */
+  main{max-width:1120px;margin:0 auto;padding:0 24px}
+  section{padding:110px 0}
+  .section-head{max-width:640px;margin-bottom:56px}
+  .kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+  h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-bottom:16px}
+  h2 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;color:var(--accent2)}
+  .section-head p{color:var(--muted);font-weight:300}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .card{
+    background:var(--glass);border:1px solid var(--line);border-radius:24px;
+    padding:32px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    transition:transform .4s,border-color .4s,background .4s;
+    position:relative;overflow:hidden;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(600px circle at var(--cx,50%) var(--cy,0%),rgba(138,180,255,.12),transparent 40%);
+    opacity:0;transition:opacity .4s;
+  }
+  .card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.2)}
+  .card:hover::after{opacity:1}
+  .icon{
+    width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(135deg,rgba(138,180,255,.2),rgba(201,167,255,.15));
+    border:1px solid var(--line);margin-bottom:22px;color:var(--accent);
+  }
+  .icon svg{width:22px;height:22px}
+  .card h3{font-size:1.15rem;margin-bottom:10px;font-weight:600}
+  .card p{color:var(--muted);font-size:.95rem;font-weight:300}
+
+  .stats{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:20px;margin-top:56px;text-align:center;
+  }
+  .stat .num{font-size:2.2rem;font-weight:600;letter-spacing:-.02em;
+    background:linear-gradient(100deg,#fff,#9db4ff);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .lbl{color:var(--muted);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;margin-top:4px}
+
+  /* ---------- finale ---------- */
+  .finale{
+    text-align:center;border:1px solid var(--line);border-radius:32px;
+    padding:clamp(48px,8vw,90px) 28px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(800px circle at 50% -20%,rgba(138,180,255,.16),transparent 60%),
+      var(--glass);
+    backdrop-filter:blur(16px);
+  }
+  .finale h2{margin-bottom:18px}
+  .finale p{color:var(--muted);max-width:480px;margin:0 auto 36px;font-weight:300}
+  .wish-count{margin-top:22px;color:var(--muted);font-size:13px;letter-spacing:.12em}
+  .wish-count b{color:var(--accent3);font-weight:600}
+
+  footer{
+    max-width:1120px;margin:0 auto;padding:40px 24px 60px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    color:var(--muted);font-size:13px;border-top:1px solid var(--line);
+  }
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--ink)}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+<div id="glow" aria-hidden="true"></div>
+
+<div class="page">
+  <nav id="nav">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z" fill="currentColor" stroke="none"/>
+      </svg>
+      AETHER
+    </a>
+    <div class="links">
+      <a href="#cosmos">Cosmos</a>
+      <a href="#ritual">Ritual</a>
+      <button class="nav-cta" id="navWish">Make a wish ✦</button>
+    </div>
+  </nav>
+
+  <header id="top">
+    <div class="orb" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <span class="eyebrow"><span class="dot"></span>A quiet universe, in your browser</span>
+      <h1>Somewhere between<br>starlight &amp; <em>silence.</em></h1>
+      <p class="sub">Aether is a small, luminous experiment in calm — drifting light, gentle motion, and a little wonder, all in one file.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#cosmos">Enter the quiet</a>
+        <button class="btn btn-ghost" id="heroWish">Wish upon a star ✦</button>
+      </div>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </header>
+
+  <main>
+    <section id="cosmos">
+      <div class="section-head reveal">
+        <div class="kicker">The cosmos</div>
+        <h2>Designed to feel like <em>deep space.</em></h2>
+        <p>Not loud. Not busy. Just a soft glow, a field of stars, and room for your thoughts to drift.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>
+            </svg>
+          </div>
+          <h3>Living light</h3>
+          <p>Aurora gradients and a twinkling starfield that subtly answers to your cursor.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <path d="M8 12h8M12 8v8" opacity=".5"/>
+            </svg>
+          </div>
+          <h3>Glass &amp; grace</h3>
+          <p>Frosted panels, hairline borders, and typography with plenty of room to breathe.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/>
+            </svg>
+          </div>
+          <h3>Zero dependencies</h3>
+          <p>One HTML file. No frameworks, no build step — just HTML, CSS, and a little stardust.</p>
+        </article>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><div class="num">1</div><div class="lbl">File</div></div>
+        <div class="stat"><div class="num">0</div><div class="lbl">Dependencies</div></div>
+        <div class="stat"><div class="num">∞</div><div class="lbl">Wishes</div></div>
+      </div>
+    </section>
+
+    <section id="ritual">
+      <div class="finale reveal">
+        <div class="kicker">The ritual</div>
+        <h2>Every star is a small <em>invitation.</em></h2>
+        <p>Close your eyes for a second. Think of something you wish for. Then send it into the dark.</p>
+        <button class="btn btn-primary" id="bigWish">✦ &nbsp;Wish upon a star</button>
+        <div class="wish-count">wishes sent into the void: <b id="wishCount">0</b></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Made of light, HTML, and a little stardust.</span>
+    <span><a href="#top">Back to the top ↑</a></span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- starfield ---------- */
+  const canvas = document.getElementById("sky");
+  const ctx = canvas.getContext("2d");
+  let w = 0, h = 0, stars = [], shooters = [];
+  const mouse = { x: .5, y: .5, tx: .5, ty: .5 };
+
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    canvas.style.width = w + "px"; canvas.style.height = h + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(240, Math.floor(w * h / 8000));
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.3 + .25,
+      depth: Math.random() * 1.6 + .2,
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * .0012 + .0004,
+      tint: Math.random()
+    }));
+  }
+  addEventListener("resize", resize);
+  resize();
+
+  function spawnShooter(x, y, vx, vy) {
+    shooters.push({
+      x: x ?? Math.random() * w * .8 + w * .1,
+      y: y ?? Math.random() * h * .35,
+      vx: vx ?? 5 + Math.random() * 5,
+      vy: vy ?? 1.5 + Math.random() * 2.5,
+      life: 1
+    });
+  }
+
+  let last = 0;
+  function frame(t) {
+    const dt = Math.min(50, t - last) || 16; last = t;
+    ctx.clearRect(0, 0, w, h);
+
+    mouse.x += (mouse.tx - mouse.x) * .04;
+    mouse.y += (mouse.ty - mouse.y) * .04;
+
+    for (const s of stars) {
+      const tw = .3 + .7 * (.5 + .5 * Math.sin(t * s.speed + s.phase));
+      const px = s.x + (mouse.x - .5) * s.depth * 22;
+      const py = s.y + (mouse.y - .5) * s.depth * 22;
+      const color = s.tint > .85 ? "201,167,255" : s.tint > .7 ? "125,249,228" : "255,255,255";
+      ctx.beginPath();
+      ctx.arc(px, py, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${color},${(tw * .85).toFixed(3)})`;
+      ctx.fill();
+    }
+
+    if (!reduced && Math.random() < .0025 && shooters.length < 4) spawnShooter();
+
+    for (let i = shooters.length - 1; i >= 0; i--) {
+      const s = shooters[i];
+      s.x += s.vx * (dt / 16);
+      s.y += s.vy * (dt / 16);
+      s.life -= .006 * (dt / 16);
+      if (s.life <= 0 || s.x > w + 200 || s.y > h + 200) { shooters.splice(i, 1); continue; }
+      const tailX = s.x - s.vx * 16, tailY = s.y - s.vy * 16;
+      const g = ctx.createLinearGradient(s.x, s.y, tailX, tailY);
+      g.addColorStop(0, `rgba(255,255,255,${s.life})`);
+      g.addColorStop(.3, `rgba(168,198,255,${s.life * .6})`);
+      g.addColorStop(1, "rgba(168,198,255,0)");
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(tailX, tailY);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, 1.6, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${s.life})`;
+      ctx.fill();
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------- pointer ---------- */
+  const glow = document.getElementById("glow");
+  const fine = matchMedia("(pointer:fine)").matches;
+  if (fine && !reduced) {
+    addEventListener("pointermove", e => {
+      mouse.tx = e.clientX / w;
+      mouse.ty = e.clientY / h;
+      glow.style.transform = `translate(${e.clientX - 260}px, ${e.clientY - 260}px)`;
+    }, { passive: true });
+  }
+
+  /* ---------- nav ---------- */
+  const nav = document.getElementById("nav");
+  addEventListener("scroll", () => {
+    nav.classList.toggle("scrolled", scrollY > 24);
+  }, { passive: true });
+
+  /* ---------- reveal on scroll ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach((el, i) => {
+    el.style.transitionDelay = (i % 3) * 90 + "ms";
+    io.observe(el);
+  });
+
+  /* ---------- card spotlight ---------- */
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--cx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--cy", (e.clientY - r.top) + "px");
+    });
+  });
+
+  /* ---------- wishes ---------- */
+  let wishes = 0;
+  const countEl = document.getElementById("wishCount");
+  function wish() {
+    wishes++;
+    countEl.textContent = wishes;
+    if (reduced) return;
+    for (let i = 0; i < 6; i++) {
+      setTimeout(() => spawnShooter(
+        w * (.15 + Math.random() * .7),
+        h * (.05 + Math.random() * .2),
+        4 + Math.random() * 6,
+        2 + Math.random() * 3
+      ), i * 130);
+    }
+  }
+  ["heroWish", "navWish", "bigWish"].forEach(id => {
+    document.getElementById(id).addEventListener("click", wish);
+  });
+})();
+</script>
+</body>
+</html>
