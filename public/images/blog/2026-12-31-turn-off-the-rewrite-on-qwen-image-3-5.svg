@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <radialGradient id="halo" cx=".5" cy=".42" r=".55">
+      <stop stop-color="#C9A96E" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#C9A96E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#ea580c" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#C792EA" stop-opacity=".35"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#C792EA" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#C792EA" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="#001F3F"/>
+  <rect width="1600" height="900" fill="url(#halo)"/>
+
+  <!-- the prompt, before and after the rewrite -->
+  <g opacity=".9">
+    <rect x="180" y="360" width="440" height="26" rx="13" fill="url(#band)"/>
+    <rect x="180" y="408" width="300" height="18" rx="9" fill="#C9A96E" opacity=".55"/>
+    <rect x="180" y="442" width="370" height="18" rx="9" fill="#C9A96E" opacity=".3"/>
+  </g>
+
+  <g transform="rotate(-18 1010 470)">
+    <rect x="760" y="400" width="520" height="26" rx="13" fill="url(#band)"/>
+    <rect x="760" y="452" width="420" height="18" rx="9" fill="#C9A96E" opacity=".7"/>
+    <rect x="760" y="486" width="480" height="18" rx="9" fill="#C9A96E" opacity=".45"/>
+    <rect x="760" y="520" width="250" height="18" rx="9" fill="#C9A96E" opacity=".25"/>
+  </g>
+
+  <!-- the off-switch -->
+  <g>
+    <rect x="700" y="640" width="200" height="92" rx="46" fill="none" stroke="#C792EA" stroke-width="4" opacity=".85"/>
+    <circle cx="626" cy="686" r="36" fill="#ea580c"/>
+    <rect x="720" y="660" width="60" height="6" rx="3" fill="#C9A96E" opacity=".5"/>
+    <rect x="720" y="706" width="34" height="6" rx="3" fill="#C9A96E" opacity=".28"/>
+  </g>
+
+  <rect x="0" y="820" width="1600" height="80" fill="url(#violet)" opacity=".55"/>
+  <rect x="180" y="210" width="14" height="14" fill="#ea580c" opacity=".9"/>
+  <rect x="1406" y="676" width="14" height="14" fill="#C9A96E" opacity=".7"/>
+</svg>
