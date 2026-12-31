@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Abstract illustration of a second look">
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050d1e"/>
+      <stop offset="1" stop-color="#0b1f3a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd27a"/>
+      <stop offset="1" stop-color="#f5b13f"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9a3c"/>
+      <stop offset="1" stop-color="#f2701f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.38" r="0.55">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame">
+      <rect x="0" y="0" width="1200" height="630"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="630" fill="url(#navy)"/>
+    <rect width="1200" height="630" fill="url(#glow)"/>
+
+    <g opacity="0.35" stroke="#1f3f66" stroke-width="1">
+      <path d="M0 90 H1200"/>
+      <path d="M0 180 H1200"/>
+      <path d="M0 270 H1200"/>
+      <path d="M0 360 H1200"/>
+      <path d="M0 450 H1200"/>
+      <path d="M0 540 H1200"/>
+    </g>
+    <g opacity="0.22" stroke="#1f3f66" stroke-width="1">
+      <path d="M120 0 V630"/>
+      <path d="M240 0 V630"/>
+      <path d="M360 0 V630"/>
+      <path d="M480 0 V630"/>
+      <path d="M600 0 V630"/>
+      <path d="M720 0 V630"/>
+      <path d="M840 0 V630"/>
+      <path d="M960 0 V630"/>
+      <path d="M1080 0 V630"/>
+    </g>
+
+    <!-- the call path: a line that turns back on itself, then proceeds -->
+    <path d="M150 470 L330 470 L430 360 L560 300" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M560 300 L700 300" fill="none" stroke="url(#orange)" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- the second look: a loop that goes up and returns to the same point -->
+    <path d="M700 300 C 760 300, 800 240, 760 200 C 720 160, 660 190, 660 245 C 660 280, 675 295, 700 300"
+          fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" opacity="0.95"/>
+
+    <!-- forward path after the look -->
+    <path d="M700 300 L820 300 L920 215 L1060 215" fill="none" stroke="url(#orange)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+
+    <circle cx="700" cy="300" r="11" fill="#ffd27a"/>
+    <circle cx="150" cy="470" r="9" fill="#f5b13f"/>
+    <circle cx="1060" cy="215" r="10" fill="#f2701f"/>
+
+    <g opacity="0.5" fill="#ffd27a">
+      <circle cx="940" cy="420" r="5"/>
+      <circle cx="1010" cy="470" r="4"/>
+      <circle cx="880" cy="500" r="4"/>
+      <circle cx="300" cy="230" r="4"/>
+      <circle cx="240" cy="290" r="3"/>
+      <circle cx="400" cy="200" r="3"/>
+    </g>
+
+    <!-- the rejected call and its error, shown before the loop -->
+    <path d="M430 360 L470 400 L520 400" fill="none" stroke="#f2701f" stroke-width="3" stroke-dasharray="8 9" opacity="0.75"/>
+    <circle cx="520" cy="400" r="7" fill="none" stroke="#f2701f" stroke-width="3" opacity="0.85"/>
+
+    <rect x="0" y="600" width="1200" height="30" fill="#04091a" opacity="0.55"/>
+  </g>
+</svg>
