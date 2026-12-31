@@ -39,7 +39,7 @@ That comparison is what the paper is really about. Finding the wrong call is one
 
 ## What the check gets shown
 
-Now the useful part. At a call the environment would reject, showing the error message in advance helps. The tool says which argument is malformed or which prerequisite is missing, and the agent gets to fix it before the attempt. In one test where the agent restarts just before its wrong calls, the plain look raised success from 1.3% to 13.4%, and adding the true error fixed a further chunk.
+Now the useful part. At a call the environment would reject, showing the error message in advance helps. The tool says which argument is malformed or which prerequisite is missing, and the agent gets to fix it before the attempt. In one test where the agent restarts just before its wrong calls, the plain look raised success from 1.3% to 13.4%, and showing the true error added a further 15.0 points.
 
 At a wrong call that would run without an error, the picture is worse. Nothing points at the mistake. A tool could have checked the violated rule for only 5% of these calls on BFCL and 10% on tau2-bench. For the rest, the right value sits in the conversation or in the user's head, and no tool knows it. Tools that tried to enforce the rules they could check rejected correct writes too, and success on retail fell by 15.8 points.
 
